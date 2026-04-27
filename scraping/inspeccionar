@@ -1,0 +1,71 @@
+from playwright.sync_api import sync_playwright
+from bs4 import BeautifulSoup
+import json
+import re
+
+def extraer_financiacion(article):
+    p = article.find("p", class_="financeDatesBis")
+    if not p:
+        return {}
+    text = p.get_text()
+
+    def find(pattern, default=""):
+        m = re.search(pattern, text)
+        return m.group(1).strip() if m else default
+
+    return {
+        "fin_precio_financiado":       find(r"Precio financiando:\s*([\d\.,]+\s*€?)"),
+        "fin_tin":                     find(r"TIN:\s*([\d,\.]+%)"),
+        "fin_tae":                     find(r"TAE:\s*([\d,\.]+%)"),
+        "fin_importe_total_financiado": find(r"Importe total financiado\s*([\d\.,]+\s*€?)"),
+        "fin_plazo_meses":             find(r"Plazo\s*(\d+)\s*meses"),
+        "fin_cuota_mensual":           find(r"\d+\s*cuotas de\s*([\d\.,]+)"),
+        "fin_cuota_final":             find(r"cuota final en el mes \d+ de\s*([\d\.,]+\s*€?)"),
+        "fin_entrada_inicial":         find(r"Entrada inicial:\s*([\d\.,]+\s*€?)"),
+        "fin_importe_total_adeudado":  find(r"Importe Total adeudado:\s*([\d\.,]+\s*€?)"),
+        "fin_precio_contado":          find(r"Precio al contado\s*([\d\.,]+\s*€?)"),
+        "fin_precio_total_plazos":     find(r"precio total a plazos:\s*([\d\.,]+\s*€?)"),
+    }
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(headless=False)
+    page = browser.new_page()
+
+    page.goto("https://www.dasweltauto.es/esp/seat")
+    page.wait_for_timeout(8000)
+
+    boton_cookies = page.query_selector(".dwa-cms-ui-cookie__container .dwa-cms-ui-cookie__accept-all")
+    if boton_cookies:
+        boton_cookies.click()
+        page.wait_for_timeout(1000)
+        print("Cookies aceptadas.")
+    else:
+        print("Banner de cookies no encontrado.")
+
+    num_clics = 0
+    while num_clics < 5:
+        boton = page.query_selector("#enlaceVerMas")
+        if boton:
+            boton.click()
+            num_clics += 1
+            page.wait_for_timeout(2000)
+            print(f"Clic {num_clics} realizado...")
+        else:
+            break
+
+    soup = BeautifulSoup(page.content(), "html.parser")
+    articles = soup.find_all("article", attrs={"data-configuration": True})
+    print(f"Artículos encontrados: {len(articles)}")
+
+    # Inspección del primer coche
+    article = articles[0]
+    config  = json.loads(article.get("data-configuration", "{}"))
+    partner = json.loads(article.get("data-partner", "{}"))
+    print("\n=== data-configuration ===")
+    print(json.dumps(config, indent=2, ensure_ascii=False))
+    print("\n=== data-partner ===")
+    print(json.dumps(partner, indent=2, ensure_ascii=False))
+    print("\n=== financiacion ===")
+    print(json.dumps(extraer_financiacion(article), indent=2, ensure_ascii=False))
+
+    browser.close()
