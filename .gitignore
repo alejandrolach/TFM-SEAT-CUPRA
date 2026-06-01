@@ -10,6 +10,7 @@ infrastructure/terraform.tfstate*
 infrastructure/*.exe
 infrastructure/plan.txt
 infrastructure/plan.out
+infrastructure/tf1154/
 
 # Ficheros temporales de Office (lock ~$...)
 ~$*
