@@ -18,6 +18,6 @@ set PYTHONIOENCODING=utf-8
 
 echo. >> logs\refresh_chatbot.log
 echo ============ %DATE% %TIME% ============ >> logs\refresh_chatbot.log
-venv\Scripts\python.exe -W ignore -m scripts.refresh_chatbot --no-verify-ssl >> logs\refresh_chatbot.log 2>&1
+venv\Scripts\python.exe -u -W ignore -m scripts.refresh_chatbot --no-verify-ssl >> logs\refresh_chatbot.log 2>&1
 echo [exit code %ERRORLEVEL%] >> logs\refresh_chatbot.log
 endlocal
