@@ -89,3 +89,4 @@ python-docx==1.2.0
 faiss-cpu==1.14.2
 ollama==0.6.2
 google-genai==2.7.0
+pytest==8.4.1

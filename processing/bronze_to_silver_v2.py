@@ -469,6 +469,22 @@ def read_all_events(dir_uri: str, cols: list[str]) -> pd.DataFrame:
 # Pipeline principal
 # ─────────────────────────────────────────────────────────────────────
 
+def umbral_promocion(n_activos_prev: int, min_filas_abs: int, min_filas_ratio: float) -> int:
+    """Umbral mínimo de filas limpias para aceptar una promoción (guardrail
+    anti-scrape-parcial). Ver docs/incidente_2026-06-01_scrape_parcial.md."""
+    return max(min_filas_abs, int(min_filas_ratio * n_activos_prev))
+
+
+def lote_es_anomalo(
+    n_clean: int, n_activos_prev: int,
+    min_filas_abs: int = 2000, min_filas_ratio: float = 0.5,
+) -> bool:
+    """True si el lote es anómalamente pequeño y la promoción debe rechazarse.
+    Desactivado en bootstrap (sin lifecycle previo, n_activos_prev == 0)."""
+    return n_activos_prev > 0 and n_clean < umbral_promocion(
+        n_activos_prev, min_filas_abs, min_filas_ratio)
+
+
 def process(
     input_uri: str,
     silver_dir: str,
@@ -525,8 +541,8 @@ def process(
         n_activos_prev = int((df_lc_actual["activo"] == True).sum())  # noqa: E712
     else:
         n_activos_prev = 0
-    umbral = max(min_filas_abs, int(min_filas_ratio * n_activos_prev))
-    if n_activos_prev > 0 and n_clean < umbral:
+    umbral = umbral_promocion(n_activos_prev, min_filas_abs, min_filas_ratio)
+    if lote_es_anomalo(n_clean, n_activos_prev, min_filas_abs, min_filas_ratio):
         msg = (
             f"PROMOCION RECHAZADA: lote anomalamente pequeño "
             f"(filas_limpias={n_clean} < umbral={umbral} = "

@@ -116,9 +116,23 @@ class _GeminiClient:
                     model=model, contents=contents, config=config):
                     yield _ollama_msg(getattr(chunk, "text", "") or "")
             return _gen()
-        resp = self._client.models.generate_content(
-            model=model, contents=contents, config=config)
+        resp = self._generate_with_retry(model, contents, config)
         return _ollama_msg(getattr(resp, "text", "") or "")
+
+    def _generate_with_retry(self, model, contents, config, intentos: int = 4):
+        """Reintenta ante 5xx/429 transitorios de Gemini ("high demand")."""
+        import time as _time
+        from google.genai import errors as _gerr
+        for i in range(intentos):
+            try:
+                return self._client.models.generate_content(
+                    model=model, contents=contents, config=config)
+            except (_gerr.ServerError, _gerr.ClientError) as e:
+                code = getattr(e, "code", None)
+                if code in (429, 500, 502, 503, 504) and i < intentos - 1:
+                    _time.sleep(2 * (i + 1))  # backoff lineal 2,4,6 s
+                    continue
+                raise
 
 
 # ─── Factoría ───────────────────────────────────────────────────────────────
