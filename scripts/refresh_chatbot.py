@@ -39,6 +39,8 @@ def main() -> int:
                    help="Solo descargar el gold de S3, sin reconstruir el índice FAISS.")
     p.add_argument("--no-verify-ssl", action="store_true",
                    help="Pasa --no-verify-ssl al AWS CLI (bug SSL local KB5089549).")
+    p.add_argument("--force", action="store_true",
+                   help="Reconstruir FAISS aunque el gold no haya cambiado (por defecto: solo si cambió).")
     args = p.parse_args()
 
     GOLD_DIR.mkdir(parents=True, exist_ok=True)
@@ -58,11 +60,14 @@ def main() -> int:
         print("\n[OK] Gold sincronizado. (--solo-sync: no se reconstruye FAISS).")
         return 0
 
-    # ── 2. Rebuild del índice FAISS ───────────────────────────────────────
+    # ── 2. Rebuild del índice FAISS (solo si el gold cambió, salvo --force) ─
     print("\n" + "=" * 60)
-    print(" [2/2] Reconstruyendo índice FAISS (~22 min, requiere Ollama)")
+    print(" [2/2] Índice FAISS" + ("" if args.force else " (solo si el gold cambió)"))
     print("=" * 60)
-    rc = _run([sys.executable, "-m", "rag.indexer"])
+    idx_cmd = [sys.executable, "-m", "rag.indexer"]
+    if not args.force:
+        idx_cmd.append("--if-changed")
+    rc = _run(idx_cmd)
     if rc != 0:
         print("\nERROR: el rebuild de FAISS falló. ¿Daemon de Ollama + bge-m3?", file=sys.stderr)
         return 1

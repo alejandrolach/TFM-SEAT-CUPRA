@@ -16,9 +16,11 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pickle
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import faiss
@@ -43,6 +45,39 @@ def load_fichas(gold_dir: str) -> pd.DataFrame:
     df = pd.read_parquet(path)
     print(f"  {len(df)} fichas leídas de {path}")
     return df
+
+
+def gold_signature(df: pd.DataFrame) -> dict:
+    """Firma del contenido del gold que alimenta el índice. Cambia si se añaden,
+    eliminan o modifican fichas (hash de matrícula + texto narrado). Permite
+    detectar si el índice está al día sin reconstruirlo."""
+    pares = sorted(
+        f"{m}|{t}" for m, t in zip(df["matricula"].astype(str), df["documento_texto"].astype(str))
+    )
+    h = hashlib.sha256("\n".join(pares).encode("utf-8")).hexdigest()
+    return {"n_docs": len(df), "fichas_hash": h, "embed_model": EMBEDDING_MODEL}
+
+
+def read_index_meta(index_dir: str) -> dict | None:
+    p = Path(index_dir) / "index_meta.json"
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def write_index_meta(index_dir: str, sig: dict, n_vectors: int) -> None:
+    out = Path(index_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    meta = {
+        **sig,
+        "n_vectors":  n_vectors,
+        "built_at":   datetime.now(timezone.utc).isoformat(),
+    }
+    (out / "index_meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def build_metadata(df: pd.DataFrame) -> list[dict]:
@@ -120,6 +155,11 @@ def main() -> int:
     p.add_argument("--gold-dir",  default=DEFAULT_GOLD_DIR)
     p.add_argument("--index-dir", default=DEFAULT_INDEX_DIR)
     p.add_argument("--dry-run",   action="store_true")
+    p.add_argument("--if-changed", action="store_true",
+                   help="Reconstruir solo si el gold cambió respecto a index_meta.json.")
+    p.add_argument("--sync-meta", action="store_true",
+                   help="Escribir index_meta.json para el índice EXISTENTE sin reconstruir "
+                        "(marca el índice actual como al día con el gold actual).")
     args = p.parse_args()
 
     print(f"\n=== RAG Indexer — {EMBEDDING_MODEL} ===")
@@ -129,6 +169,24 @@ def main() -> int:
     df     = load_fichas(args.gold_dir)
     texts  = df["documento_texto"].tolist()
     metas  = build_metadata(df)
+    sig    = gold_signature(df)
+
+    # --sync-meta: marca el índice existente como al día sin reconstruir.
+    if args.sync_meta:
+        write_index_meta(args.index_dir, sig, len(metas))
+        print(f"  index_meta.json escrito (n_docs={sig['n_docs']}, "
+              f"modelo={sig['embed_model']}). Índice marcado como al día.")
+        return 0
+
+    # --if-changed: salta el rebuild si el gold no cambió.
+    if args.if_changed:
+        prev = read_index_meta(args.index_dir)
+        if prev and all(prev.get(k) == sig[k] for k in ("n_docs", "fichas_hash", "embed_model")):
+            print(f"  Índice AL DÍA ({sig['n_docs']} docs, hash coincide). "
+                  f"No se reconstruye.")
+            return 0
+        motivo = "no hay index_meta.json" if not prev else "el gold cambió"
+        print(f"  Reconstrucción necesaria ({motivo}).")
 
     if args.dry_run:
         print(f"[DRY RUN] {len(texts)} documentos. Muestra del primero:")
@@ -142,6 +200,8 @@ def main() -> int:
     print(f"\n  Matriz de vectores: {vectors.shape}")
 
     build_and_save_index(vectors, metas, args.index_dir)
+    write_index_meta(args.index_dir, sig, len(metas))
+    print(f"  index_meta.json actualizado (n_docs={sig['n_docs']}).")
     return 0
 
 
