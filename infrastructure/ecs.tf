@@ -225,13 +225,16 @@ resource "aws_iam_role_policy" "eventbridge_runtask" {
   })
 }
 
-# ── EventBridge — regla cron (lunes 03:00 UTC) ────────────────────────
+# ── EventBridge — regla cron (lunes y jueves 03:00 UTC) ───────────────
 # AWS cron: minuto hora día-mes mes día-semana año
-# (0 3 ? * MON *) = todos los lunes a las 03:00 UTC = 04:00 hora España (invierno) / 05:00 (verano)
+# (0 3 ? * MON,THU *) = lunes y jueves a las 03:00 UTC = 04:00 hora España (invierno) / 05:00 (verano)
+# Cambiado el 01/06/2026 de solo-lunes a lunes+jueves (catálogo más fresco).
+# Aplicado por CLI (aws events put-rule) por el bug SSL local de terraform;
+# este .tf ya refleja el valor vigente (sin drift).
 resource "aws_cloudwatch_event_rule" "scraper_weekly" {
   name                = "tfm-scraper-weekly"
-  description         = "Dispara el scraper cada lunes 03:00 UTC"
-  schedule_expression = "cron(0 3 ? * MON *)"
+  description         = "Dispara el scraper los lunes y jueves a las 03:00 UTC"
+  schedule_expression = "cron(0 3 ? * MON,THU *)"
 
   tags = { Project = "TFM" }
 }
