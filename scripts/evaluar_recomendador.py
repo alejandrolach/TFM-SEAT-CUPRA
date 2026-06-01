@@ -16,6 +16,10 @@ Compara los 5 modos de retrieval del TFM contra un golden set anotado:
   E. Late fusion pond — como D pero con RRF PONDERADO (más peso al Buscador que
                       a FAISS, 0.7/0.3): busca rescatar lo semántico sin diluir
                       la precisión del retriever estructural.
+  F. Condicional     — router adaptativo: si el Interpretador extrajo filtros usa
+                      el Buscador (consulta estructural); si no, usa FAISS
+                      (consulta semántica). Prueba la hipótesis de que el peso
+                      óptimo es por-consulta y que la palanca es el enrutado.
 
 Para cada modo se calculan: precision@1, precision@3, precision@5, MRR.
 Resultados agregados globales y por categoría de consulta.
@@ -184,12 +188,24 @@ def evaluar_consulta(
     pred_E = rrf_fusion(list_buscador, list_faiss, w_a=W_BUSCADOR, w_b=W_FAISS)[:k]
     t_E = time.time() - t0
 
+    # ── Modo F — Fusión CONDICIONAL (router por filtros del Interpretador) ─
+    # Si el Interpretador extrajo filtros → la consulta es estructural → usa el
+    # Buscador. Si no extrajo nada → la consulta es semántica → usa FAISS. Es la
+    # hipótesis "el peso óptimo es por-consulta" llevada a su forma más simple
+    # (router duro). Mide cuánto techo da un buen enrutado.
+    t0 = time.time()
+    tiene_filtros = bool(filtros and filtros.tiene_filtros())
+    pred_F = list_buscador[:k] if tiene_filtros else list_faiss[:k]
+    t_F = time.time() - t0
+
     return {
         "A_buscador": {"preds": pred_A, "tiempo": t_A},
         "B_faiss":    {"preds": pred_B, "tiempo": t_B},
         "C_hibrido":  {"preds": pred_C, "tiempo": t_C},
         "D_fusion":   {"preds": pred_D, "tiempo": t_D},
         "E_fusion_pond": {"preds": pred_E, "tiempo": t_E},
+        "F_condicional": {"preds": pred_F, "tiempo": t_F},
+        "ruta_F": "estructural" if tiene_filtros else "semantica",
         "filtros_extraidos": filtros.como_dict() if filtros else {},
     }
 
@@ -198,7 +214,7 @@ def evaluar_consulta(
 
 def aggregate(metricas_por_consulta: list[dict], k: int) -> dict:
     """Agrega métricas globales y por categoría."""
-    modos = ["A_buscador", "B_faiss", "C_hibrido", "D_fusion", "E_fusion_pond"]
+    modos = ["A_buscador", "B_faiss", "C_hibrido", "D_fusion", "E_fusion_pond", "F_condicional"]
     metric_names = [f"P@{kk}" for kk in (1, 3, 5)] + ["MRR", "tiempo_s"]
 
     out = {"global": {m: {} for m in modos}, "por_categoria": {}}
@@ -239,7 +255,8 @@ def tabla_global_md(agg: dict, k_max: int) -> str:
              ("B. FAISS",           "B_faiss"),
              ("C. Híbrido",         "C_hibrido"),
              ("D. Late fusion",     "D_fusion"),
-             ("E. Late fusion pond","E_fusion_pond")]
+             ("E. Late fusion pond","E_fusion_pond"),
+             ("F. Condicional",     "F_condicional")]
     lines = []
     lines.append("| Modo | P@1 | P@3 | P@5 | MRR | No resp. (%) | Tiempo medio (s) |")
     lines.append("|---|---|---|---|---|---|---|")
@@ -259,7 +276,8 @@ def tabla_por_categoria_md(agg: dict) -> str:
         n = data["n"]
         for label, key in [("A. Buscador","A_buscador"),("B. FAISS","B_faiss"),
                             ("C. Híbrido","C_hibrido"),("D. Late fusion","D_fusion"),
-                            ("E. Late fusion pond","E_fusion_pond")]:
+                            ("E. Late fusion pond","E_fusion_pond"),
+                            ("F. Condicional","F_condicional")]:
             m = data[key]
             lines.append(
                 f"| {cat} | {n} | {label} | {m['P@3']:.3f} | {m['P@5']:.3f} | {m['MRR']:.3f} |"
@@ -321,7 +339,7 @@ def main() -> int:
             continue
 
         row = {"id": q["id"], "categoria": q["categoria"], "n_relevantes": n_rel}
-        for modo in ("A_buscador", "B_faiss", "C_hibrido", "D_fusion", "E_fusion_pond"):
+        for modo in ("A_buscador", "B_faiss", "C_hibrido", "D_fusion", "E_fusion_pond", "F_condicional"):
             preds = out[modo]["preds"]
             row[modo] = {
                 "n_pred":   len(preds),
@@ -335,11 +353,11 @@ def main() -> int:
         resultados_por_consulta.append(row)
 
         # Línea por consulta (compacta)
-        a = row["A_buscador"]; b = row["B_faiss"]; c = row["C_hibrido"]
-        d = row["D_fusion"]; e = row["E_fusion_pond"]
+        a = row["A_buscador"]; b = row["B_faiss"]
+        d = row["D_fusion"]; e = row["E_fusion_pond"]; fcond = row["F_condicional"]
         print(f"  [{i:>2}/{len(consultas_eval)}] {q['id']} ({q['categoria']:14s}) "
               f"rel={n_rel:>4}  A={a['P@5']:.2f} B={b['P@5']:.2f} "
-              f"C={c['P@5']:.2f} D={d['P@5']:.2f} E={e['P@5']:.2f}")
+              f"D={d['P@5']:.2f} E={e['P@5']:.2f} F={fcond['P@5']:.2f}")
 
     elapsed = time.time() - t_global
     print(f"\n[4/5] Agregando métricas (tiempo total evaluación: {elapsed:.1f}s)")
