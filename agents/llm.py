@@ -78,6 +78,19 @@ class _GeminiClient:
             ctx.verify_mode = ssl.CERT_NONE
             http_options = types.HttpOptions(client_args={"verify": ctx})
             self._client = genai.Client(api_key=api_key, http_options=http_options)
+        # Throttling opcional: pausa mínima entre llamadas para respetar el
+        # límite por minuto del plan gratuito (p. ej. GEMINI_MIN_INTERVAL_S=4).
+        self._min_interval = float(os.getenv("GEMINI_MIN_INTERVAL_S", "0"))
+        self._last_call = 0.0
+
+    def _throttle(self) -> None:
+        if self._min_interval <= 0:
+            return
+        import time as _t
+        espera = self._min_interval - (_t.monotonic() - self._last_call)
+        if espera > 0:
+            _t.sleep(espera)
+        self._last_call = _t.monotonic()
 
     @staticmethod
     def _split(messages: list[dict]) -> tuple[str, list[dict]]:
@@ -108,6 +121,7 @@ class _GeminiClient:
 
     def chat(self, model: str, messages: list[dict], format: str | None = None,
              options: dict | None = None, stream: bool = False):
+        self._throttle()
         system, contents = self._split(messages)
         config = self._config(system, options, format)
         if stream:
