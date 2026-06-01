@@ -6,9 +6,13 @@ data/
 
 # Terraform
 infrastructure/.terraform/
-infrastructure/terraform.tfstate
-infrastructure/terraform.tfstate.backup
+infrastructure/terraform.tfstate*
 infrastructure/*.exe
+infrastructure/plan.txt
+infrastructure/plan.out
+
+# Ficheros temporales de Office (lock ~$...)
+~$*
 
 # Python
 venv/

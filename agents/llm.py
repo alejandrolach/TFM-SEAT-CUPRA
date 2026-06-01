@@ -1,0 +1,135 @@
+"""agents/llm.py — Abstracción de proveedor LLM (Ollama Cloud ↔ Gemini).
+
+Permite cambiar el LLM que usan los agentes con una sola variable de entorno
+`LLM_PROVIDER` (ollama|gemini), sin tocar la lógica de los agentes. Expone un
+cliente con la MISMA interfaz que `ollama.Client` en lo que usan los agentes:
+
+    client.chat(model=..., messages=[{role, content}, ...],
+                format="json"|None, options={"temperature": x}, stream=False)
+
+  - sin stream → objeto con `.message.content`
+  - con stream → generador de objetos con `.message.content`
+
+Así interpretador/recomendador/grafo no distinguen el proveedor.
+
+Variables de entorno relevantes (.env):
+    LLM_PROVIDER       ollama | gemini      (default: ollama)
+    # provider=ollama:
+    OLLAMA_LLM_MODEL, OLLAMA_API_KEY, OLLAMA_BASE_URL, OLLAMA_VERIFY_SSL
+    # provider=gemini:
+    GEMINI_API_KEY     (obligatoria)
+    GEMINI_MODEL       (default: gemini-2.5-flash)
+"""
+from __future__ import annotations
+
+import os
+from types import SimpleNamespace
+from typing import Any, Iterator
+
+import ollama
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except Exception:
+    pass
+
+
+def provider() -> str:
+    return os.getenv("LLM_PROVIDER", "ollama").strip().lower()
+
+
+def llm_model() -> str:
+    """Modelo a usar según el proveedor activo."""
+    if provider() == "gemini":
+        return os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    return os.getenv("OLLAMA_LLM_MODEL", "qwen3.5")
+
+
+# ─── Forma de respuesta estilo ollama ───────────────────────────────────────
+
+def _ollama_msg(content: str):
+    """Imita `response.message.content` de ollama."""
+    return SimpleNamespace(message=SimpleNamespace(content=content))
+
+
+# ─── Wrapper Gemini con interfaz estilo ollama ──────────────────────────────
+
+class _GeminiClient:
+    def __init__(self) -> None:
+        from google import genai
+        from google.genai import types
+        api_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError("LLM_PROVIDER=gemini pero falta GEMINI_API_KEY en .env")
+        # Mismo workaround SSL que ollama (bug KB5089549 de esta máquina): si
+        # GEMINI_VERIFY_SSL/OLLAMA_VERIFY_SSL = false, no verificar el cert.
+        # OJO: google-genai sobrescribe verify=False con su propio contexto SSL,
+        # así que hay que pasar un SSLContext sin verificación (truthy) para que
+        # lo respete; httpx lo usa tal cual.
+        verify = os.getenv("GEMINI_VERIFY_SSL",
+                           os.getenv("OLLAMA_VERIFY_SSL", "true")).lower() != "false"
+        if verify:
+            self._client = genai.Client(api_key=api_key)
+        else:
+            import ssl
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            http_options = types.HttpOptions(client_args={"verify": ctx})
+            self._client = genai.Client(api_key=api_key, http_options=http_options)
+
+    @staticmethod
+    def _split(messages: list[dict]) -> tuple[str, list[dict]]:
+        """Separa mensajes 'system' (→ system_instruction) del resto y mapea
+        roles ollama→gemini (assistant→model, system fuera)."""
+        system_parts: list[str] = []
+        contents: list[dict] = []
+        for m in messages:
+            role = m.get("role")
+            text = m.get("content", "") or ""
+            if role == "system":
+                system_parts.append(text)
+            else:
+                g_role = "model" if role == "assistant" else "user"
+                contents.append({"role": g_role, "parts": [{"text": text}]})
+        return "\n\n".join(system_parts), contents
+
+    def _config(self, system: str, options: dict | None, fmt: str | None):
+        from google.genai import types
+        kwargs: dict[str, Any] = {}
+        if system:
+            kwargs["system_instruction"] = system
+        if options and "temperature" in options:
+            kwargs["temperature"] = options["temperature"]
+        if fmt == "json":
+            kwargs["response_mime_type"] = "application/json"
+        return types.GenerateContentConfig(**kwargs)
+
+    def chat(self, model: str, messages: list[dict], format: str | None = None,
+             options: dict | None = None, stream: bool = False):
+        system, contents = self._split(messages)
+        config = self._config(system, options, format)
+        if stream:
+            def _gen() -> Iterator[Any]:
+                for chunk in self._client.models.generate_content_stream(
+                    model=model, contents=contents, config=config):
+                    yield _ollama_msg(getattr(chunk, "text", "") or "")
+            return _gen()
+        resp = self._client.models.generate_content(
+            model=model, contents=contents, config=config)
+        return _ollama_msg(getattr(resp, "text", "") or "")
+
+
+# ─── Factoría ───────────────────────────────────────────────────────────────
+
+def get_llm_client():
+    """Devuelve un cliente LLM con interfaz `.chat()` estilo ollama, según
+    `LLM_PROVIDER`."""
+    if provider() == "gemini":
+        return _GeminiClient()
+    return ollama.Client(
+        host=os.getenv("OLLAMA_BASE_URL", "https://ollama.com"),
+        headers={"Authorization": f"Bearer {os.getenv('OLLAMA_API_KEY', '')}"},
+        verify=os.getenv("OLLAMA_VERIFY_SSL", "true").lower() != "false",
+    )

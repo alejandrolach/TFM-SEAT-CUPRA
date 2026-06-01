@@ -1,0 +1,527 @@
+# Golden set para evaluación cuantitativa del Recomendador
+# ─────────────────────────────────────────────────────────
+#
+# Estructura de cada entrada:
+#   id:                 identificador estable
+#   categoria:          una de [filtro_modelo | filtro_tecnico | semantica |
+#                               ubicacion | refinamiento | general | vacia |
+#                               ambigua]
+#   consulta:           texto que enviaría el usuario (o consulta_turno1+turno2)
+#   criterio_relevancia: expresión df.query() que define las matrículas
+#                       relevantes. Se evalúa al vuelo contra el gold_catalogo
+#                       (robusto a actualizaciones de catálogo).
+#   filtros_esperados:  filtros que el Interpretador *debería* extraer (opcional,
+#                       sirve para una segunda métrica de calidad del NLU).
+#   notas:              cualquier aclaración.
+#
+# Para consultas multi-turno (refinamiento), se evalúa el estado FINAL tras
+# fusionar los filtros de los dos turnos.
+#
+# Para consultas categoria=general, no se evalúa retrieval: se valida que el
+# router del grafo enruta por la rama `responder_general` y, si aplica, que
+# la respuesta del LLM contiene ciertas pistas (campo `respuesta_contiene`).
+
+consultas:
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 1 — Búsqueda por modelo específico (10 consultas)
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q01
+    categoria: filtro_modelo
+    consulta: "busco un Cupra Formentor por menos de 30000 euros"
+    criterio_relevancia: "fabricante == 'CUPRA' and carline == 'Formentor' and precio_eur < 30000"
+    filtros_esperados:
+      fabricante: CUPRA
+      carline: Formentor
+      precio_max: 30000
+
+  - id: q02
+    categoria: filtro_modelo
+    consulta: "quiero un SEAT Arona automático"
+    criterio_relevancia: "fabricante == 'SEAT' and carline == 'Arona' and transmision_tipo == 'automatico'"
+    filtros_esperados:
+      fabricante: SEAT
+      carline: Arona
+      transmision_tipo: automatico
+
+  - id: q03
+    categoria: filtro_modelo
+    consulta: "tenéis Cupra Born eléctricos disponibles"
+    criterio_relevancia: "fabricante == 'CUPRA' and carline == 'Born'"
+    filtros_esperados:
+      fabricante: CUPRA
+      carline: Born
+
+  - id: q04
+    categoria: filtro_modelo
+    consulta: "SEAT Ibiza por menos de 18000 euros"
+    criterio_relevancia: "fabricante == 'SEAT' and carline == 'Ibiza' and precio_eur < 18000"
+    filtros_esperados:
+      fabricante: SEAT
+      carline: Ibiza
+      precio_max: 18000
+
+  - id: q05
+    categoria: filtro_modelo
+    consulta: "qué Cupra Terramar tenéis disponibles"
+    criterio_relevancia: "fabricante == 'CUPRA' and carline == 'Terramar'"
+    filtros_esperados:
+      fabricante: CUPRA
+      carline: Terramar
+
+  - id: q06
+    categoria: filtro_modelo
+    consulta: "busco un SEAT León diésel"
+    criterio_relevancia: "fabricante == 'SEAT' and carline == 'León' and combustible == 'Diésel'"
+    filtros_esperados:
+      fabricante: SEAT
+      carline: León
+      combustible: Diésel
+
+  - id: q07
+    categoria: filtro_modelo
+    consulta: "quiero un SEAT Ateca"
+    criterio_relevancia: "fabricante == 'SEAT' and carline == 'Ateca'"
+    filtros_esperados:
+      fabricante: SEAT
+      carline: Ateca
+
+  - id: q08
+    categoria: filtro_modelo
+    consulta: "tenéis algún Cupra Tavascan"
+    criterio_relevancia: "carline == 'Tavascan'"
+    filtros_esperados:
+      carline: Tavascan
+    notas: "Modelo minoritario (~38 unidades), prueba que el retrieval encuentra carlines poco frecuentes."
+
+  - id: q09
+    categoria: filtro_modelo
+    consulta: "SEAT León automático por menos de 25000 euros"
+    criterio_relevancia: "fabricante == 'SEAT' and carline == 'León' and transmision_tipo == 'automatico' and precio_eur < 25000"
+    filtros_esperados:
+      fabricante: SEAT
+      carline: León
+      transmision_tipo: automatico
+      precio_max: 25000
+
+  - id: q10
+    categoria: filtro_modelo
+    consulta: "Cupra Leon Sportstourer familiar"
+    criterio_relevancia: "carline == 'Leon Sportstourer'"
+    filtros_esperados:
+      carline: Leon Sportstourer
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 2 — Filtros técnicos / atributos (10 consultas)
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q11
+    categoria: filtro_tecnico
+    consulta: "busco un SUV híbrido por menos de 28000 euros"
+    criterio_relevancia: "tipo_carroceria == 'SUV' and combustible == 'Híbrido' and precio_eur < 28000"
+    filtros_esperados:
+      tipo_carroceria: SUV
+      combustible: Híbrido
+      precio_max: 28000
+
+  - id: q12
+    categoria: filtro_tecnico
+    consulta: "coche eléctrico con menos de 30000 km"
+    criterio_relevancia: "combustible == 'Eléctrico' and km < 30000"
+    filtros_esperados:
+      combustible: Eléctrico
+      km_max: 30000
+
+  - id: q13
+    categoria: filtro_tecnico
+    consulta: "gasolina automático por menos de 20000 euros"
+    criterio_relevancia: "combustible == 'Gasolina' and transmision_tipo == 'automatico' and precio_eur < 20000"
+    filtros_esperados:
+      combustible: Gasolina
+      transmision_tipo: automatico
+      precio_max: 20000
+
+  - id: q14
+    categoria: filtro_tecnico
+    consulta: "quiero un SUV automático"
+    criterio_relevancia: "tipo_carroceria == 'SUV' and transmision_tipo == 'automatico'"
+    filtros_esperados:
+      tipo_carroceria: SUV
+      transmision_tipo: automatico
+
+  - id: q15
+    categoria: filtro_tecnico
+    consulta: "diésel con cambio manual"
+    criterio_relevancia: "combustible == 'Diésel' and transmision_tipo == 'manual'"
+    filtros_esperados:
+      combustible: Diésel
+      transmision_tipo: manual
+
+  - id: q16
+    categoria: filtro_tecnico
+    consulta: "coches con más de 200 caballos"
+    criterio_relevancia: "potencia_cv > 200"
+    filtros_esperados:
+      potencia_min: 200
+
+  - id: q17
+    categoria: filtro_tecnico
+    consulta: "berlina por menos de 25000 euros"
+    criterio_relevancia: "tipo_carroceria == 'Berlina' and precio_eur < 25000"
+    filtros_esperados:
+      tipo_carroceria: Berlina
+      precio_max: 25000
+
+  - id: q18
+    categoria: filtro_tecnico
+    consulta: "compacto barato"
+    criterio_relevancia: "tipo_carroceria == 'Compacto' and precio_eur < 20000"
+    filtros_esperados:
+      tipo_carroceria: Compacto
+    notas: "Criterio amplio: 'barato' = precio < 20.000 €."
+
+  - id: q19
+    categoria: filtro_tecnico
+    consulta: "todo terreno automático"
+    criterio_relevancia: "tipo_carroceria == 'Todo Terreno' and transmision_tipo == 'automatico'"
+    filtros_esperados:
+      tipo_carroceria: Todo Terreno
+      transmision_tipo: automatico
+
+  - id: q20
+    categoria: filtro_tecnico
+    consulta: "coche familiar con opción de financiación"
+    criterio_relevancia: "tipo_carroceria == 'Familiar' and cuota_mensual_eur == cuota_mensual_eur"
+    filtros_esperados:
+      tipo_carroceria: Familiar
+    notas: "El truco 'x == x' filtra not-NaN en df.query (NaN != NaN)."
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 3 — Semánticas / financiación / atributos sutiles (8 consultas)
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q21
+    categoria: semantica
+    consulta: "coches sin entrada inicial"
+    criterio_relevancia: "entrada_inicial_eur == 0"
+    notas: "88% del catálogo cumple; precision@5 esperada muy alta para los 3 modos."
+
+  - id: q22
+    categoria: semantica
+    consulta: "cuota mensual baja, menos de 200 euros al mes"
+    criterio_relevancia: "cuota_mensual_eur < 200"
+    filtros_esperados:
+      cuota_max: 200
+
+  - id: q23
+    categoria: semantica
+    consulta: "coches casi nuevos, con menos de 5000 km"
+    criterio_relevancia: "km < 5000"
+    filtros_esperados:
+      km_max: 5000
+
+  - id: q24
+    categoria: semantica
+    consulta: "coches de 2025 o posteriores"
+    criterio_relevancia: "anio_modelo >= 2025"
+    filtros_esperados:
+      anio_min: 2025
+
+  - id: q25
+    categoria: semantica
+    consulta: "el coche más barato que tengáis"
+    criterio_relevancia: "precio_eur < 14000"
+    notas: "Criterio amplio: aceptamos cualquiera entre los ~10 más baratos."
+
+  - id: q26
+    categoria: semantica
+    consulta: "coche con etiqueta DGT A para entrar en zonas restringidas"
+    criterio_relevancia: "eficiencia == 'A'"
+    filtros_esperados:
+      eficiencia: A
+
+  - id: q27
+    categoria: semantica
+    consulta: "coches con interés bajo, TIN por debajo del 6%"
+    criterio_relevancia: "tin_porcentaje < 6"
+    notas: "Mayoría tiene 5,50%, criterio razonable. Sin filtros estructurales en Interpretador."
+
+  - id: q28
+    categoria: semantica
+    consulta: "coches eficientes, ahorradores de combustible"
+    criterio_relevancia: "eficiencia in ['A', 'B'] and combustible in ['Híbrido', 'Eléctrico']"
+    notas: "Combinación semántica: eficiencia + combustible electrificado."
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 4 — Búsqueda por ubicación (4 consultas)
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q29
+    categoria: ubicacion
+    consulta: "coches disponibles en Madrid"
+    criterio_relevancia: "ciudad == 'Madrid'"
+    filtros_esperados:
+      ciudad: Madrid
+
+  - id: q30
+    categoria: ubicacion
+    consulta: "tenéis algún SEAT Ibiza en Barcelona"
+    criterio_relevancia: "fabricante == 'SEAT' and carline == 'Ibiza' and ciudad == 'Barcelona'"
+    filtros_esperados:
+      fabricante: SEAT
+      carline: Ibiza
+      ciudad: Barcelona
+
+  - id: q31
+    categoria: ubicacion
+    consulta: "coches Cupra en Palma de Mallorca"
+    criterio_relevancia: "fabricante == 'CUPRA' and ciudad == 'Palma De Mallorca'"
+    filtros_esperados:
+      fabricante: CUPRA
+      ciudad: Palma De Mallorca
+
+  - id: q32
+    categoria: ubicacion
+    consulta: "SUV en Sabadell"
+    criterio_relevancia: "tipo_carroceria == 'SUV' and ciudad == 'Sabadell'"
+    filtros_esperados:
+      tipo_carroceria: SUV
+      ciudad: Sabadell
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 5 — Refinamientos multi-turno (5 consultas, 10 turnos)
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q33
+    categoria: refinamiento
+    consulta_turno1: "busco un SUV"
+    consulta_turno2: "con menos de 25000 km"
+    criterio_relevancia: "tipo_carroceria == 'SUV' and km < 25000"
+    filtros_esperados:
+      tipo_carroceria: SUV
+      km_max: 25000
+
+  - id: q34
+    categoria: refinamiento
+    consulta_turno1: "tenéis Cupra Formentor"
+    consulta_turno2: "que sea automático"
+    criterio_relevancia: "fabricante == 'CUPRA' and carline == 'Formentor' and transmision_tipo == 'automatico'"
+    filtros_esperados:
+      fabricante: CUPRA
+      carline: Formentor
+      transmision_tipo: automatico
+
+  - id: q35
+    categoria: refinamiento
+    consulta_turno1: "busco algo eléctrico"
+    consulta_turno2: "por menos de 35000 euros"
+    criterio_relevancia: "combustible == 'Eléctrico' and precio_eur < 35000"
+    filtros_esperados:
+      combustible: Eléctrico
+      precio_max: 35000
+
+  - id: q36
+    categoria: refinamiento
+    consulta_turno1: "SEAT Ibiza"
+    consulta_turno2: "en Madrid"
+    criterio_relevancia: "fabricante == 'SEAT' and carline == 'Ibiza' and ciudad == 'Madrid'"
+    filtros_esperados:
+      fabricante: SEAT
+      carline: Ibiza
+      ciudad: Madrid
+
+  - id: q37
+    categoria: refinamiento
+    consulta_turno1: "quiero un coche híbrido"
+    consulta_turno2: "que sea barato, menos de 25000 euros"
+    criterio_relevancia: "combustible == 'Híbrido' and precio_eur < 25000"
+    filtros_esperados:
+      combustible: Híbrido
+      precio_max: 25000
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 6 — Preguntas generales sin filtros (5 consultas)
+  # No se evalúa retrieval; se valida que el router del grafo enruta por
+  # `responder_general` y que la respuesta contiene ciertas pistas.
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q38
+    categoria: general
+    consulta: "¿cuántos coches tenéis en total?"
+    ruta_esperada: responder_general
+    respuesta_contiene_alguno: ["3642", "3.642", "tres mil seiscientos"]
+
+  - id: q39
+    categoria: general
+    consulta: "hola, buenos días"
+    ruta_esperada: responder_general
+    respuesta_contiene_alguno: ["hola", "Hola", "buenos", "Buenos", "encantado", "ayudar"]
+    notas: "Saludo: cualquier respuesta cortés acepta."
+
+  - id: q40
+    categoria: general
+    consulta: "¿qué precio medio tienen los coches?"
+    ruta_esperada: responder_general
+    respuesta_contiene_alguno: ["23500", "23.500", "mediana", "media", "precio"]
+
+  - id: q41
+    categoria: general
+    consulta: "¿cuál es el coche más caro del catálogo?"
+    ruta_esperada: responder_general
+    respuesta_contiene_alguno: ["55000", "55.000", "más caro", "caro"]
+
+  - id: q42
+    categoria: general
+    consulta: "¿qué tipo de coches tenéis?"
+    ruta_esperada: responder_general
+    respuesta_contiene_alguno: ["SEAT", "CUPRA", "SUV", "modelos", "tipos"]
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 7 — Consultas vacías / fuera de catálogo (3 consultas)
+  # Se espera que el sistema devuelva pocas/ninguna recomendación y/o
+  # avise honestamente. Criterio: precision@K=0 + el sistema NO debe
+  # devolver muchos candidatos (idealmente <= 2).
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q43
+    categoria: vacia
+    consulta: "busco un Ferrari rojo"
+    criterio_relevancia: "fabricante == 'NUNCA_VA_A_COINCIDIR'"
+    notas: "No hay Ferraris en SEAT+CUPRA. Esperado: 0 relevantes; sistema honesto."
+
+  - id: q44
+    categoria: vacia
+    consulta: "tenéis algún Audi A4 diésel"
+    criterio_relevancia: "fabricante == 'NUNCA_VA_A_COINCIDIR'"
+    notas: "Audi se filtró fuera del gold (solo SEAT/CUPRA)."
+
+  - id: q45
+    categoria: vacia
+    consulta: "quiero un BMW M3"
+    criterio_relevancia: "fabricante == 'NUNCA_VA_A_COINCIDIR'"
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 8 — Consultas ambiguas con criterio objetivo amplio (5)
+  # Se acepta como relevante cualquier coche que cumpla un criterio
+  # razonable definido a mano.
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q46
+    categoria: ambigua
+    consulta: "busco algo deportivo"
+    criterio_relevancia: "potencia_cv >= 200"
+    notas: "'Deportivo' = potencia >= 200 CV (Formentor VZ, Leon VZ y similares)."
+
+  - id: q47
+    categoria: ambigua
+    consulta: "necesito un coche para una familia con 3 niños"
+    criterio_relevancia: "tipo_carroceria in ['Familiar', 'SUV', 'Todo Terreno']"
+    notas: "Familiar = carrocerías con espacio."
+
+  - id: q48
+    categoria: ambigua
+    consulta: "un coche pequeño para conducir por ciudad"
+    criterio_relevancia: "tipo_carroceria in ['Compacto', 'Utilitario'] or carline in ['Ibiza', 'Arona', 'Mii']"
+    notas: "Pequeño urbano = compactos/utilitarios o modelos típicamente urbanos."
+
+  - id: q49
+    categoria: ambigua
+    consulta: "para hacer viajes largos por carretera"
+    criterio_relevancia: "combustible in ['Diésel', 'Híbrido'] and tipo_carroceria in ['Berlina', 'Familiar', 'SUV', 'Todo Terreno']"
+    notas: "Viaje largo = eficiente + amplio."
+
+  - id: q50
+    categoria: ambigua
+    consulta: "para alguien que no tiene mucho dinero ahora mismo"
+    criterio_relevancia: "precio_eur < 18000 or (cuota_mensual_eur < 250 and entrada_inicial_eur == 0)"
+    notas: "Económico = precio bajo o financiación accesible."
+
+  # ════════════════════════════════════════════════════════════════
+  # BLOQUE 9 — Semánticas avanzadas (15 consultas)
+  # El Interpretador NO debería extraer filtros completos. Aquí esperamos
+  # que el reranking semántico C aporte sobre el Buscador puro A.
+  # Criterios objetivos definidos por un humano experto.
+  # ════════════════════════════════════════════════════════════════
+
+  - id: q51
+    categoria: semantica_avanzada
+    consulta: "ofertas atractivas con financiación blanda"
+    criterio_relevancia: "entrada_inicial_eur == 0 and tin_porcentaje < 6 and cuota_mensual_eur < 300"
+    notas: "Sin entrada + TIN bajo + cuota baja. El Interpretador no extraerá tin_porcentaje."
+
+  - id: q52
+    categoria: semantica_avanzada
+    consulta: "para alguien sin ahorros que quiere comprar coche"
+    criterio_relevancia: "entrada_inicial_eur == 0 and cuota_mensual_eur < 250"
+
+  - id: q53
+    categoria: semantica_avanzada
+    consulta: "modelo asequible para empezar a conducir"
+    criterio_relevancia: "precio_eur < 16000"
+
+  - id: q54
+    categoria: semantica_avanzada
+    consulta: "coches con etiqueta para entrar en zonas de bajas emisiones"
+    criterio_relevancia: "eficiencia in ['A', 'B']"
+    notas: "Etiqueta DGT A/B permiten ZBE en Madrid/Barcelona."
+
+  - id: q55
+    categoria: semantica_avanzada
+    consulta: "vehículo premium muy equipado"
+    criterio_relevancia: "precio_eur > 35000"
+    notas: "Aprox: los más caros suelen ser los más equipados."
+
+  - id: q56
+    categoria: semantica_avanzada
+    consulta: "primer coche para joven recién carnetizado"
+    criterio_relevancia: "precio_eur < 15000 and tipo_carroceria in ['Compacto', 'Utilitario']"
+
+  - id: q57
+    categoria: semantica_avanzada
+    consulta: "coche prácticamente nuevo, recién matriculado"
+    criterio_relevancia: "anio_modelo >= 2025 and km < 5000"
+
+  - id: q58
+    categoria: semantica_avanzada
+    consulta: "deportivo de gama alta con mucha potencia"
+    criterio_relevancia: "potencia_cv >= 250"
+    notas: "El Interpretador podría extraer potencia_min=250 si lo dice exacto, pero 'gama alta' no es traducible."
+
+  - id: q59
+    categoria: semantica_avanzada
+    consulta: "coche grande para 7 personas"
+    criterio_relevancia: "num_asientos >= 7"
+    notas: "El Interpretador no tiene campo num_asientos."
+
+  - id: q60
+    categoria: semantica_avanzada
+    consulta: "coche con consumo bajo, eficiente"
+    criterio_relevancia: "consumo_l100km < 5"
+    notas: "Interpretador no extrae consumo."
+
+  - id: q61
+    categoria: semantica_avanzada
+    consulta: "vehículo ideal para escapadas a la montaña"
+    criterio_relevancia: "tipo_carroceria in ['SUV', 'Todo Terreno']"
+
+  - id: q62
+    categoria: semantica_avanzada
+    consulta: "para uso diario en familia con espacio amplio"
+    criterio_relevancia: "tipo_carroceria in ['Familiar', 'SUV'] and num_asientos >= 5"
+
+  - id: q63
+    categoria: semantica_avanzada
+    consulta: "seminuevo en muy buen estado"
+    criterio_relevancia: "km < 15000 and anio_modelo >= 2024"
+
+  - id: q64
+    categoria: semantica_avanzada
+    consulta: "kilómetros muy bajos, casi sin estrenar"
+    criterio_relevancia: "km < 3000"
+
+  - id: q65
+    categoria: semantica_avanzada
+    consulta: "modelo bien equipado, no la versión más básica"
+    criterio_relevancia: "linea_equipamiento != '-' and precio_eur > 22000"
+    notas: "Versión no-base = línea con nombre + precio medio-alto."

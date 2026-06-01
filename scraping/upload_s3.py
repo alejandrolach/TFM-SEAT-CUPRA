@@ -1,22 +1,28 @@
 """
-upload_s3.py — Sube los archivos del scraping al bucket bronze de S3.
+upload_s3.py — Sube el parquet del scraping al bucket bronze de S3.
 
-Convención de nombres (historificado por timestamp UTC):
-  raw/dasweltauto/seat/YYYY/MM/DD/coches_seat_YYYYMMDDTHHMMSSZ.parquet
-  raw/dasweltauto/seat/YYYY/MM/DD/coches_seat_YYYYMMDDTHHMMSSZ.csv
+Destino:
+  s3://tfm-seatcode-bronze/dasweltauto/seat/YYYY/MM/DD/coches_seat_YYYYMMDDTHHMMSSZ.parquet
+
+El bucket identifica la capa medallion (bronze) y dentro se organiza por
+fuente / dataset / fecha. No se repite "raw/" en el path porque ya lo
+implica el nombre del bucket.
 
 Por qué esta organización:
-  - Particionado por fecha (YYYY/MM/DD) → eficiente para Athena/Glue cuando
-    se quiera consultar histórico ("dame los listados de octubre").
+  - Partición por la fecha de SCRAPING (no de upload) → si se re-sube
+    un parquet viejo no aparece en la partición de hoy mintiendo sobre el
+    momento de los datos. La fecha sale de la columna `scraped_at` del
+    parquet (con fallback al mtime del archivo si la columna no existe).
   - Timestamp en el nombre → si se relanza el scraping varias veces el
     mismo día, las versiones no se pisan.
-  - Cada subida queda en bronze (raw, sin transformar). Las capas
-    silver (normalizada) y gold (filtros de negocio) se generan después
-    desde la bronze, no aquí.
+  - El campo `scraped_at` viaja además como columna en el propio parquet
+    (trazabilidad fila a fila). El momento del upload queda registrado en
+    los metadatos S3 (`ingested-at` y el `LastModified` del objeto).
+  - Solo se sube el parquet — el CSV se mantiene en local para inspección.
 
 Uso:
     python upload_s3.py
-    python upload_s3.py --bucket otro-bucket --prefix raw/dasweltauto/cupra
+    python upload_s3.py --bucket otro-bucket --prefix dasweltauto/cupra
     python upload_s3.py --dry-run  # solo muestra qué subiría
 
 Credenciales: usa la cadena estándar de boto3 (variables de entorno
@@ -32,6 +38,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import boto3
+import pyarrow.parquet as pq
 from botocore.exceptions import BotoCoreError, ClientError
 
 try:
@@ -42,23 +49,50 @@ except ImportError:
 
 
 DEFAULTS = {
-    "bucket": "tfm-dasweltauto-seat-cupra-skoda",
-    "prefix": "raw/dasweltauto/seat",
+    "bucket": "tfm-seatcode-bronze",
+    "prefix": "dasweltauto/seat",
     "region": "eu-west-1",
 }
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 
-def construir_keys(prefix: str, ts: datetime) -> dict[str, str]:
-    """Devuelve {nombre_local: key_s3} con la convención de partición por fecha."""
-    fecha = ts.strftime("%Y/%m/%d")
-    stamp = ts.strftime("%Y%m%dT%H%M%SZ")
+def construir_keys(prefix: str, scraped_at: datetime) -> dict[str, str]:
+    """Devuelve {nombre_local: key_s3} con partición por fecha de scraping."""
+    fecha = scraped_at.strftime("%Y/%m/%d")
+    stamp = scraped_at.strftime("%Y%m%dT%H%M%SZ")
     base = f"{prefix.rstrip('/')}/{fecha}"
     return {
         "coches_seat.parquet": f"{base}/coches_seat_{stamp}.parquet",
-        "coches_seat.csv": f"{base}/coches_seat_{stamp}.csv",
     }
+
+
+def leer_scraped_at(parquet_path: Path) -> datetime:
+    """Lee la columna `scraped_at` del parquet y la devuelve como datetime UTC.
+
+    Si la columna no existe o está vacía, recae en el mtime del archivo
+    (útil para parquets generados antes de que la columna existiera).
+    """
+    try:
+        schema = pq.read_schema(parquet_path)
+        if "scraped_at" in schema.names:
+            tbl = pq.read_table(parquet_path, columns=["scraped_at"])
+            val = tbl["scraped_at"][0].as_py() if len(tbl) else None
+            if val:
+                dt = datetime.fromisoformat(val)
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(timezone.utc)
+    except Exception as e:
+        print(f"AVISO: no se pudo leer scraped_at del parquet ({e})", file=sys.stderr)
+
+    mtime = parquet_path.stat().st_mtime
+    print(
+        f"AVISO: usando mtime de {parquet_path.name} como scraped_at "
+        "(la columna no existe en el parquet)",
+        file=sys.stderr,
+    )
+    return datetime.fromtimestamp(mtime, tz=timezone.utc)
 
 
 def subir(
@@ -68,8 +102,18 @@ def subir(
     data_dir: Path = DATA_DIR,
     dry_run: bool = False,
 ) -> dict[str, str]:
-    ts = datetime.now(timezone.utc)
-    mapping = construir_keys(prefix, ts)
+    parquet_path = data_dir / "coches_seat.parquet"
+    if not parquet_path.exists():
+        print(f"ERROR: {parquet_path} no existe.", file=sys.stderr)
+        return {}
+
+    scraped_at = leer_scraped_at(parquet_path)
+    ingested_at = datetime.now(timezone.utc)
+    mapping = construir_keys(prefix, scraped_at)
+
+    print(f"  scraped_at:  {scraped_at.isoformat()}")
+    print(f"  ingested_at: {ingested_at.isoformat()}")
+    print()
 
     s3 = boto3.client("s3", region_name=region)
 
@@ -91,7 +135,8 @@ def subir(
                 str(path), bucket, key,
                 ExtraArgs={"Metadata": {
                     "source": "dasweltauto.es",
-                    "scraped-at": ts.isoformat(),
+                    "scraped-at": scraped_at.isoformat(),
+                    "ingested-at": ingested_at.isoformat(),
                 }},
             )
         except (BotoCoreError, ClientError) as e:

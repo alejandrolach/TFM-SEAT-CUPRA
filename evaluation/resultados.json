@@ -1,0 +1,5153 @@
+{
+  "resultados": [
+    {
+      "id": "q01",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 143,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.98,
+        "preds": [
+          "3676MZJ",
+          "5046NBN",
+          "4588NBN",
+          "5044NBN",
+          "4608NBN"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 3.44,
+        "preds": [
+          "4920NBN",
+          "2529MZD",
+          "2857MZC",
+          "5417NHW",
+          "5118NBN"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.23,
+        "preds": [
+          "4920NBN",
+          "2529MZD",
+          "2857MZC",
+          "5118NBN",
+          "5044NBN"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5044NBN",
+          "4920NBN",
+          "5118NBN",
+          "2857MZC",
+          "2529MZD"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5044NBN",
+          "5118NBN",
+          "4920NBN",
+          "4608NBN",
+          "2857MZC"
+        ]
+      }
+    },
+    {
+      "id": "q02",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 188,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 2.58,
+        "preds": [
+          "1334NKG",
+          "1333NKG",
+          "3889NKZ",
+          "6378NKG",
+          "1842NLW"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "6378NKG",
+          "2623NKC",
+          "3889NKZ",
+          "3655LYY",
+          "7830LXB"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "6378NKG",
+          "2623NKC",
+          "3889NKZ",
+          "1334NKG",
+          "1333NKG"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "6378NKG",
+          "3889NKZ",
+          "2623NKC",
+          "1842NLW",
+          "5179MXW"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3889NKZ",
+          "6378NKG",
+          "2623NKC",
+          "1842NLW",
+          "5179MXW"
+        ]
+      }
+    },
+    {
+      "id": "q03",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 54,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.44,
+        "preds": [
+          "0499NMP",
+          "6066NML",
+          "6659NDF",
+          "5777NCF",
+          "3515MZJ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "8812LYZ",
+          "4178MBS",
+          "6490LYR",
+          "5341MJM",
+          "5618MKN"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "4178MBS",
+          "6490LYR",
+          "5341MJM",
+          "5618MKN",
+          "5343MJM"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5777NCF",
+          "7363NCC",
+          "6659NDF",
+          "3515MZJ",
+          "0287MVY"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5777NCF",
+          "6659NDF",
+          "0499NMP",
+          "7363NCC",
+          "3515MZJ"
+        ]
+      }
+    },
+    {
+      "id": "q04",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 295,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.33,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 0.3333333333333333,
+        "tiempo_s": 0.34,
+        "preds": [
+          "4224MTV",
+          "9609NKV",
+          "6848KYX",
+          "E4574NLX",
+          "4202MWP"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "9008MYW",
+          "1425NKF",
+          "4224MTV",
+          "2387NKG",
+          "9609NKV"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q05",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 244,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.32,
+        "preds": [
+          "4016NKG",
+          "9689NMV",
+          "2626NKZ",
+          "7474NKF",
+          "7471NLW"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "8399MVZ",
+          "1572NGZ",
+          "1388MVP",
+          "5769MVT",
+          "0307NGF"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "7471NLW",
+          "3215NGD",
+          "1718NKG",
+          "6194MZC",
+          "4016NKG"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "7471NLW",
+          "1718NKG",
+          "3215NGD",
+          "7474NKF",
+          "1958NMW"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "7471NLW",
+          "1718NKG",
+          "7474NKF",
+          "1958NMW",
+          "0665NKG"
+        ]
+      }
+    },
+    {
+      "id": "q06",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 72,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.62,
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "3748MZP"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "7021MZH",
+          "3748MZP",
+          "3696MZP",
+          "1579MYY",
+          "1562MYY"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "7021MZH",
+          "3748MZP",
+          "3696MZP",
+          "1579MYY",
+          "1562MYY"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3748MZP",
+          "3696MZP",
+          "7708MYW",
+          "3727MZP",
+          "3380MZP"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3748MZP",
+          "E3080NLC",
+          "7708MYW",
+          "E3080NLZ",
+          "9372NLS"
+        ]
+      }
+    },
+    {
+      "id": "q07",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 334,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.64,
+        "preds": [
+          "5774NMV",
+          "5113NKG",
+          "6556NLY",
+          "9857NKZ",
+          "7131NLY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "5238LPS",
+          "2472NCY",
+          "5026MSC",
+          "8553LMM",
+          "1146LML"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "1966NMW",
+          "7989NMT",
+          "5774NMV",
+          "5113NKG",
+          "6556NLY"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8323NKY",
+          "3620NMW",
+          "7070NKW",
+          "1966NMW",
+          "9841NKZ"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8323NKY",
+          "3620NMW",
+          "7070NKW",
+          "9841NKZ",
+          "5774NMV"
+        ]
+      }
+    },
+    {
+      "id": "q08",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 38,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 2.8,
+        "preds": [
+          "6920NMS",
+          "3759NMP",
+          "3994NMV",
+          "2197NMW",
+          "0610NCH"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "6873NCG",
+          "1485MVY",
+          "1502MVY",
+          "7944MXG",
+          "7627NHD"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "6873NCG",
+          "1485MVY",
+          "1502MVY",
+          "7944MXG",
+          "7627NHD"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2197NMW",
+          "3994NMV",
+          "6873NCG",
+          "3759NMP",
+          "7627NHD"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2197NMW",
+          "3994NMV",
+          "3759NMP",
+          "0610NCH",
+          "6920NMS"
+        ]
+      }
+    },
+    {
+      "id": "q09",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 64,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.08,
+        "preds": [
+          "5965NKY",
+          "9008NLW",
+          "6861MZJ",
+          "2890MYJ",
+          "6365MYX"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "5090NDR",
+          "8388NBV",
+          "5668MZS",
+          "4337NBN",
+          "1729MZK"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "5965NKY",
+          "9008NLW",
+          "6861MZJ",
+          "2890MYJ",
+          "6365MYX"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5965NKY",
+          "5090NDR",
+          "9008NLW",
+          "8388NBV",
+          "6861MZJ"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5965NKY",
+          "9008NLW",
+          "6861MZJ",
+          "2890MYJ",
+          "6365MYX"
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 176,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.36,
+        "preds": [
+          "4938NKF",
+          "1806NKG",
+          "4037NKG",
+          "1031NKG",
+          "4629MYL"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.26,
+        "preds": [
+          "4097MXG",
+          "4153MXG",
+          "4012MXG",
+          "5108MXJ",
+          "4079MXG"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "4938NKF",
+          "1806NKG",
+          "4037NKG",
+          "1031NKG",
+          "4629MYL"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "4938NKF",
+          "1806NKG",
+          "8109MYW",
+          "8386NJP",
+          "7091MZJ"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "4938NKF",
+          "1806NKG",
+          "8109MYW",
+          "8386NJP",
+          "7091MZJ"
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 7,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 3.41,
+        "preds": [
+          "3561MFP",
+          "3646MDZ",
+          "8624LXF",
+          "7173LXS",
+          "7918LTH"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "2087MWV",
+          "2345NHM",
+          "0038MVS",
+          "5669MYY",
+          "4342MYG"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "3561MFP",
+          "3646MDZ",
+          "8624LXF",
+          "7173LXS",
+          "7918LTH"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3561MFP",
+          "2087MWV",
+          "3646MDZ",
+          "2345NHM",
+          "8624LXF"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3561MFP",
+          "3646MDZ",
+          "8624LXF",
+          "7173LXS",
+          "7918LTH"
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 77,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 7.68,
+        "preds": [
+          "0499NMP",
+          "6066NML",
+          "6920NMS",
+          "3759NMP",
+          "3994NMV"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "4301LMZ",
+          "4795LKG",
+          "4779LJD",
+          "9396LJX",
+          "1582MHC"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "7363NCC",
+          "1079NDT",
+          "0499NMP",
+          "6066NML",
+          "6920NMS"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "7363NCC",
+          "3515MZJ",
+          "5777NCF",
+          "0499NMP",
+          "1079NDT"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "7363NCC",
+          "0499NMP",
+          "3515MZJ",
+          "5777NCF",
+          "2412NHW"
+        ]
+      }
+    },
+    {
+      "id": "q13",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 96,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.2,
+        "preds": [
+          "5179MXW",
+          "8113NBM",
+          "4211MYZ",
+          "7025MZJ",
+          "5677MZS"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "6354NGR",
+          "6324MLC",
+          "8702NDP",
+          "5452MZS",
+          "9065MWW"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "5179MXW",
+          "8113NBM",
+          "4211MYZ",
+          "7025MZJ",
+          "5677MZS"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5179MXW",
+          "6354NGR",
+          "8113NBM",
+          "6324MLC",
+          "4211MYZ"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5179MXW",
+          "8113NBM",
+          "4211MYZ",
+          "7025MZJ",
+          "5677MZS"
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 764,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.48,
+        "preds": [
+          "3889NKZ",
+          "6378NKG",
+          "1842NLW",
+          "2623NKC",
+          "8091NMV"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.27,
+        "preds": [
+          "9086MZK",
+          "7801NFB",
+          "7441NDY",
+          "1209MYV",
+          "3880NHC"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.25,
+        "preds": [
+          "3889NKZ",
+          "6378NKG",
+          "1842NLW",
+          "2623NKC",
+          "8091NMV"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3889NKZ",
+          "9086MZK",
+          "6378NKG",
+          "7801NFB",
+          "1842NLW"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3889NKZ",
+          "6378NKG",
+          "1842NLW",
+          "2623NKC",
+          "8091NMV"
+        ]
+      }
+    },
+    {
+      "id": "q15",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 85,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.9,
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "3748MZP",
+          "7708MYW",
+          "3424MZP"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.2,
+        "MRR": 0.25,
+        "tiempo_s": 0.37,
+        "preds": [
+          "1377NJP",
+          "1381NJP",
+          "8141MSN",
+          "6475NBM",
+          "6268MYM"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.24,
+        "preds": [
+          "6475NBM",
+          "3696MZP",
+          "E3080NLZ",
+          "E3080NLC",
+          "3748MZP"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "6475NBM",
+          "3696MZP",
+          "3380MZP",
+          "3727MZP",
+          "3688MZP"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3696MZP",
+          "3380MZP",
+          "3727MZP",
+          "6475NBM",
+          "1579MYY"
+        ]
+      }
+    },
+    {
+      "id": "q16",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 550,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.09,
+        "preds": [
+          "9800NKZ",
+          "2353NMR",
+          "7052NKG",
+          "0499NMP",
+          "2187NLX"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.27,
+        "preds": [
+          "7374NKF",
+          "7045MFC",
+          "2326LXH",
+          "9065MWW",
+          "6324MLC"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.28,
+        "preds": [
+          "7374NKF",
+          "9800NKZ",
+          "2353NMR",
+          "7052NKG",
+          "0499NMP"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "7374NKF",
+          "1031NKG",
+          "9800NKZ",
+          "2353NMR",
+          "7045MFC"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "7374NKF",
+          "9800NKZ",
+          "2353NMR",
+          "7052NKG",
+          "0499NMP"
+        ]
+      }
+    },
+    {
+      "id": "q17",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 462,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.15,
+        "preds": [
+          "2399NLS",
+          "2246NLS",
+          "3692NKX",
+          "1964NMW",
+          "5965NKY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 0.5,
+        "tiempo_s": 0.19,
+        "preds": [
+          "9696MFX",
+          "6261LXZ",
+          "6978LTZ",
+          "2345NHM",
+          "5014LZC"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "2399NLS",
+          "2246NLS",
+          "3692NKX",
+          "1964NMW",
+          "5965NKY"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2399NLS",
+          "9696MFX",
+          "2246NLS",
+          "6261LXZ",
+          "3692NKX"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2399NLS",
+          "2246NLS",
+          "3692NKX",
+          "1964NMW",
+          "5965NKY"
+        ]
+      }
+    },
+    {
+      "id": "q18",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 341,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.65,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "8141MSN",
+          "1381NJP",
+          "1377NJP",
+          "7363NCC",
+          "1560NGT"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 0.5,
+        "tiempo_s": 0.0,
+        "preds": [
+          "9968NKX",
+          "1425NKF",
+          "8141MSN",
+          "2387NKG",
+          "1381NJP"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q19",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 359,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.33,
+        "preds": [
+          "1334NKG",
+          "1333NKG",
+          "2384NKG",
+          "0666NKG",
+          "E0047NKF"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "3212NFB",
+          "5387NJR",
+          "5996MFF",
+          "5989MFF",
+          "6202MCX"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "0933NKH",
+          "1334NKG",
+          "1333NKG",
+          "2384NKG",
+          "0666NKG"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "0933NKH",
+          "0665NKG",
+          "1334NKG",
+          "3212NFB",
+          "1333NKG"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "0933NKH",
+          "1334NKG",
+          "1333NKG",
+          "2384NKG",
+          "0666NKG"
+        ]
+      }
+    },
+    {
+      "id": "q20",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 325,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.24,
+        "preds": [
+          "7978NLY",
+          "8773NLY",
+          "3130NKX",
+          "1317NKC",
+          "1525NKY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "3531NKV",
+          "7441NDY",
+          "4397NHH",
+          "E5736MZS",
+          "1213NHS"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "3531NKV",
+          "8773NLY",
+          "7978NLY",
+          "3130NKX",
+          "1317NKC"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8773NLY",
+          "7978NLY",
+          "3531NKV",
+          "3130NKX",
+          "5964MZD"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "7978NLY",
+          "8773NLY",
+          "3531NKV",
+          "3130NKX",
+          "5964MZD"
+        ]
+      }
+    },
+    {
+      "id": "q21",
+      "categoria": "semantica",
+      "n_relevantes": 3208,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.43,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.2,
+        "preds": [
+          "3919MXL",
+          "6185MZS",
+          "0542MTV",
+          "8578MZN",
+          "2344NHM"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "3919MXL",
+          "2387NKG",
+          "6185MZS",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q22",
+      "categoria": "semantica",
+      "n_relevantes": 42,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 2.85,
+        "preds": [
+          "1173MZG",
+          "0235NBP",
+          "8349NBV",
+          "8978MYW",
+          "8990MXV"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "6354NGR",
+          "7363NCC",
+          "1185NFN",
+          "9065MWW",
+          "6324MLC"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "1173MZG",
+          "0235NBP",
+          "8349NBV",
+          "8978MYW",
+          "8990MXV"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1173MZG",
+          "6354NGR",
+          "0235NBP",
+          "7363NCC",
+          "8349NBV"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1173MZG",
+          "0235NBP",
+          "8349NBV",
+          "8978MYW",
+          "8990MXV"
+        ]
+      }
+    },
+    {
+      "id": "q23",
+      "categoria": "semantica",
+      "n_relevantes": 586,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.79,
+        "preds": [
+          "1425NKF",
+          "2399NLS",
+          "2246NLS",
+          "2351NLZ",
+          "2453NLZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "5406NHV",
+          "8065NBM",
+          "1560NGT",
+          "0387NHC",
+          "2627NBC"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "1425NKF",
+          "2399NLS",
+          "2246NLS",
+          "2351NLZ",
+          "2453NLZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "5406NHV",
+          "2399NLS",
+          "8065NBM",
+          "2246NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2399NLS",
+          "2246NLS",
+          "2351NLZ",
+          "2453NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q24",
+      "categoria": "semantica",
+      "n_relevantes": 2264,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.47,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.26,
+        "preds": [
+          "4314NBN",
+          "7835MYV",
+          "8616NBJ",
+          "3004MZK",
+          "8337NBV"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.25,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "4314NBN",
+          "2387NKG",
+          "7835MYV",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "categoria": "semantica",
+      "n_relevantes": 24,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 2.85,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.26,
+        "preds": [
+          "2080NFC",
+          "8572MXJ",
+          "5209MWN",
+          "9116NJL",
+          "5406NHV"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2387NKG",
+          "1425NKF",
+          "2080NFC",
+          "8572MXJ",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2387NKG",
+          "1425NKF",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "categoria": "semantica",
+      "n_relevantes": 1743,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.11,
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "5940MYB",
+          "7170NDG",
+          "3902MXW",
+          "9284MYW",
+          "8011MYW"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5745NKG",
+          "5940MYB",
+          "6802NLY",
+          "7170NDG",
+          "7978NLY"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      }
+    },
+    {
+      "id": "q27",
+      "categoria": "semantica",
+      "n_relevantes": 1165,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 3.95,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "2387NKG",
+          "0978MYJ",
+          "9054MZY",
+          "0782MPS",
+          "9008MYW"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "2387NKG",
+          "8223NLY",
+          "1425NKF",
+          "2399NLS",
+          "2246NLS"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "1425NKF",
+          "E4574NLX"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2387NKG",
+          "2399NLS",
+          "1425NKF",
+          "2246NLS",
+          "0355NKH"
+        ]
+      }
+    },
+    {
+      "id": "q28",
+      "categoria": "semantica",
+      "n_relevantes": 392,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 3.41,
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "8267NHC",
+          "6312MXB",
+          "4630MYL",
+          "8406MWL",
+          "0072NHD"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 0.3333333333333333,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8624NKG",
+          "5745NKG",
+          "8267NHC",
+          "6802NLY",
+          "6312MXB"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      }
+    },
+    {
+      "id": "q29",
+      "categoria": "ubicacion",
+      "n_relevantes": 146,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 2.01,
+        "preds": [
+          "9841NKZ",
+          "3531NKV",
+          "9065MYW",
+          "6535MXV",
+          "7785MXV"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "7130MGD",
+          "8237NKF",
+          "8138MYW",
+          "1847MXY",
+          "1210NHS"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.24,
+        "preds": [
+          "1847MXY",
+          "0316NBJ",
+          "9841NKZ",
+          "3531NKV",
+          "9065MYW"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3531NKV",
+          "1847MXY",
+          "0481NCL",
+          "0471NCL",
+          "0316NBJ"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3531NKV",
+          "9841NKZ",
+          "0481NCL",
+          "0471NCL",
+          "1847MXY"
+        ]
+      }
+    },
+    {
+      "id": "q30",
+      "categoria": "ubicacion",
+      "n_relevantes": 19,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.11,
+        "preds": [
+          "7628NKZ",
+          "3145NGG",
+          "6849NHD",
+          "2921MZM",
+          "2678MZK"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.21,
+        "preds": [
+          "6848KYX",
+          "6774MPL",
+          "0160MSM",
+          "5755MSK",
+          "2921MZM"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.21,
+        "preds": [
+          "6848KYX",
+          "6774MPL",
+          "0160MSM",
+          "5755MSK",
+          "2921MZM"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2921MZM",
+          "7628NKZ",
+          "3145NGG",
+          "6849NHD",
+          "0160MSM"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "7628NKZ",
+          "2921MZM",
+          "3145NGG",
+          "6849NHD",
+          "2678MZK"
+        ]
+      }
+    },
+    {
+      "id": "q31",
+      "categoria": "ubicacion",
+      "n_relevantes": 39,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.46,
+        "preds": [
+          "2080NFC",
+          "8901NDF",
+          "1891NFC",
+          "2418MYY",
+          "0330MZK"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "8572MXJ",
+          "2080NFC",
+          "1891NFC",
+          "9473NHB",
+          "8901NDF"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.25,
+        "preds": [
+          "8572MXJ",
+          "2080NFC",
+          "1891NFC",
+          "9473NHB",
+          "8901NDF"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2080NFC",
+          "1891NFC",
+          "8901NDF",
+          "9473NHB",
+          "3476NHC"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2080NFC",
+          "8901NDF",
+          "1891NFC",
+          "3476NHC",
+          "9473NHB"
+        ]
+      }
+    },
+    {
+      "id": "q32",
+      "categoria": "ubicacion",
+      "n_relevantes": 89,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.6,
+        "preds": [
+          "1284MYJ",
+          "6663MYK",
+          "9876MYW",
+          "8069MYW",
+          "8362MYK"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "9959NCK",
+          "9195MZV",
+          "6255MYX",
+          "4577NBN",
+          "8933MZV"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "9959NCK",
+          "9195MZV",
+          "4577NBN",
+          "8933MZV",
+          "3227NCJ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "9195MZV",
+          "4577NBN",
+          "9959NCK",
+          "8933MZV",
+          "3227NCJ"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "4577NBN",
+          "9195MZV",
+          "8933MZV",
+          "9959NCK",
+          "9168MZV"
+        ]
+      }
+    },
+    {
+      "id": "q33",
+      "categoria": "refinamiento",
+      "n_relevantes": 1143,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.2,
+        "preds": [
+          "2909NKZ",
+          "8117NKY",
+          "7290NMT",
+          "0056NKH",
+          "E3753NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "6354NGR",
+          "2326LXH",
+          "6324MLC",
+          "9682LZY",
+          "7374NKF"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.21,
+        "preds": [
+          "2909NKZ",
+          "8117NKY",
+          "7290NMT",
+          "0056NKH",
+          "E3753NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2909NKZ",
+          "6354NGR",
+          "8117NKY",
+          "2326LXH",
+          "7290NMT"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2909NKZ",
+          "8117NKY",
+          "7290NMT",
+          "0056NKH",
+          "E3753NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q34",
+      "categoria": "refinamiento",
+      "n_relevantes": 425,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.39,
+        "preds": [
+          "2045NKF",
+          "0666NKG",
+          "2386NKG",
+          "0661NKG",
+          "9603NKV"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "1213NHS",
+          "2350NJP",
+          "0349NFB",
+          "3481NBL",
+          "9305NHW"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "2045NKF",
+          "0666NKG",
+          "2386NKG",
+          "0661NKG",
+          "9603NKV"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2045NKF",
+          "1213NHS",
+          "0666NKG",
+          "2350NJP",
+          "2386NKG"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2045NKF",
+          "0666NKG",
+          "2386NKG",
+          "0661NKG",
+          "9603NKV"
+        ]
+      }
+    },
+    {
+      "id": "q35",
+      "categoria": "refinamiento",
+      "n_relevantes": 50,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.44,
+        "preds": [
+          "0499NMP",
+          "6066NML",
+          "6659NDF",
+          "5777NCF",
+          "3515MZJ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.27,
+        "preds": [
+          "7799MBY",
+          "2745MLJ",
+          "7510MLF",
+          "3363NGF",
+          "1072MYD"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.21,
+        "preds": [
+          "4301LMZ",
+          "0499NMP",
+          "6066NML",
+          "6659NDF",
+          "5777NCF"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "4301LMZ",
+          "0499NMP",
+          "7799MBY",
+          "6066NML",
+          "2745MLJ"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "0499NMP",
+          "6066NML",
+          "4301LMZ",
+          "6659NDF",
+          "5777NCF"
+        ]
+      }
+    },
+    {
+      "id": "q36",
+      "categoria": "refinamiento",
+      "n_relevantes": 24,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 5.43,
+        "preds": [
+          "9065MYW",
+          "6535MXV",
+          "7785MXV",
+          "1864MZK",
+          "1916MZK"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "0720MPZ",
+          "2350NJP",
+          "1211NHS",
+          "1847MXY",
+          "0481NCL"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "9065MYW",
+          "6535MXV",
+          "7785MXV",
+          "1864MZK",
+          "1916MZK"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "9065MYW",
+          "0720MPZ",
+          "6535MXV",
+          "2350NJP",
+          "7785MXV"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "9065MYW",
+          "6535MXV",
+          "7785MXV",
+          "1864MZK",
+          "1916MZK"
+        ]
+      }
+    },
+    {
+      "id": "q37",
+      "categoria": "refinamiento",
+      "n_relevantes": 16,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 6.08,
+        "preds": [
+          "0349NFB",
+          "8601MPJ",
+          "3893MSH",
+          "8287MPJ",
+          "0720MPZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.33,
+        "preds": [
+          "8702NDP",
+          "8388NBV",
+          "5452MZS",
+          "7799MBY",
+          "5090NDR"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "0349NFB",
+          "8601MPJ",
+          "3893MSH",
+          "8287MPJ",
+          "0720MPZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "0349NFB",
+          "8702NDP",
+          "8601MPJ",
+          "8388NBV",
+          "3893MSH"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "0349NFB",
+          "8601MPJ",
+          "3893MSH",
+          "8287MPJ",
+          "0720MPZ"
+        ]
+      }
+    },
+    {
+      "id": "q43",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 3.86,
+        "preds": [
+          "3692NKX",
+          "7737NKY",
+          "3475NKZ",
+          "9658NLV",
+          "8438NKY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.21,
+        "preds": [
+          "8600MJW",
+          "7759MJW",
+          "7750MJW",
+          "8438NKY",
+          "3589NLZ"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.2,
+        "preds": [
+          "8438NKY",
+          "3589NLZ",
+          "8529NKY",
+          "3286NLZ",
+          "8673NKY"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8438NKY",
+          "3589NLZ",
+          "8529NKY",
+          "3286NLZ",
+          "8673NKY"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8438NKY",
+          "8529NKY",
+          "3589NLZ",
+          "3286NLZ",
+          "8673NKY"
+        ]
+      }
+    },
+    {
+      "id": "q44",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 3.56,
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "0299NLV"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "8141MSN",
+          "5802MSN",
+          "8296MPH",
+          "4336MPM",
+          "8366MNR"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "0299NLV"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "E3080NLZ",
+          "8141MSN",
+          "E3080NLC",
+          "5802MSN",
+          "1525NKY"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "0299NLV"
+        ]
+      }
+    },
+    {
+      "id": "q45",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 3.27,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "0341MKR",
+          "2648MKR",
+          "5807MFC",
+          "7102MFC",
+          "1838MZL"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "0341MKR",
+          "2387NKG",
+          "2648MKR",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q46",
+      "categoria": "ambigua",
+      "n_relevantes": 555,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 3.35,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "3963MXG",
+          "3964MXG",
+          "4028MXG",
+          "8760MXJ",
+          "6573MNV"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.17,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "3963MXG",
+          "2387NKG",
+          "3964MXG",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q47",
+      "categoria": "ambigua",
+      "n_relevantes": 2371,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.77,
+        "preds": [
+          "7978NLY",
+          "8773NLY",
+          "3130NKX",
+          "1317NKC",
+          "1525NKY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 0.3333333333333333,
+        "tiempo_s": 0.18,
+        "preds": [
+          "6185MZS",
+          "3476NHC",
+          "3531NKV",
+          "9473NHB",
+          "5456NJP"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "3531NKV",
+          "7978NLY",
+          "8773NLY",
+          "3130NKX",
+          "1317NKC"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3531NKV",
+          "7978NLY",
+          "6185MZS",
+          "8773NLY",
+          "3476NHC"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3531NKV",
+          "7978NLY",
+          "8773NLY",
+          "3130NKX",
+          "1317NKC"
+        ]
+      }
+    },
+    {
+      "id": "q48",
+      "categoria": "ambigua",
+      "n_relevantes": 1608,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 6.39,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 0.3333333333333333,
+        "tiempo_s": 0.19,
+        "preds": [
+          "2627NBC",
+          "2344NHM",
+          "1560NGT",
+          "8279MXJ",
+          "7102MFC"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.31,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2627NBC",
+          "2387NKG",
+          "2344NHM",
+          "2862NKZ"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q49",
+      "categoria": "ambigua",
+      "n_relevantes": 518,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 2.54,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 0.5,
+        "tiempo_s": 0.18,
+        "preds": [
+          "7374NKF",
+          "5507MWV",
+          "8391MWL",
+          "0610NCH",
+          "2051NKY"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.2,
+        "MRR": 0.25,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "7374NKF",
+          "2387NKG",
+          "5507MWV",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q50",
+      "categoria": "ambigua",
+      "n_relevantes": 742,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.59,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.28,
+        "preds": [
+          "0765LXD",
+          "1835MTY",
+          "1185NFN",
+          "9004MXV",
+          "9841NKZ"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.26,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "0765LXD",
+          "2387NKG",
+          "1835MTY",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q51",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 71,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 2.28,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.26,
+        "preds": [
+          "6659NDF",
+          "1703MBM",
+          "6466MDH",
+          "8658NGG",
+          "6490LYR"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.26,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "6659NDF",
+          "2387NKG",
+          "1703MBM",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q52",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 577,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 4.63,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "2229MYY",
+          "1774MZL",
+          "6185MZS",
+          "8045NBM",
+          "0343NDS"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2229MYY",
+          "2387NKG",
+          "1774MZL",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q53",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 103,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 3.45,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.2,
+        "MRR": 0.2,
+        "tiempo_s": 0.17,
+        "preds": [
+          "9360NDC",
+          "0908MFG",
+          "8205NFB",
+          "0316NBJ",
+          "2387NKG"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "2387NKG",
+          "1425NKF",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2387NKG",
+          "1425NKF",
+          "9360NDC",
+          "0908MFG",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2387NKG",
+          "1425NKF",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q54",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 3459,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 2.86,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.21,
+        "preds": [
+          "5745NKG",
+          "1665MCP",
+          "2648MKR",
+          "8288MYW",
+          "1763MTW"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.21,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "5745NKG",
+          "2387NKG",
+          "1665MCP",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q55",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 463,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 3.1,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 0.3333333333333333,
+        "tiempo_s": 0.16,
+        "preds": [
+          "3255MWF",
+          "6659NDF",
+          "7374NKF",
+          "2196NJP",
+          "1592NCH"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "3255MWF",
+          "2387NKG",
+          "6659NDF",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q56",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 18,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 3.97,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.2,
+        "preds": [
+          "9116NJL",
+          "8045NBM",
+          "2229MYY",
+          "1209MYV",
+          "1774MZL"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "9116NJL",
+          "2387NKG",
+          "8045NBM",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q57",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 518,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 3.61,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "4178MBS",
+          "7102MFC",
+          "5014LZC",
+          "6261LXZ",
+          "5344MJM"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "4178MBS",
+          "2387NKG",
+          "7102MFC",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q58",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 161,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 5.37,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "2196NJP",
+          "RR027908",
+          "7374NKF",
+          "4615NKF",
+          "6189MDP"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.29,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 0.5,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2196NJP",
+          "2387NKG",
+          "RR027908",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q59",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 24,
+      "A_buscador": {
+        "n_pred": 2,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 8.38,
+        "preds": [
+          "2309LZR",
+          "1059LTJ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "1785MDD",
+          "5013NHB",
+          "1134MJB",
+          "0543NGR",
+          "7627NHD"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 2,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.16,
+        "preds": [
+          "2309LZR",
+          "1059LTJ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2309LZR",
+          "1785MDD",
+          "1059LTJ",
+          "5013NHB",
+          "1134MJB"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "2309LZR",
+          "1059LTJ",
+          "1785MDD",
+          "5013NHB",
+          "1134MJB"
+        ]
+      }
+    },
+    {
+      "id": "q60",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 237,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 4.84,
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.27,
+        "preds": [
+          "0072NHD",
+          "8624NKG",
+          "8288MYW",
+          "8659NJR",
+          "9116NJL"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.31,
+        "preds": [
+          "8624NKG",
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8624NKG",
+          "5745NKG",
+          "0072NHD",
+          "6802NLY",
+          "7978NLY"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "8624NKG",
+          "7978NLY",
+          "8131NLY"
+        ]
+      }
+    },
+    {
+      "id": "q61",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 2021,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 7.71,
+        "preds": [
+          "8266NKY",
+          "6304NKY",
+          "7737NKY",
+          "2388NKG",
+          "9635NLW"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.26,
+        "preds": [
+          "3956MZK",
+          "2196NJP",
+          "2318MYY",
+          "8188MXJ",
+          "7374NKF"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "8266NKY",
+          "6304NKY",
+          "7737NKY",
+          "2388NKG",
+          "9635NLW"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8266NKY",
+          "3956MZK",
+          "6304NKY",
+          "2196NJP",
+          "7737NKY"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "8266NKY",
+          "6304NKY",
+          "7737NKY",
+          "2388NKG",
+          "9635NLW"
+        ]
+      }
+    },
+    {
+      "id": "q62",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 1845,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 8.1,
+        "preds": [
+          "7978NLY",
+          "8773NLY",
+          "3130NKX",
+          "1317NKC",
+          "1525NKY"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "3130NKX",
+          "2833MKN",
+          "4515MKB",
+          "1134MJB",
+          "8910MYH"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "3130NKX",
+          "7978NLY",
+          "8773NLY",
+          "1317NKC",
+          "1525NKY"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3130NKX",
+          "6398MYK",
+          "7978NLY",
+          "8773NLY",
+          "2833MKN"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "3130NKX",
+          "7978NLY",
+          "8773NLY",
+          "1317NKC",
+          "1525NKY"
+        ]
+      }
+    },
+    {
+      "id": "q63",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 1755,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 3.46,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 0.5,
+        "tiempo_s": 0.18,
+        "preds": [
+          "1274LVN",
+          "7441NDY",
+          "1168NKG",
+          "4053LLN",
+          "2751NKC"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "1274LVN",
+          "2387NKG",
+          "7441NDY",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q64",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 476,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 3.02,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "3332NBR",
+          "2627NBC",
+          "7904LMG",
+          "8065NBM",
+          "5739MWG"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "3332NBR",
+          "2387NKG",
+          "2627NBC",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q65",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 948,
+      "A_buscador": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 5.13,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "B_faiss": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "tiempo_s": 0.18,
+        "preds": [
+          "0499NMP",
+          "7648NHD",
+          "6659NDF",
+          "1592NCH",
+          "9658NBT"
+        ]
+      },
+      "C_hibrido": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.19,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      },
+      "D_fusion": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "MRR": 0.5,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "0499NMP",
+          "2387NKG",
+          "7648NHD",
+          "2399NLS"
+        ]
+      },
+      "E_fusion_pond": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "tiempo_s": 0.0,
+        "preds": [
+          "1425NKF",
+          "2387NKG",
+          "2399NLS",
+          "2246NLS",
+          "2862NKZ"
+        ]
+      }
+    }
+  ],
+  "agregados": {
+    "global": {
+      "A_buscador": {
+        "P@1": 0.7667,
+        "P@3": 0.75,
+        "P@5": 0.74,
+        "MRR": 0.7667,
+        "tiempo_s": 4.3017,
+        "no_respuesta_pct": 0.0
+      },
+      "B_faiss": {
+        "P@1": 0.4,
+        "P@3": 0.4111,
+        "P@5": 0.4167,
+        "MRR": 0.4547,
+        "tiempo_s": 0.2565,
+        "no_respuesta_pct": 0.0
+      },
+      "C_hibrido": {
+        "P@1": 0.7667,
+        "P@3": 0.75,
+        "P@5": 0.74,
+        "MRR": 0.7667,
+        "tiempo_s": 0.1968,
+        "no_respuesta_pct": 0.0
+      },
+      "D_fusion": {
+        "P@1": 0.75,
+        "P@3": 0.6333,
+        "P@5": 0.6133,
+        "MRR": 0.7847,
+        "tiempo_s": 0.0,
+        "no_respuesta_pct": 0.0
+      },
+      "E_fusion_pond": {
+        "P@1": 0.7667,
+        "P@3": 0.7444,
+        "P@5": 0.73,
+        "MRR": 0.7667,
+        "tiempo_s": 0.0,
+        "no_respuesta_pct": 0.0
+      }
+    },
+    "por_categoria": {
+      "filtro_modelo": {
+        "n": 10,
+        "A_buscador": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 4.015
+        },
+        "B_faiss": {
+          "P@1": 0.8,
+          "P@3": 0.8333,
+          "P@5": 0.82,
+          "MRR": 0.8333,
+          "tiempo_s": 0.525
+        },
+        "C_hibrido": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 0.178
+        },
+        "D_fusion": {
+          "P@1": 1.0,
+          "P@3": 0.9333,
+          "P@5": 0.92,
+          "MRR": 1.0,
+          "tiempo_s": 0.0
+        },
+        "E_fusion_pond": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 0.0
+        }
+      },
+      "filtro_tecnico": {
+        "n": 10,
+        "A_buscador": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 0.98,
+          "MRR": 1.0,
+          "tiempo_s": 4.413
+        },
+        "B_faiss": {
+          "P@1": 0.5,
+          "P@3": 0.5,
+          "P@5": 0.5,
+          "MRR": 0.575,
+          "tiempo_s": 0.217
+        },
+        "C_hibrido": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 0.98,
+          "MRR": 1.0,
+          "tiempo_s": 0.199
+        },
+        "D_fusion": {
+          "P@1": 0.9,
+          "P@3": 0.8333,
+          "P@5": 0.84,
+          "MRR": 0.95,
+          "tiempo_s": 0.0
+        },
+        "E_fusion_pond": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 0.98,
+          "MRR": 1.0,
+          "tiempo_s": 0.0
+        }
+      },
+      "semantica": {
+        "n": 8,
+        "A_buscador": {
+          "P@1": 0.625,
+          "P@3": 0.625,
+          "P@5": 0.625,
+          "MRR": 0.625,
+          "tiempo_s": 4.1075
+        },
+        "B_faiss": {
+          "P@1": 0.375,
+          "P@3": 0.2917,
+          "P@5": 0.3,
+          "MRR": 0.375,
+          "tiempo_s": 0.2013
+        },
+        "C_hibrido": {
+          "P@1": 0.625,
+          "P@3": 0.625,
+          "P@5": 0.625,
+          "MRR": 0.625,
+          "tiempo_s": 0.1925
+        },
+        "D_fusion": {
+          "P@1": 0.625,
+          "P@3": 0.5417,
+          "P@5": 0.5,
+          "MRR": 0.6667,
+          "tiempo_s": 0.0
+        },
+        "E_fusion_pond": {
+          "P@1": 0.625,
+          "P@3": 0.625,
+          "P@5": 0.625,
+          "MRR": 0.625,
+          "tiempo_s": 0.0
+        }
+      },
+      "ubicacion": {
+        "n": 4,
+        "A_buscador": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 3.045
+        },
+        "B_faiss": {
+          "P@1": 1.0,
+          "P@3": 0.9167,
+          "P@5": 0.95,
+          "MRR": 1.0,
+          "tiempo_s": 0.18
+        },
+        "C_hibrido": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 0.22
+        },
+        "D_fusion": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 0.0
+        },
+        "E_fusion_pond": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 0.0
+        }
+      },
+      "refinamiento": {
+        "n": 5,
+        "A_buscador": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 5.508
+        },
+        "B_faiss": {
+          "P@1": 0.0,
+          "P@3": 0.0,
+          "P@5": 0.0,
+          "MRR": 0.0,
+          "tiempo_s": 0.224
+        },
+        "C_hibrido": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 0.188
+        },
+        "D_fusion": {
+          "P@1": 1.0,
+          "P@3": 0.6667,
+          "P@5": 0.6,
+          "MRR": 1.0,
+          "tiempo_s": 0.0
+        },
+        "E_fusion_pond": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0,
+          "tiempo_s": 0.0
+        }
+      },
+      "vacia": {
+        "n": 3,
+        "A_buscador": {
+          "P@1": 0.0,
+          "P@3": 0.0,
+          "P@5": 0.0,
+          "MRR": 0.0,
+          "tiempo_s": 3.5633
+        },
+        "B_faiss": {
+          "P@1": 0.0,
+          "P@3": 0.0,
+          "P@5": 0.0,
+          "MRR": 0.0,
+          "tiempo_s": 0.19
+        },
+        "C_hibrido": {
+          "P@1": 0.0,
+          "P@3": 0.0,
+          "P@5": 0.0,
+          "MRR": 0.0,
+          "tiempo_s": 0.1833
+        },
+        "D_fusion": {
+          "P@1": 0.0,
+          "P@3": 0.0,
+          "P@5": 0.0,
+          "MRR": 0.0,
+          "tiempo_s": 0.0
+        },
+        "E_fusion_pond": {
+          "P@1": 0.0,
+          "P@3": 0.0,
+          "P@5": 0.0,
+          "MRR": 0.0,
+          "tiempo_s": 0.0
+        }
+      },
+      "ambigua": {
+        "n": 5,
+        "A_buscador": {
+          "P@1": 0.6,
+          "P@3": 0.6,
+          "P@5": 0.6,
+          "MRR": 0.6,
+          "tiempo_s": 4.128
+        },
+        "B_faiss": {
+          "P@1": 0.0,
+          "P@3": 0.2,
+          "P@5": 0.2,
+          "MRR": 0.2333,
+          "tiempo_s": 0.198
+        },
+        "C_hibrido": {
+          "P@1": 0.6,
+          "P@3": 0.6,
+          "P@5": 0.6,
+          "MRR": 0.6,
+          "tiempo_s": 0.22
+        },
+        "D_fusion": {
+          "P@1": 0.6,
+          "P@3": 0.4,
+          "P@5": 0.4,
+          "MRR": 0.65,
+          "tiempo_s": 0.0
+        },
+        "E_fusion_pond": {
+          "P@1": 0.6,
+          "P@3": 0.6,
+          "P@5": 0.6,
+          "MRR": 0.6,
+          "tiempo_s": 0.0
+        }
+      },
+      "semantica_avanzada": {
+        "n": 15,
+        "A_buscador": {
+          "P@1": 0.6,
+          "P@3": 0.5333,
+          "P@5": 0.5067,
+          "MRR": 0.6,
+          "tiempo_s": 4.6607
+        },
+        "B_faiss": {
+          "P@1": 0.2667,
+          "P@3": 0.2889,
+          "P@5": 0.3067,
+          "MRR": 0.3356,
+          "tiempo_s": 0.1973
+        },
+        "C_hibrido": {
+          "P@1": 0.6,
+          "P@3": 0.5333,
+          "P@5": 0.5067,
+          "MRR": 0.6,
+          "tiempo_s": 0.202
+        },
+        "D_fusion": {
+          "P@1": 0.6,
+          "P@3": 0.4444,
+          "P@5": 0.4133,
+          "MRR": 0.6667,
+          "tiempo_s": 0.0
+        },
+        "E_fusion_pond": {
+          "P@1": 0.6,
+          "P@3": 0.5111,
+          "P@5": 0.4667,
+          "MRR": 0.6,
+          "tiempo_s": 0.0
+        }
+      }
+    }
+  },
+  "config": {
+    "k": 5,
+    "tiempo_total_s": 286.1,
+    "n_consultas": 60
+  }
+}

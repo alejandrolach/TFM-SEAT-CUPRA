@@ -44,7 +44,9 @@ Salida (deduplicada por URL):
 """
 import asyncio
 import json
+import os
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -55,9 +57,9 @@ from playwright.async_api import async_playwright, BrowserContext, Page
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 BASE_URL = "https://www.dasweltauto.es/esp/seat"
-PER_PAGE = 100              # coches por petición AJAX (default web 23, soporta más)
-WORKERS_FASE2 = 8           # concurrencia en visitas individuales (verificado: óptimo)
-TIMEOUT_PAGINA = 45_000     # ms
+PER_PAGE = int(os.environ.get("SCRAPER_PER_PAGE", 100))           # coches por petición AJAX
+WORKERS_FASE2 = int(os.environ.get("SCRAPER_WORKERS", 8))        # concurrencia fase 2
+TIMEOUT_PAGINA = int(os.environ.get("SCRAPER_TIMEOUT", 45_000))  # ms timeout por página
 
 CSV_OUT = OUTPUT_DIR / "coches_seat.csv"
 PARQUET_OUT = OUTPUT_DIR / "coches_seat.parquet"
@@ -77,6 +79,7 @@ COLUMNAS_FINALES = [
     "color", "año_produccion", "precio_eur", "consumo_l100km", "co2_g_km",
     "concesionario", "ciudad", "cp", "url",
     "financiacion_texto", "financiacion_extendida", "financiacion_cuotas",
+    "scraped_at",
 ]
 
 
@@ -233,11 +236,27 @@ async def fase1_listado(ctx: BrowserContext) -> list[dict]:
 # ──────────────────────────────────────────────────────────────────────────────
 # FASE 2 — Financiación desde la página individual (paralelo)
 # ──────────────────────────────────────────────────────────────────────────────
+# Espera explícita a que el JS rellene el bloque de financiación. La web usa
+# Turbo Drive: los eventos `domcontentloaded` / `load` disparan demasiado
+# pronto y no garantizan que el bloque esté renderizado. Por eso usamos
+# `wait_until="commit"` (vuelta del primer byte) y luego `wait_for_function`
+# que espera a que `p.financeDatesBis` tenga texto (timeout 10 s; si no
+# llega, ese coche no tiene oferta financiera).
+FIN_READY_JS = (
+    "() => { const p = document.querySelector('p.financeDatesBis'); "
+    "return p && p.textContent.trim().length > 0; }"
+)
+
+
 async def extraer_finance(ctx: BrowserContext, url: str) -> tuple[str, dict]:
     page = await ctx.new_page()
     try:
-        await page.goto(url, wait_until="domcontentloaded", timeout=TIMEOUT_PAGINA)
-        await page.wait_for_timeout(1_200)
+        await page.goto(url, wait_until="commit", timeout=TIMEOUT_PAGINA)
+        try:
+            await page.wait_for_function(FIN_READY_JS, timeout=10_000)
+        except Exception:
+            # No se rellena en 10 s -> probablemente el coche no tiene finance
+            pass
         html = await page.content()
         soup = BeautifulSoup(html, "html.parser")
         fin_p = soup.find("p", class_="financeDatesBis")
@@ -262,12 +281,13 @@ async def extraer_finance(ctx: BrowserContext, url: str) -> tuple[str, dict]:
             pass
 
 
-async def fase2_finance(ctx: BrowserContext, urls: list[str]) -> dict[str, dict]:
+async def fase2_finance(ctx: BrowserContext, urls: list[str], workers: int | None = None) -> dict[str, dict]:
+    workers = workers or WORKERS_FASE2
     print("\n" + "=" * 60)
-    print(f"FASE 2 — Financiación de {len(urls)} URLs (workers={WORKERS_FASE2})")
+    print(f"FASE 2 — Financiación de {len(urls)} URLs (workers={workers})")
     print("=" * 60)
 
-    sem = asyncio.Semaphore(WORKERS_FASE2)
+    sem = asyncio.Semaphore(workers)
     resultados: dict[str, dict] = {}
     procesados = [0]
     total = len(urls)
@@ -306,8 +326,11 @@ def guardar(df: pd.DataFrame, etiqueta: str = "") -> None:
 # ──────────────────────────────────────────────────────────────────────────────
 # Main
 # ──────────────────────────────────────────────────────────────────────────────
-async def main() -> None:
+async def main(workers: int | None = None) -> None:
     t0 = time.time()
+    workers = workers or WORKERS_FASE2
+
+    scraped_at = datetime.now(timezone.utc).isoformat()
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(headless=True)
         ctx = await browser.new_context(ignore_https_errors=True, user_agent=UA)
@@ -319,10 +342,11 @@ async def main() -> None:
             .drop_duplicates(subset=["url"])
             .reset_index(drop=True)
         )
+        df["scraped_at"] = scraped_at
         guardar(df, "[fase 1, finance solo de página 1]")
 
         # FASE 2
-        finance = await fase2_finance(ctx, df["url"].tolist())
+        finance = await fase2_finance(ctx, df["url"].tolist(), workers=workers)
         df_fin = (
             pd.DataFrame.from_dict(finance, orient="index")
             .reset_index()
@@ -345,7 +369,7 @@ async def main() -> None:
 
     t = time.time() - t0
     n_total = len(df)
-    n_con_fin = (df["financiacion_texto"].astype(str).str.strip() != "").sum()
+    n_con_fin = (df["financiacion_texto"].fillna("").astype(str).str.strip() != "").sum()
     print(
         f"\n=== TOTAL: {t:.0f}s ({t/60:.1f} min) — "
         f"{n_total} coches únicos, "

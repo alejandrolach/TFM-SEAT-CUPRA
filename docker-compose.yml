@@ -1,0 +1,20 @@
+services:
+  scraper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tfm-scraper
+    environment:
+      - SCRAPER_MODE=full
+      - SCRAPER_WORKERS=8
+      - DRY_RUN=false
+      - SKIP_UPLOAD=false
+      - AWS_BUCKET=tfm-seatcode-bronze
+      - AWS_PREFIX=dasweltauto/seat
+      - AWS_REGION=eu-west-1
+    env_file:
+      - .env
+    volumes:
+      - ./data/raw:/app/data/raw
+      - ${USERPROFILE}/.aws:/root/.aws:ro
+    restart: "no"

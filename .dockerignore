@@ -1,0 +1,15 @@
+venv/
+.git/
+.gitignore
+.gitattributes
+.env
+docs/
+_legacy/
+*.md
+**/__pycache__/
+**/*.pyc
+.terraform/
+terraform.tfstate*
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl

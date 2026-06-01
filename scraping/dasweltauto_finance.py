@@ -16,15 +16,25 @@ ESTRATEGIA aplicada:
     inmediatamente sin esperar a recursos.
   - Después wait_for_function que espera a que p.financeDatesBis tenga
     texto (timeout 10s). El JS rellena el campo en ~1-2s con 1 worker.
-  - 8 workers concurrentes (test_concurrency.py: óptimo en este equipo,
-    1.33 URL/s; a más concurrencia hay contención local CPU/Chrome y el
-    throughput agregado baja).
+  - Concurrencia configurable (--workers N). Default 4 (más conservador
+    para evitar la zona muerta del anti-bot que vimos el 09/05 y 10/05;
+    8 workers es óptimo cuando el anti-bot está calmado pero arriesgado).
 
-ETA: ~45 min para 3578 URLs.
+CLI:
+  --workers N        Concurrencia de fase 2. Default 4.
+  --solo-vacias      Procesa solo las URLs cuya `financiacion_texto` esté
+                     vacía en el CSV actual y mergea preservando el resto
+                     (no sobrescribe finance ya capturada).
+
+ETA: ~40 min con 4 workers para 1700 URLs vacías; ~45 min con 8 workers
+para las 3578 completas.
 """
+import argparse
 import asyncio
 import json
+import os
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -38,8 +48,7 @@ CSV_OUT = OUTPUT_DIR / "coches_seat.csv"
 PARQUET_OUT = OUTPUT_DIR / "coches_seat.parquet"
 CHECKPOINT_CSV = OUTPUT_DIR / "_finance_checkpoint.csv"
 
-WORKERS = 8
-TIMEOUT_PAGINA = 45_000
+TIMEOUT_PAGINA = int(os.environ.get("SCRAPER_TIMEOUT", 45_000))
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -55,6 +64,7 @@ COLUMNAS_FINALES = [
     "color", "año_produccion", "precio_eur", "consumo_l100km", "co2_g_km",
     "concesionario", "ciudad", "cp", "url",
     "financiacion_texto", "financiacion_extendida", "financiacion_cuotas",
+    "scraped_at",
 ]
 
 
@@ -97,11 +107,12 @@ async def extraer_finance(ctx: BrowserContext, url: str) -> tuple[str, dict]:
             pass
 
 
-async def fase2_finance(ctx: BrowserContext, urls: list[str]) -> dict[str, dict]:
-    print(f"FASE 2 — finance de {len(urls)} URLs (workers={WORKERS})")
+async def fase2_finance(ctx: BrowserContext, urls: list[str], workers: int | None = None) -> dict[str, dict]:
+    workers = workers or int(os.environ.get("SCRAPER_WORKERS", 4))
+    print(f"FASE 2 — finance de {len(urls)} URLs (workers={workers})")
     print("-" * 60)
 
-    sem = asyncio.Semaphore(WORKERS)
+    sem = asyncio.Semaphore(workers)
     resultados: dict[str, dict] = {}
     procesados = [0]
     total = len(urls)
@@ -134,12 +145,27 @@ async def fase2_finance(ctx: BrowserContext, urls: list[str]) -> dict[str, dict]
     return resultados
 
 
-async def main() -> None:
+FIN_COLS = ["financiacion_texto", "financiacion_extendida", "financiacion_cuotas"]
+
+
+async def run(workers: int = 4, solo_vacias: bool = False) -> dict[str, Any]:
+    """Ejecuta la fase 2 de financiación. Retorna stats."""
     t0 = time.time()
+    scraped_at = datetime.now(timezone.utc).isoformat()
     df_base = pd.read_csv(CSV_OUT)
     print(f"Cargado {CSV_OUT.name}: {len(df_base)} filas")
 
-    urls = df_base["url"].tolist()
+    if solo_vacias and "financiacion_texto" in df_base.columns:
+        fin_actual = df_base["financiacion_texto"].fillna("").astype(str).str.strip()
+        urls = df_base.loc[fin_actual == "", "url"].tolist()
+        print(f"--solo-vacias: {len(urls)} URLs sin finance a reintentar "
+              f"(de {len(df_base)} totales).")
+    else:
+        urls = df_base["url"].tolist()
+
+    if not urls:
+        print("Nada que procesar.")
+        return {"final": 0, "con_finance": 0}
 
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(headless=True)
@@ -150,7 +176,7 @@ async def main() -> None:
         await warm.goto("https://www.dasweltauto.es/esp/seat", wait_until="domcontentloaded", timeout=60_000)
         await warm.close()
 
-        finance = await fase2_finance(ctx, urls)
+        finance = await fase2_finance(ctx, urls, workers)
         await ctx.close()
         await browser.close()
 
@@ -160,9 +186,20 @@ async def main() -> None:
         .rename(columns={"index": "url"})
     )
 
-    # Sobrescribir financiacion_texto con el de fase 2 (más completo)
-    df = df_base.drop(columns=[c for c in ["financiacion_texto"] if c in df_base.columns])
-    df = df.merge(df_fin, on="url", how="left")
+    if solo_vacias:
+        df = df_base.copy()
+        df_idx = df.set_index("url")
+        fin_idx = df_fin.set_index("url")
+        for col in FIN_COLS:
+            if col in fin_idx.columns:
+                if col not in df_idx.columns:
+                    df_idx[col] = ""
+                df_idx.loc[fin_idx.index, col] = fin_idx[col]
+        df = df_idx.reset_index()
+    else:
+        df = df_base.drop(columns=[c for c in FIN_COLS if c in df_base.columns])
+        df = df.merge(df_fin, on="url", how="left")
+        df["scraped_at"] = scraped_at
 
     cols = [c for c in COLUMNAS_FINALES if c in df.columns]
     df = df[cols]
@@ -175,11 +212,26 @@ async def main() -> None:
 
     t = time.time() - t0
     n_total = len(df)
-    n_con_fin = (df["financiacion_texto"].astype(str).str.strip() != "").sum()
+    n_con_fin = (df["financiacion_texto"].fillna("").astype(str).str.strip() != "").sum()
     print(
         f"\n=== TOTAL: {t:.0f}s ({t/60:.1f} min) — "
         f"{n_total} coches, {n_con_fin} con finance ({n_con_fin*100/n_total:.1f}%) ==="
     )
+    if solo_vacias:
+        recuperadas = (df_fin["financiacion_texto"].fillna("").astype(str).str.strip() != "").sum()
+        print(f"Recuperadas en este retry: {recuperadas} de {len(urls)}")
+
+    return {"final": n_total, "con_finance": n_con_fin, "tiempo_s": t}
+
+
+async def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--workers", type=int, default=4,
+                    help="concurrencia fase 2 (default 4)")
+    ap.add_argument("--solo-vacias", action="store_true",
+                    help="reprocesa solo URLs cuya financiacion_texto este vacia y preserva el resto")
+    args = ap.parse_args()
+    await run(workers=args.workers, solo_vacias=args.solo_vacias)
 
 
 if __name__ == "__main__":
