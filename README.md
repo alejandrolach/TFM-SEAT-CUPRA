@@ -7,7 +7,7 @@ Sistema end-to-end que permite buscar y recomendar vehículos de ocasión SEAT y
 ## Arquitectura en una mirada
 
 ```
-Scraping (Playwright, ECS Fargate cron)
+Scraping (Playwright, ECS Fargate cron lunes y jueves)
     → Bronze (S3, parquet histórico)
     → Silver (S3, 6 tablas SCD2 + event-log + lifecycle)
     → Gold (S3, 4 tablas curadas SEAT+CUPRA)
@@ -16,7 +16,7 @@ Scraping (Playwright, ECS Fargate cron)
     → Streamlit (chat conversacional)
 ```
 
-Las tres primeras capas están **automatizadas en AWS** (event-driven, ~1,62 USD/mes). El chatbot vive **en local** (decisión deliberada para defender el TFM sin coste de despliegue).
+La cadena de datos (scraping → bronze → silver → gold) está **automatizada en AWS** (event-driven). El índice FAISS local se refresca solo (tarea programada). El chatbot vive **en local** (decisión deliberada para defender el TFM sin coste de despliegue; el despliegue cloud está documentado como arquitectura de producción).
 
 ## Arrancar el chatbot
 
@@ -32,14 +32,22 @@ venv\Scripts\streamlit.exe run frontend/app.py
 
 ## Evaluación cuantitativa
 
-Comparación de 3 modos de retrieval (Buscador estructural, FAISS semántico, Híbrido) sobre 65 consultas anotadas:
+Comparación de **7 estrategias de retrieval (A–G)** —Buscador estructural, FAISS semántico, híbrido secuencial, *late fusion* (RRF simétrico y ponderado) y enrutado condicional (duro y suave)— sobre un *golden set* de **100 consultas** anotadas (P@1/3/5, MRR):
 
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
 venv\Scripts\python.exe -m scripts.evaluar_recomendador
 ```
 
-Resultados y discusión: [`docs/evaluacion_recomendador.md`](docs/evaluacion_recomendador.md).
+**Hallazgo clave:** ninguna intervención del lado del retrieval supera al Buscador estructural → el cuello de botella es el **Interpretador (NLU)**. Resultados y discusión: [`docs/evaluacion_recomendador.md`](docs/evaluacion_recomendador.md).
+
+## Tests
+
+```powershell
+venv\Scripts\python.exe -m pytest tests/ -q
+```
+
+20 tests de las piezas deterministas (guardrail anti-scrape, fusión RRF, Buscador, Validador).
 
 ## Documentación
 
@@ -48,6 +56,10 @@ Resultados y discusión: [`docs/evaluacion_recomendador.md`](docs/evaluacion_rec
 - **[`docs/evaluacion_recomendador.md`](docs/evaluacion_recomendador.md)** — evaluación cuantitativa con tablas y discusión (citable directo en la memoria del TFM).
 - **[`docs/TFM_Documentacion.docx`](docs/TFM_Documentacion.docx)** — documentación exhaustiva del scraping.
 - **[`docs/Silver_2.0_y_Automatizacion_Event_Driven.md`](docs/Silver_2.0_y_Automatizacion_Event_Driven.md)** — pipeline silver y su automatización.
+- **[`docs/escalabilidad_y_arquitectura_produccion.md`](docs/escalabilidad_y_arquitectura_produccion.md)** — qué escala y qué no, y camino a "big data" (pandas→Spark, FAISS→vector store gestionado, Titan, Fargate Service).
+- **[`docs/decision_embeddings.md`](docs/decision_embeddings.md)** — bge-m3 vs Titan vs Gemini (decisión y trade-offs).
+- **[`docs/frontend_streamlit_buenas_practicas.md`](docs/frontend_streamlit_buenas_practicas.md)** — buenas prácticas, limitaciones y escalado de la capa Streamlit.
+- **[`docs/incidente_2026-06-01_scrape_parcial.md`](docs/incidente_2026-06-01_scrape_parcial.md)** — incidente anti-bot, guardrail y resiliencia del pipeline.
 
 ## Estructura del proyecto (vista rápida)
 
@@ -58,11 +70,12 @@ TFM/
 ├── rag/              indexer FAISS + retriever bge-m3
 ├── agents/           5 agentes + grafo LangGraph
 ├── frontend/         Streamlit
-├── evaluation/       golden set + script de métricas
+├── evaluation/       golden set (100 consultas) + script de métricas
+├── tests/            suite pytest (piezas deterministas)
 ├── data/             raw, silver, gold, faiss_index (local)
 ├── docs/             documentación citable
-├── infrastructure/   Terraform (3 .tf, 48 recursos en AWS)
-├── scripts/          QA, evaluación, utilidades
+├── infrastructure/   Terraform (3 .tf) + recursos AWS
+├── scripts/          QA, evaluación, refresh_chatbot, utilidades
 └── .md         ← empezar aquí
 ```
 
