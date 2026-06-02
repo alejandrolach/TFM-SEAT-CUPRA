@@ -24,6 +24,23 @@ __pycache__/
 # Logs (p. ej. tarea programada refresh_chatbot)
 logs/
 
+# LaTeX (artefactos de compilación de la memoria; el PDF se regenera)
+memoria/*.aux
+memoria/*.log
+memoria/*.toc
+memoria/*.lof
+memoria/*.lot
+memoria/*.out
+memoria/*.bbl
+memoria/*.bcf
+memoria/*.blg
+memoria/*.run.xml
+memoria/*.fls
+memoria/*.fdb_latexmk
+memoria/*.synctex.gz
+memoria/*.pdf
+memoria/referencias.bib
+
 # Capturas y recursos de marca sueltos en la raíz (los usados están en frontend/assets/)
 /Captura de pantalla*.png
 /Cupra.svg
