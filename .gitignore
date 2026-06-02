@@ -23,3 +23,11 @@ __pycache__/
 
 # Logs (p. ej. tarea programada refresh_chatbot)
 logs/
+
+# Capturas y recursos de marca sueltos en la raíz (los usados están en frontend/assets/)
+/Captura de pantalla*.png
+/Cupra.svg
+/cupra.jpeg
+/images.png
+/images.jpg
+/SEAT_CUPRA_logo_002_HQ.jpg
