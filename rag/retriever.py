@@ -17,13 +17,14 @@ from pathlib import Path
 
 import faiss
 import numpy as np
-import ollama
+
+from rag.embeddings import embed_texts, embed_model_name
 
 _HERE = Path(__file__).resolve().parent
 ROOT  = _HERE.parent
 
 DEFAULT_INDEX_DIR = str(ROOT / "data" / "faiss_index")
-EMBEDDING_MODEL   = "bge-m3"
+EMBEDDING_MODEL   = embed_model_name()
 
 
 class Retriever:
@@ -38,8 +39,7 @@ class Retriever:
         print(f"Índice FAISS cargado: {self._index.ntotal} vectores")
 
     def _embed(self, query: str) -> np.ndarray:
-        resp = ollama.embed(model=EMBEDDING_MODEL, input=[query])
-        vec  = np.array(resp.embeddings, dtype=np.float32)
+        vec = embed_texts([query])
         faiss.normalize_L2(vec)
         return vec
 

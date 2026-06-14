@@ -1,0 +1,178 @@
+# Golden set de NLU — extracción de filtros del Interpretador (agents/interpretador.py)
+#
+# Mide cuánto acierta el Interpretador (LLM) al convertir lenguaje natural en filtros
+# estructurados. Es el CUELLO DE BOTELLA identificado en la evaluación de retrieval
+# (cap. 6 del TFM): aquí se mide de forma directa y objetiva.
+#
+# Cada caso: { id, mensaje, esperado: {campo: valor, ...}, nota }.
+#   - 'esperado' lista SOLO los campos que el Interpretador debe extraer; el resto se
+#     asume null. Un caso con 'esperado: {}' significa que NO debe extraer ningún filtro
+#     estructurado (arquetipos de uso -> texto_libre; atributos que el catálogo no tiene
+#     -> no inventar).
+#   - Valores canónicos (validados contra gold_taxonomia):
+#       combustible: Gasolina | Híbrido | Diésel | Eléctrico   (no hay enchufable)
+#       transmision_tipo: automatico | manual                   (sin tilde)
+#       tipo_carroceria: SUV | Berlina | Todo Terreno | Compacto | Familiar | Utilitario | Monovolumen
+#       eficiencia: A | B | C | D                               (no existe ECO/CERO)
+#       fabricante: SEAT | CUPRA
+#
+# Métricas (scripts/evaluar_nlu.py): joint accuracy (caso exacto), slot precision/recall/F1.
+
+# ── Precio (absoluto) ────────────────────────────────────────────────────────────
+- id: precio_menos_20k
+  mensaje: "quiero un coche por menos de 20.000 euros"
+  esperado: {precio_max: 20000}
+  nota: 'precio máximo explícito'
+- id: precio_rango
+  mensaje: "busco algo entre 25.000 y 40.000 euros"
+  esperado: {precio_min: 25000, precio_max: 40000}
+  nota: 'rango de precio'
+- id: precio_no_pasa_30k
+  mensaje: "un coche de segunda mano que no pase de 30.000 euros"
+  esperado: {precio_max: 30000}
+  nota: '"no pasar de" = máximo'
+- id: precio_no_mas_25k
+  mensaje: "no quiero gastar más de 25.000"
+  esperado: {precio_max: 25000}
+  nota: '"no gastar más de" = máximo'
+- id: precio_mas_45k
+  mensaje: "quiero un coche de más de 45.000 euros"
+  esperado: {precio_min: 45000}
+  nota: '"más de" = mínimo (caso clásicamente ambiguo)'
+- id: precio_maximo_45k
+  mensaje: "ponme un máximo de 45.000 euros"
+  esperado: {precio_max: 45000}
+  nota: '"máximo" = precio_max'
+
+# ── Cuota / financiación / entrada ───────────────────────────────────────────────
+- id: cuota_300_mes
+  mensaje: "busco un coche por menos de 300 euros al mes"
+  esperado: {cuota_max: 300}
+  nota: 'cuota mensual, no precio total'
+- id: sin_entrada
+  mensaje: "quiero un coche sin entrada"
+  esperado: {sin_entrada: true}
+  nota: 'sin entrada inicial'
+
+# ── Kilometraje ──────────────────────────────────────────────────────────────────
+- id: km_menos_50k
+  mensaje: "busco un coche con menos de 50.000 km"
+  esperado: {km_max: 50000}
+- id: km_hasta_80k
+  mensaje: "pueden ser hasta 80.000 km"
+  esperado: {km_max: 80000}
+- id: km_no_mas_60k
+  mensaje: "no más de 60.000 km"
+  esperado: {km_max: 60000}
+
+# ── Combustible ──────────────────────────────────────────────────────────────────
+- id: comb_diesel
+  mensaje: "quiero un coche diésel"
+  esperado: {combustible: Diésel}
+- id: comb_hibrido
+  mensaje: "busco un híbrido"
+  esperado: {combustible: Híbrido}
+- id: comb_electrico
+  mensaje: "quiero un coche eléctrico de segunda mano"
+  esperado: {combustible: Eléctrico}
+- id: comb_gasolina
+  mensaje: "prefiero gasolina"
+  esperado: {combustible: Gasolina}
+- id: comb_hibrido_enchufable
+  mensaje: "busco un híbrido enchufable"
+  esperado: {combustible: Híbrido}
+  nota: 'no hay enchufable en catálogo; lo más cercano es Híbrido'
+
+# ── Transmisión ──────────────────────────────────────────────────────────────────
+- id: trans_automatico
+  mensaje: "quiero un coche automático"
+  esperado: {transmision_tipo: automatico}
+- id: trans_manual
+  mensaje: "busco un coche manual barato"
+  esperado: {transmision_tipo: manual}
+
+# ── Potencia ─────────────────────────────────────────────────────────────────────
+- id: pot_gasolina_200
+  mensaje: "quiero un coche gasolina con más de 200 caballos"
+  esperado: {combustible: Gasolina, potencia_min: 200}
+- id: pot_300
+  mensaje: "busco un coche de más de 300 CV"
+  esperado: {potencia_min: 300}
+- id: pot_min_250
+  mensaje: "quiero mínimo 250 CV"
+  esperado: {potencia_min: 250}
+
+# ── Plazas (numérico explícito alto) ─────────────────────────────────────────────
+- id: plazas_7
+  mensaje: "necesito un coche de 7 plazas"
+  esperado: {plazas_min: 7}
+
+# ── Año ──────────────────────────────────────────────────────────────────────────
+- id: anio_2020
+  mensaje: "quiero un coche de 2020 en adelante"
+  esperado: {anio_min: 2020}
+- id: anio_2022
+  mensaje: "mejor a partir de 2022"
+  esperado: {anio_min: 2022}
+
+# ── Carrocería ───────────────────────────────────────────────────────────────────
+- id: carr_suv
+  mensaje: "quiero un SUV"
+  esperado: {tipo_carroceria: SUV}
+- id: carr_berlina
+  mensaje: "busco una berlina para viajar"
+  esperado: {tipo_carroceria: Berlina}
+
+# ── Marca / modelo ───────────────────────────────────────────────────────────────
+- id: seat_leon
+  mensaje: "quiero un SEAT León"
+  esperado: {fabricante: SEAT, carline: León}
+- id: cupra_formentor
+  mensaje: "busco un CUPRA Formentor"
+  esperado: {fabricante: CUPRA, carline: Formentor}
+- id: modelo_tarraco
+  mensaje: "me interesa un Tarraco"
+  esperado: {carline: Tarraco, fabricante: SEAT}
+  nota: 'el Tarraco es un SEAT; el LLM infiere bien el fabricante'
+
+# ── Combinados (varios filtros a la vez) ─────────────────────────────────────────
+- id: combo_suv_auto_diesel
+  mensaje: "un SUV automático diésel con menos de 40.000 km por menos de 30.000 euros"
+  esperado: {tipo_carroceria: SUV, transmision_tipo: automatico, combustible: Diésel, km_max: 40000, precio_max: 30000}
+- id: combo_gasolina_auto_precio
+  mensaje: "quiero un coche gasolina automático de menos de 35.000 euros"
+  esperado: {combustible: Gasolina, transmision_tipo: automatico, precio_max: 35000}
+- id: combo_cupra_formentor_auto
+  mensaje: "busco un CUPRA Formentor automático por menos de 45.000"
+  esperado: {fabricante: CUPRA, carline: Formentor, transmision_tipo: automatico, precio_max: 45000}
+- id: combo_ibiza_manual_km
+  mensaje: "un SEAT Ibiza manual con menos de 60.000 km"
+  esperado: {fabricante: SEAT, carline: Ibiza, transmision_tipo: manual, km_max: 60000}
+- id: combo_electrico_auto_precio
+  mensaje: "coche eléctrico automático por menos de 40.000 euros"
+  esperado: {combustible: Eléctrico, transmision_tipo: automatico, precio_max: 40000}
+
+# ── Casos límite: el catálogo NO tiene ese atributo -> no inventar ────────────────
+- id: limite_descapotable
+  mensaje: "quiero un descapotable"
+  esperado: {}
+  nota: 'no hay carrocería descapotable/cabrio; no debe forzar tipo_carroceria'
+- id: limite_etiqueta_eco
+  mensaje: "quiero un coche con etiqueta ECO"
+  esperado: {}
+  nota: 'eficiencia es A/B/C/D, no existe ECO; no inventar'
+
+# ── Casos sin filtros estructurados: arquetipos de uso (van a texto_libre) ────────
+- id: uso_ciudad
+  mensaje: "quiero un coche para ciudad"
+  esperado: {}
+  nota: 'arquetipo de uso -> texto_libre, no debe alucinar combustible/carrocería'
+- id: uso_carretera
+  mensaje: "busco un coche cómodo para hacer carretera"
+  esperado: {}
+- id: uso_consumo
+  mensaje: "quiero un coche que consuma poco"
+  esperado: {}
+- id: uso_fiable
+  mensaje: "busco un coche fiable"
+  esperado: {}

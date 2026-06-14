@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import logging
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
@@ -46,6 +46,8 @@ class ResultadoBusqueda:
     total_matches:    int            # nº de coches antes de recortar a MAX_RESULTADOS
     filtros_usados:   list[str]      # descripción legible de los filtros aplicados
     filtros_sin_match: list[str]     # filtros que no encontraron ningún resultado
+    relajados:        list = field(default_factory=list)  # [(columna, valor)] de filtros relajados (blandos)
+    bloqueados:       list = field(default_factory=list)  # [(columna, valor)] de requisitos DUROS sin stock (p.ej. plazas)
 
     def vacio(self) -> bool:
         return len(self.vehiculos) == 0
@@ -106,16 +108,35 @@ class Buscador:
         df = self._catalogo.copy()
         usados:    list[str] = []
         sin_match: list[str] = []
+        relajados: list      = []   # (columna, valor) de los filtros blandos que se relajaron
+        bloqueados: list     = []   # (columna, valor) de requisitos DUROS sin stock (no se relajan)
 
-        def aplicar(columna: str, valor: Any, op: str = "cat") -> None:
+        def aplicar(columna: str, valor: Any, op: str = "cat", duro: bool = False) -> None:
+            """Aplica un filtro sobre el df acumulado.
+
+            Por defecto los filtros son BLANDOS: si dejan 0 resultados no se aplican
+            (se relajan) y se registran en `relajados`. Con `duro=True` el filtro es
+            INNEGOCIABLE (p.ej. plazas): se aplica aunque vacíe el resultado y se
+            registra en `bloqueados`; así los filtros blandos posteriores se relajan
+            en torno a la restricción dura en vez de ignorarla.
+            """
             nonlocal df
-            if valor is None:
+            if valor is None or valor == []:
+                return
+            if len(df) == 0:        # un filtro duro anterior ya vació el resultado
                 return
             antes = len(df)
             if op == "cat":
                 mask = df[columna].str.lower() == str(valor).lower()
                 df_nuevo = df[mask]
                 desc     = f"{columna}={valor}"
+            elif op == "isin":
+                opciones = [str(v).lower() for v in valor]
+                df_nuevo = df[df[columna].str.lower().isin(opciones)]
+                desc     = f"{columna} in {list(valor)}"
+            elif op == "==":
+                df_nuevo = df[df[columna].notna() & (df[columna] == valor)]
+                desc     = f"{columna}=={valor}"
             elif op == "<=":
                 df_nuevo = df[df[columna].notna() & (df[columna] <= valor)]
                 desc     = f"{columna}<={valor}"
@@ -126,10 +147,22 @@ class Buscador:
                 return
 
             if len(df_nuevo) == 0:
-                sin_match.append(f"{columna}={valor} (había {antes})")
+                if duro:
+                    # Requisito innegociable (p.ej. plazas): NO se relaja → resultado vacío.
+                    df = df_nuevo
+                    bloqueados.append((columna, valor))
+                else:
+                    sin_match.append(f"{columna}={valor} (había {antes})")
+                    relajados.append((columna, valor))
             else:
                 df = df_nuevo
                 usados.append(desc)
+
+        # Restricción DURA primero: las plazas son un requisito físico innegociable.
+        # Al aplicarla la primera, los filtros blandos siguientes se relajan en torno
+        # a ella (preferimos relajar combustible/precio antes que ignorar las plazas).
+        aplicar("num_asientos",        getattr(filtros, "plazas_min",   None), ">=", duro=True)
+        aplicar("num_asientos",        getattr(filtros, "plazas_max",   None), "<=", duro=True)
 
         # Categóricos
         aplicar("fabricante",          getattr(filtros, "fabricante",          None))
@@ -142,6 +175,12 @@ class Buscador:
         aplicar("linea_equipamiento",  getattr(filtros, "linea_equipamiento",  None))
         aplicar("eficiencia",          getattr(filtros, "eficiencia",          None))
 
+        # Conjuntos (OR) derivados de reglas blandas — solo si no hay valor único explícito
+        if getattr(filtros, "tipo_carroceria", None) is None:
+            aplicar("tipo_carroceria", getattr(filtros, "tipo_carroceria_in", None), "isin")
+        if getattr(filtros, "combustible", None) is None:
+            aplicar("combustible",     getattr(filtros, "combustible_in",     None), "isin")
+
         # Numéricos
         aplicar("precio_eur",          getattr(filtros, "precio_min",   None), ">=")
         aplicar("precio_eur",          getattr(filtros, "precio_max",   None), "<=")
@@ -149,21 +188,39 @@ class Buscador:
         aplicar("anio_modelo",         getattr(filtros, "anio_min",     None), ">=")
         aplicar("anio_modelo",         getattr(filtros, "anio_max",     None), "<=")
         aplicar("potencia_cv",         getattr(filtros, "potencia_min", None), ">=")
+        aplicar("potencia_cv",         getattr(filtros, "potencia_max", None), "<=")
         aplicar("cuota_mensual_eur",   getattr(filtros, "cuota_max",    None), "<=")
+        # plazas_min se aplica arriba como filtro DURO (no se relaja).
+
+        # Sin entrada inicial (entrada_inicial_eur == 0)
+        if getattr(filtros, "sin_entrada", None) is True:
+            aplicar("entrada_inicial_eur", 0, "==")
 
         total = len(df)
 
-        # Ordenar: primero más recientes, luego más baratos
-        df = df.sort_values(
-            ["anio_modelo", "precio_eur"],
-            ascending=[False, True],
-        ).head(max_resultados)
+        # Ordenar por INTENCIÓN: si el usuario pidió potencia (p.ej. "deportivo" →
+        # potencia_min), priorizar los más potentes para que el primer candidato sea
+        # el más afín a lo pedido (no el más nuevo/barato). Por defecto: más recientes
+        # y, a igualdad, más baratos.
+        orden_cols = []
+        orden_asc  = []
+        pide_potencia = (getattr(filtros, "potencia_min", None) is not None
+                         or getattr(filtros, "potencia_max", None) is not None)
+        if pide_potencia and "potencia_cv" in df.columns:
+            # Con techo ("menos potencia") seguimos mostrando el más potente DENTRO del
+            # límite (p.ej. 333 antes que 265): es el más afín a lo pedido sin pasarse.
+            orden_cols.append("potencia_cv"); orden_asc.append(False)
+        orden_cols += ["anio_modelo", "precio_eur"]
+        orden_asc  += [False, True]
+        df = df.sort_values(orden_cols, ascending=orden_asc).head(max_resultados)
 
         return ResultadoBusqueda(
             vehiculos=df.reset_index(drop=True),
             total_matches=total,
             filtros_usados=usados,
             filtros_sin_match=sin_match,
+            relajados=relajados,
+            bloqueados=bloqueados,
         )
 
 

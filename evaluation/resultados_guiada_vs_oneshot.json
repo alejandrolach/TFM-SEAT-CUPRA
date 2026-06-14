@@ -1,0 +1,4663 @@
+{
+  "resultados": [
+    {
+      "id": "q01",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 133,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Formentor",
+          "precio_max": 30000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "2530MZD",
+          "3676MZJ",
+          "4588NBN",
+          "5044NBN",
+          "4608NBN"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Formentor",
+          "precio_max": 30000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "2530MZD",
+          "3676MZJ",
+          "4588NBN",
+          "5044NBN",
+          "4608NBN"
+        ]
+      }
+    },
+    {
+      "id": "q02",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 184,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Arona",
+          "transmision_tipo": "automatico",
+          "advertencias": []
+        },
+        "preds": [
+          "E8131NLN",
+          "E8000NLN",
+          "1334NKG",
+          "1333NKG",
+          "0348NMT"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Arona",
+          "transmision_tipo": "automatico",
+          "advertencias": []
+        },
+        "preds": [
+          "E8131NLN",
+          "E8000NLN",
+          "1334NKG",
+          "1333NKG",
+          "0348NMT"
+        ]
+      }
+    },
+    {
+      "id": "q03",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 54,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Born",
+          "combustible": "Eléctrico",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6659NDF"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Born",
+          "combustible": "Eléctrico",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6659NDF"
+        ]
+      }
+    },
+    {
+      "id": "q04",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 259,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ibiza",
+          "precio_max": 18000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "1173MZG"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ibiza",
+          "precio_max": 18000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "1173MZG"
+        ]
+      }
+    },
+    {
+      "id": "q05",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 250,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Terramar",
+          "advertencias": []
+        },
+        "preds": [
+          "E7107NKG",
+          "4016NKG",
+          "2626NKZ",
+          "0506NKH",
+          "9689NMV"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Terramar",
+          "advertencias": []
+        },
+        "preds": [
+          "E7107NKG",
+          "4016NKG",
+          "2626NKZ",
+          "0506NKH",
+          "9689NMV"
+        ]
+      }
+    },
+    {
+      "id": "q06",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 65,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "León",
+          "combustible": "Diésel",
+          "advertencias": []
+        },
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "3748MZP"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "León",
+          "combustible": "Diésel",
+          "advertencias": []
+        },
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "3748MZP"
+        ]
+      }
+    },
+    {
+      "id": "q07",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 308,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ateca",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "5774NMV",
+          "5113NKG",
+          "6556NLY",
+          "9857NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ateca",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "5774NMV",
+          "5113NKG",
+          "6556NLY",
+          "9857NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q08",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 43,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Tavascan",
+          "advertencias": []
+        },
+        "preds": [
+          "6920NMS",
+          "5519NMN",
+          "7405NLT",
+          "3759NMP",
+          "3994NMV"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Tavascan",
+          "advertencias": []
+        },
+        "preds": [
+          "6920NMS",
+          "5519NMN",
+          "7405NLT",
+          "3759NMP",
+          "3994NMV"
+        ]
+      }
+    },
+    {
+      "id": "q09",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 47,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 4,
+        "n_esperados": 4,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "León",
+          "transmision_tipo": "automatico",
+          "precio_max": 25000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "5965NKY",
+          "9008NLW",
+          "7002MZJ",
+          "2890MYJ",
+          "5441MZH"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 4,
+        "n_esperados": 4,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "León",
+          "transmision_tipo": "automatico",
+          "precio_max": 25000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "5965NKY",
+          "9008NLW",
+          "7002MZJ",
+          "2890MYJ",
+          "5441MZH"
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 173,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Leon Sportstourer",
+          "tipo_carroceria": "Familiar",
+          "advertencias": []
+        },
+        "preds": [
+          "4938NKF",
+          "1806NKG",
+          "4037NKG",
+          "1031NKG",
+          "4629MYL"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Leon Sportstourer",
+          "tipo_carroceria": "Familiar",
+          "advertencias": []
+        },
+        "preds": [
+          "4938NKF",
+          "1806NKG",
+          "4037NKG",
+          "1031NKG",
+          "4629MYL"
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 7,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "combustible": "Híbrido",
+          "tipo_carroceria": "SUV",
+          "precio_max": 28000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "3561MFP",
+          "3294LYG",
+          "8624LXF",
+          "4289NBR",
+          "7173LXS"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "combustible": "Híbrido",
+          "tipo_carroceria": "SUV",
+          "precio_max": 28000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "3561MFP",
+          "3294LYG",
+          "8624LXF",
+          "4289NBR",
+          "7173LXS"
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 86,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "km_max": 30000,
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6920NMS"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "km_max": 30000,
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6920NMS"
+        ]
+      }
+    },
+    {
+      "id": "q13",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 85,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "combustible": "Gasolina",
+          "transmision_tipo": "automatico",
+          "precio_max": 20000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "5179MXW",
+          "7002MZJ",
+          "8113NBM",
+          "4211MYZ",
+          "4305MYZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "combustible": "Gasolina",
+          "transmision_tipo": "automatico",
+          "precio_max": 20000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "5179MXW",
+          "7002MZJ",
+          "8113NBM",
+          "4211MYZ",
+          "4305MYZ"
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 765,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "transmision_tipo": "automatico",
+          "tipo_carroceria": "SUV",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "E8131NLN",
+          "E8000NLN",
+          "0348NMT",
+          "3889NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "transmision_tipo": "automatico",
+          "tipo_carroceria": "SUV",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "E8131NLN",
+          "E8000NLN",
+          "0348NMT",
+          "3889NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q15",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 74,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Diésel",
+          "transmision_tipo": "manual",
+          "advertencias": []
+        },
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "3748MZP",
+          "7708MYW",
+          "3424MZP"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Diésel",
+          "transmision_tipo": "manual",
+          "advertencias": []
+        },
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "3748MZP",
+          "7708MYW",
+          "3424MZP"
+        ]
+      }
+    },
+    {
+      "id": "q16",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 556,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "potencia_min": 200,
+          "advertencias": []
+        },
+        "preds": [
+          "9800NKZ",
+          "2353NMR",
+          "5440NMW",
+          "E7063NKG",
+          "7052NKG"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "potencia_min": 200,
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "E7063NKG",
+          "0499NMP",
+          "6066NML",
+          "E9308NKY"
+        ]
+      }
+    },
+    {
+      "id": "q17",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 387,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "tipo_carroceria": "Berlina",
+          "precio_max": 25000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "6308NLZ",
+          "3692NKX",
+          "1964NMW",
+          "5965NKY",
+          "6595NMV"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "tipo_carroceria": "Berlina",
+          "precio_max": 25000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "6308NLZ",
+          "3692NKX",
+          "1964NMW",
+          "5965NKY",
+          "6595NMV"
+        ]
+      }
+    },
+    {
+      "id": "q18",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 302,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "tipo_carroceria": "Compacto",
+          "texto_libre": "barato",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "tipo_carroceria": "Compacto",
+          "texto_libre": "barato",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q19",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 357,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "transmision_tipo": "automatico",
+          "tipo_carroceria": "Todo Terreno",
+          "advertencias": []
+        },
+        "preds": [
+          "1334NKG",
+          "1333NKG",
+          "2384NKG",
+          "0666NKG",
+          "E0047NKF"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "transmision_tipo": "automatico",
+          "tipo_carroceria": "Todo Terreno",
+          "potencia_min": 150,
+          "advertencias": []
+        },
+        "preds": [
+          "2384NKG",
+          "0666NKG",
+          "E0047NKF",
+          "4554NMS",
+          "6385NMR"
+        ]
+      }
+    },
+    {
+      "id": "q20",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 326,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "tipo_carroceria": "Familiar",
+          "texto_libre": "con opción de financiación",
+          "advertencias": []
+        },
+        "preds": [
+          "7978NLY",
+          "8773NLY",
+          "3130NKX",
+          "9008NLW",
+          "4504NMV"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "tipo_carroceria": "Familiar",
+          "texto_libre": "con opción de financiación",
+          "advertencias": []
+        },
+        "preds": [
+          "7978NLY",
+          "8773NLY",
+          "3130NKX",
+          "9008NLW",
+          "4504NMV"
+        ]
+      }
+    },
+    {
+      "id": "q21",
+      "categoria": "semantica",
+      "n_relevantes": 3190,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "sin_entrada": true,
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "4612NLZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "sin_entrada": true,
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "4612NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q22",
+      "categoria": "semantica",
+      "n_relevantes": 44,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "cuota_max": 200.0,
+          "advertencias": []
+        },
+        "preds": [
+          "5167NKG",
+          "4752NMR",
+          "5519NMN",
+          "1173MZG",
+          "0235NBP"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "cuota_max": 200.0,
+          "advertencias": []
+        },
+        "preds": [
+          "5167NKG",
+          "4752NMR",
+          "5519NMN",
+          "1173MZG",
+          "0235NBP"
+        ]
+      }
+    },
+    {
+      "id": "q23",
+      "categoria": "semantica",
+      "n_relevantes": 559,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "km_max": 5000,
+          "texto_libre": "casi nuevos",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "E5294NKZ",
+          "6308NLZ",
+          "2351NLZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "km_max": 5000,
+          "texto_libre": "casi nuevos",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "E5294NKZ",
+          "6308NLZ",
+          "2351NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q24",
+      "categoria": "semantica",
+      "n_relevantes": 2191,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "anio_min": 2025,
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "anio_min": 2025,
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "categoria": "semantica",
+      "n_relevantes": 19,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "coche más barato",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "coche más barato",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "categoria": "semantica",
+      "n_relevantes": 1686,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "eficiencia": "A",
+          "texto_libre": "para entrar en zonas restringidas",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "eficiencia": "A",
+          "texto_libre": "para entrar en zonas restringidas",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY"
+        ]
+      }
+    },
+    {
+      "id": "q27",
+      "categoria": "semantica",
+      "n_relevantes": 1207,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "interés bajo, TIN por debajo del 6%",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "interés bajo, TIN por debajo del 6%",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q28",
+      "categoria": "semantica",
+      "n_relevantes": 391,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "coches eficientes, ahorradores de combustible",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible_in": [
+            "Híbrido",
+            "Eléctrico"
+          ],
+          "texto_libre": "coches eficientes, ahorradores de combustible",
+          "advertencias": []
+        },
+        "preds": [
+          "9800NKZ",
+          "2353NMR",
+          "5440NMW",
+          "E7063NKG",
+          "7052NKG"
+        ]
+      }
+    },
+    {
+      "id": "q29",
+      "categoria": "ubicacion",
+      "n_relevantes": 126,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "ciudad": "Madrid",
+          "advertencias": []
+        },
+        "preds": [
+          "7568NKY",
+          "9841NKZ",
+          "3531NKV",
+          "3986NKG",
+          "6876MYL"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "ciudad": "Madrid",
+          "advertencias": []
+        },
+        "preds": [
+          "7568NKY",
+          "9841NKZ",
+          "3531NKV",
+          "3986NKG",
+          "6876MYL"
+        ]
+      }
+    },
+    {
+      "id": "q30",
+      "categoria": "ubicacion",
+      "n_relevantes": 18,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ibiza",
+          "ciudad": "Barcelona",
+          "advertencias": []
+        },
+        "preds": [
+          "0097NKH",
+          "8595NKZ",
+          "E0095NKH",
+          "4441NLK",
+          "7628NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ibiza",
+          "ciudad": "Barcelona",
+          "advertencias": []
+        },
+        "preds": [
+          "0097NKH",
+          "8595NKZ",
+          "E0095NKH",
+          "4441NLK",
+          "7628NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q31",
+      "categoria": "ubicacion",
+      "n_relevantes": 34,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "ciudad": "Palma De Mallorca",
+          "advertencias": []
+        },
+        "preds": [
+          "2080NFC",
+          "8901NDF",
+          "2418MYY",
+          "0336MZK",
+          "0338MZK"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "ciudad": "Palma De Mallorca",
+          "advertencias": []
+        },
+        "preds": [
+          "2080NFC",
+          "8901NDF",
+          "2418MYY",
+          "0336MZK",
+          "0338MZK"
+        ]
+      }
+    },
+    {
+      "id": "q32",
+      "categoria": "ubicacion",
+      "n_relevantes": 87,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "tipo_carroceria": "SUV",
+          "ciudad": "Sabadell",
+          "advertencias": []
+        },
+        "preds": [
+          "9876MYW",
+          "8069MYW",
+          "8362MYK",
+          "0652MYX",
+          "8357MZY"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "tipo_carroceria": "SUV",
+          "ciudad": "Sabadell",
+          "advertencias": []
+        },
+        "preds": [
+          "9876MYW",
+          "8069MYW",
+          "8362MYK",
+          "0652MYX",
+          "8357MZY"
+        ]
+      }
+    },
+    {
+      "id": "q33",
+      "categoria": "refinamiento",
+      "n_relevantes": 1152,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "tipo_carroceria": "SUV",
+          "km_max": 25000,
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "E5294NKZ",
+          "0094NKH",
+          "8596NKZ",
+          "8642NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "tipo_carroceria": "SUV",
+          "km_max": 25000,
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "E5294NKZ",
+          "0094NKH",
+          "8596NKZ",
+          "8642NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q34",
+      "categoria": "refinamiento",
+      "n_relevantes": 427,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Formentor",
+          "transmision_tipo": "automatico",
+          "advertencias": []
+        },
+        "preds": [
+          "1420NLB",
+          "8599NKZ",
+          "8601NKZ",
+          "1421NLB",
+          "8602NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Formentor",
+          "transmision_tipo": "automatico",
+          "advertencias": []
+        },
+        "preds": [
+          "1420NLB",
+          "8599NKZ",
+          "8601NKZ",
+          "1421NLB",
+          "8602NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q35",
+      "categoria": "refinamiento",
+      "n_relevantes": 52,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "precio_max": 35000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6659NDF"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "precio_max": 35000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6659NDF"
+        ]
+      }
+    },
+    {
+      "id": "q36",
+      "categoria": "refinamiento",
+      "n_relevantes": 16,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ibiza",
+          "ciudad": "Madrid",
+          "advertencias": []
+        },
+        "preds": [
+          "6876MYL",
+          "6535MXV",
+          "1864MZK",
+          "1916MZK",
+          "9148MYW"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ibiza",
+          "ciudad": "Madrid",
+          "advertencias": []
+        },
+        "preds": [
+          "6876MYL",
+          "6535MXV",
+          "1864MZK",
+          "1916MZK",
+          "9148MYW"
+        ]
+      }
+    },
+    {
+      "id": "q37",
+      "categoria": "refinamiento",
+      "n_relevantes": 14,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Híbrido",
+          "precio_max": 25000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "0349NFB",
+          "3893MSH",
+          "0707MPZ",
+          "8287MPJ",
+          "5175MMM"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Híbrido",
+          "precio_max": 25000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "0349NFB",
+          "3893MSH",
+          "0707MPZ",
+          "8287MPJ",
+          "5175MMM"
+        ]
+      }
+    },
+    {
+      "id": "q43",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "color": "Rojo",
+          "texto_libre": "Ferrari",
+          "advertencias": []
+        },
+        "preds": [
+          "E5294NKZ",
+          "3692NKX",
+          "4437NLK",
+          "7737NKY",
+          "9658NLV"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "color": "Rojo",
+          "texto_libre": "Ferrari",
+          "advertencias": []
+        },
+        "preds": [
+          "E5294NKZ",
+          "3692NKX",
+          "4437NLK",
+          "7737NKY",
+          "9658NLV"
+        ]
+      }
+    },
+    {
+      "id": "q44",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Diésel",
+          "texto_libre": "Audi A4",
+          "advertencias": []
+        },
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "0299NLV"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Diésel",
+          "texto_libre": "Audi A4",
+          "advertencias": []
+        },
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "0299NLV"
+        ]
+      }
+    },
+    {
+      "id": "q45",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q46",
+      "categoria": "ambigua",
+      "n_relevantes": 561,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "deportivo",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "potencia_min": 180,
+          "texto_libre": "deportivo",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "E7063NKG",
+          "0499NMP",
+          "6066NML",
+          "E9308NKY"
+        ]
+      }
+    },
+    {
+      "id": "q47",
+      "categoria": "ambigua",
+      "n_relevantes": 2346,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "familia con 3 niños",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria_in": [
+            "Familiar",
+            "SUV",
+            "Todo Terreno"
+          ],
+          "texto_libre": "familia con 3 niños",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "4612NLZ",
+          "E5294NKZ",
+          "8594NKZ",
+          "0094NKH"
+        ]
+      }
+    },
+    {
+      "id": "q48",
+      "categoria": "ambigua",
+      "n_relevantes": 1547,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria": "Compacto",
+          "texto_libre": "coche pequeño para conducir por ciudad",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria": "Compacto",
+          "combustible_in": [
+            "Eléctrico",
+            "Híbrido"
+          ],
+          "texto_libre": "coche pequeño para conducir por ciudad",
+          "advertencias": []
+        },
+        "preds": [
+          "0499NMP",
+          "E9308NKY",
+          "4703NMN",
+          "9968NKX",
+          "2752NKC"
+        ]
+      }
+    },
+    {
+      "id": "q49",
+      "categoria": "ambigua",
+      "n_relevantes": 502,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "para hacer viajes largos por carretera",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "potencia_min": 150,
+          "tipo_carroceria_in": [
+            "SUV",
+            "Berlina",
+            "Familiar"
+          ],
+          "texto_libre": "para hacer viajes largos por carretera",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "7665NKG",
+          "8146NKY",
+          "7174NMS",
+          "1842NLW"
+        ]
+      }
+    },
+    {
+      "id": "q50",
+      "categoria": "ambigua",
+      "n_relevantes": 673,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "para alguien que no tiene mucho dinero ahora mismo",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "para alguien que no tiene mucho dinero ahora mismo",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q51",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 82,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "ofertas atractivas con financiación blanda",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "ofertas atractivas con financiación blanda",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q52",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 513,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "sin_entrada": true,
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "4612NLZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 0.8,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "sin_entrada": true,
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "4612NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q53",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 89,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "modelo asequible para empezar a conducir",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "modelo asequible para empezar a conducir",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q54",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 3310,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "coches con etiqueta para entrar en zonas de bajas emisiones",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "coches con etiqueta para entrar en zonas de bajas emisiones",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q55",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 473,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "vehículo premium muy equipado",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "vehículo premium muy equipado",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q56",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 13,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "primer coche para joven recién carnetizado",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "primer coche para joven recién carnetizado",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q57",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 496,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "coche prácticamente nuevo, recién matriculado",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "coche prácticamente nuevo, recién matriculado",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q58",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 169,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "deportivo de gama alta con mucha potencia",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "potencia_min": 180,
+          "texto_libre": "deportivo de gama alta con mucha potencia",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "E7063NKG",
+          "0499NMP",
+          "6066NML",
+          "E9308NKY"
+        ]
+      }
+    },
+    {
+      "id": "q59",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 21,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "plazas_min": 7,
+          "texto_libre": "coche grande",
+          "advertencias": []
+        },
+        "preds": [
+          "9180MPJ",
+          "2243MPZ",
+          "9125MPJ",
+          "9014MPJ",
+          "2242MPZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "plazas_min": 7,
+          "tipo_carroceria_in": [
+            "SUV",
+            "Todo Terreno",
+            "Familiar",
+            "Monovolumen"
+          ],
+          "texto_libre": "coche grande",
+          "advertencias": []
+        },
+        "preds": [
+          "9180MPJ",
+          "2243MPZ",
+          "9125MPJ",
+          "9014MPJ",
+          "2242MPZ"
+        ]
+      }
+    },
+    {
+      "id": "q60",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 218,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "eficiencia": "A",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "eficiencia": "A",
+          "combustible_in": [
+            "Híbrido",
+            "Eléctrico"
+          ],
+          "advertencias": []
+        },
+        "preds": [
+          "9800NKZ",
+          "2353NMR",
+          "E7063NKG",
+          "7052NKG",
+          "4159NNP"
+        ]
+      }
+    },
+    {
+      "id": "q61",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 1999,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "vehículo ideal para escapadas a la montaña",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "potencia_min": 150,
+          "tipo_carroceria_in": [
+            "SUV",
+            "Todo Terreno"
+          ],
+          "texto_libre": "vehículo ideal para escapadas a la montaña",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1842NLW",
+          "2623NKC",
+          "8091NMV",
+          "6822NLW"
+        ]
+      }
+    },
+    {
+      "id": "q62",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 1837,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "para uso diario en familia con espacio amplio",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.6,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria_in": [
+            "Familiar",
+            "SUV",
+            "Todo Terreno",
+            "Monovolumen"
+          ],
+          "texto_libre": "para uso diario en familia con espacio amplio",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "4612NLZ",
+          "E5294NKZ",
+          "8594NKZ",
+          "0094NKH"
+        ]
+      }
+    },
+    {
+      "id": "q63",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 1711,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "seminuevo en muy buen estado",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "seminuevo en muy buen estado",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q64",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 444,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "kilómetros muy bajos, casi sin estrenar",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "kilómetros muy bajos, casi sin estrenar",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q65",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 903,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "modelo bien equipado, no la versión más básica",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "modelo bien equipado, no la versión más básica",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q66",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 475,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 4,
+        "n_esperados": 4,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ibiza",
+          "combustible": "Gasolina",
+          "transmision_tipo": "manual",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "6308NLZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 4,
+        "n_esperados": 4,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Ibiza",
+          "combustible": "Gasolina",
+          "transmision_tipo": "manual",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "6308NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q67",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 16,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Ateca",
+          "transmision_tipo": "automatico",
+          "advertencias": []
+        },
+        "preds": [
+          "3150MXT",
+          "8296MPH",
+          "4336MPM",
+          "7685MPN",
+          "7058MRZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Ateca",
+          "transmision_tipo": "automatico",
+          "advertencias": []
+        },
+        "preds": [
+          "3150MXT",
+          "8296MPH",
+          "4336MPM",
+          "7685MPN",
+          "7058MRZ"
+        ]
+      }
+    },
+    {
+      "id": "q68",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 19,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Tarraco",
+          "plazas_min": 7,
+          "advertencias": []
+        },
+        "preds": [
+          "9180MPJ",
+          "2243MPZ",
+          "9125MPJ",
+          "9014MPJ",
+          "2242MPZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "Tarraco",
+          "plazas_min": 7,
+          "tipo_carroceria_in": [
+            "SUV",
+            "Todo Terreno",
+            "Familiar",
+            "Monovolumen"
+          ],
+          "advertencias": []
+        },
+        "preds": [
+          "9180MPJ",
+          "2243MPZ",
+          "9125MPJ",
+          "9014MPJ",
+          "2242MPZ"
+        ]
+      }
+    },
+    {
+      "id": "q69",
+      "categoria": "filtro_modelo",
+      "n_relevantes": 35,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Formentor",
+          "linea_equipamiento": "VZ",
+          "advertencias": []
+        },
+        "preds": [
+          "3647NCZ",
+          "4364MYG",
+          "7520NDF",
+          "4982MYD",
+          "0156MYB"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 3,
+        "n_esperados": 3,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Formentor",
+          "linea_equipamiento": "VZ",
+          "advertencias": []
+        },
+        "preds": [
+          "3647NCZ",
+          "4364MYG",
+          "7520NDF",
+          "4982MYD",
+          "0156MYB"
+        ]
+      }
+    },
+    {
+      "id": "q70",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 392,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Híbrido",
+          "transmision_tipo": "automatico",
+          "advertencias": []
+        },
+        "preds": [
+          "9800NKZ",
+          "2353NMR",
+          "E7063NKG",
+          "7052NKG",
+          "4159NNP"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Híbrido",
+          "transmision_tipo": "automatico",
+          "advertencias": []
+        },
+        "preds": [
+          "9800NKZ",
+          "2353NMR",
+          "E7063NKG",
+          "7052NKG",
+          "4159NNP"
+        ]
+      }
+    },
+    {
+      "id": "q71",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 104,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Diésel",
+          "km_max": 40000,
+          "advertencias": []
+        },
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "0299NLV"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Diésel",
+          "km_max": 40000,
+          "advertencias": []
+        },
+        "preds": [
+          "E3080NLZ",
+          "E3080NLC",
+          "1525NKY",
+          "9372NLS",
+          "0299NLV"
+        ]
+      }
+    },
+    {
+      "id": "q72",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 561,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "potencia_min": 200,
+          "advertencias": []
+        },
+        "preds": [
+          "9800NKZ",
+          "2353NMR",
+          "5440NMW",
+          "E7063NKG",
+          "7052NKG"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "potencia_min": 200,
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "E7063NKG",
+          "0499NMP",
+          "6066NML",
+          "E9308NKY"
+        ]
+      }
+    },
+    {
+      "id": "q73",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 4,
+      "OS": {
+        "n_pred": 4,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "eficiencia": "A",
+          "advertencias": []
+        },
+        "preds": [
+          "7878NGD",
+          "5012NHB",
+          "5153LTR",
+          "6978LTZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 4,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "eficiencia": "A",
+          "advertencias": []
+        },
+        "preds": [
+          "7878NGD",
+          "5012NHB",
+          "5153LTR",
+          "6978LTZ"
+        ]
+      }
+    },
+    {
+      "id": "q74",
+      "categoria": "filtro_tecnico",
+      "n_relevantes": 598,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 2,
+        "filtros": {
+          "precio_max": 20000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "4612NLZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 2,
+        "filtros": {
+          "precio_max": 20000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "4612NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q75",
+      "categoria": "semantica",
+      "n_relevantes": 2346,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria": "Familiar",
+          "texto_libre": "para viajes largos",
+          "advertencias": []
+        },
+        "preds": [
+          "7978NLY",
+          "8773NLY",
+          "3130NKX",
+          "9008NLW",
+          "4504NMV"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria": "Familiar",
+          "potencia_min": 150,
+          "texto_libre": "para viajes largos",
+          "advertencias": []
+        },
+        "preds": [
+          "1317NKC",
+          "8597NKZ",
+          "1525NKY",
+          "4938NKF",
+          "9372NLS"
+        ]
+      }
+    },
+    {
+      "id": "q76",
+      "categoria": "semantica",
+      "n_relevantes": 1547,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria": "Compacto",
+          "texto_libre": "para el día a día",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria": "Compacto",
+          "texto_libre": "para el día a día",
+          "advertencias": []
+        },
+        "preds": [
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ",
+          "2351NLZ"
+        ]
+      }
+    },
+    {
+      "id": "q77",
+      "categoria": "semantica",
+      "n_relevantes": 496,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "texto_libre": "coche ecológico y limpio",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6920NMS"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "texto_libre": "coche ecológico y limpio",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6920NMS"
+        ]
+      }
+    },
+    {
+      "id": "q78",
+      "categoria": "semantica",
+      "n_relevantes": 964,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria": "SUV",
+          "texto_libre": "no sea caro",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "E5294NKZ",
+          "0094NKH",
+          "8596NKZ",
+          "8642NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.6666666666666666,
+        "P@5": 0.8,
+        "MRR": 0.5,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria": "SUV",
+          "texto_libre": "no sea caro",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "E5294NKZ",
+          "0094NKH",
+          "8596NKZ",
+          "8642NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q79",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 561,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "deportivo con mucha pegada",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "potencia_min": 180,
+          "texto_libre": "deportivo con mucha pegada",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "E7063NKG",
+          "0499NMP",
+          "6066NML",
+          "E9308NKY"
+        ]
+      }
+    },
+    {
+      "id": "q80",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 168,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "texto_libre": "más bestia",
+          "advertencias": []
+        },
+        "preds": [
+          "8597NKZ",
+          "4938NKF",
+          "0426NKG",
+          "0087NKX",
+          "1420NLB"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "texto_libre": "más bestia",
+          "advertencias": []
+        },
+        "preds": [
+          "8597NKZ",
+          "4938NKF",
+          "0426NKG",
+          "0087NKX",
+          "1420NLB"
+        ]
+      }
+    },
+    {
+      "id": "q81",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 467,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "un coche premium, bien equipado de serie",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "un coche premium, bien equipado de serie",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q82",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 95,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Diésel",
+          "tipo_carroceria": "Familiar",
+          "texto_libre": "para hacer muchos kilómetros",
+          "advertencias": []
+        },
+        "preds": [
+          "1525NKY",
+          "9372NLS",
+          "0299NLV",
+          "2881MYJ",
+          "4584NBR"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Diésel",
+          "tipo_carroceria": "Familiar",
+          "texto_libre": "para hacer muchos kilómetros",
+          "advertencias": []
+        },
+        "preds": [
+          "1525NKY",
+          "9372NLS",
+          "0299NLV",
+          "2881MYJ",
+          "4584NBR"
+        ]
+      }
+    },
+    {
+      "id": "q83",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 2134,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "eficiencia": "A",
+          "texto_libre": "coche nuevo",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "eficiencia": "A",
+          "combustible_in": [
+            "Híbrido",
+            "Eléctrico"
+          ],
+          "texto_libre": "coche nuevo",
+          "advertencias": []
+        },
+        "preds": [
+          "9800NKZ",
+          "2353NMR",
+          "E7063NKG",
+          "7052NKG",
+          "4159NNP"
+        ]
+      }
+    },
+    {
+      "id": "q84",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 99,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "texto_libre": "con autonomía para viajar",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6920NMS"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "potencia_min": 150,
+          "tipo_carroceria_in": [
+            "SUV",
+            "Berlina",
+            "Familiar"
+          ],
+          "texto_libre": "con autonomía para viajar",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "6066NML",
+          "6920NMS",
+          "5519NMN",
+          "7405NLT"
+        ]
+      }
+    },
+    {
+      "id": "q85",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 333,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "transmision_tipo": "automatico",
+          "tipo_carroceria": "Berlina",
+          "texto_libre": "ejecutiva",
+          "advertencias": []
+        },
+        "preds": [
+          "5965NKY",
+          "6595NMV",
+          "7174NMS",
+          "1155NKG",
+          "3418NKR"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "transmision_tipo": "automatico",
+          "tipo_carroceria": "Berlina",
+          "texto_libre": "ejecutiva",
+          "advertencias": []
+        },
+        "preds": [
+          "5965NKY",
+          "6595NMV",
+          "7174NMS",
+          "1155NKG",
+          "3418NKR"
+        ]
+      }
+    },
+    {
+      "id": "q100",
+      "categoria": "semantica_avanzada",
+      "n_relevantes": 496,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "texto_libre": "etiqueta ECO o CERO emisiones",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6920NMS"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Eléctrico",
+          "texto_libre": "etiqueta ECO o CERO emisiones",
+          "advertencias": []
+        },
+        "preds": [
+          "5440NMW",
+          "0499NMP",
+          "6066NML",
+          "4703NMN",
+          "6920NMS"
+        ]
+      }
+    },
+    {
+      "id": "q86",
+      "categoria": "ubicacion",
+      "n_relevantes": 126,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "ciudad": "Madrid",
+          "advertencias": []
+        },
+        "preds": [
+          "7568NKY",
+          "9841NKZ",
+          "3531NKV",
+          "3986NKG",
+          "6876MYL"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 1,
+        "n_esperados": 1,
+        "filtros": {
+          "ciudad": "Madrid",
+          "advertencias": []
+        },
+        "preds": [
+          "7568NKY",
+          "9841NKZ",
+          "3531NKV",
+          "3986NKG",
+          "6876MYL"
+        ]
+      }
+    },
+    {
+      "id": "q87",
+      "categoria": "ubicacion",
+      "n_relevantes": 97,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "tipo_carroceria": "SUV",
+          "ciudad": "Barcelona",
+          "advertencias": []
+        },
+        "preds": [
+          "0094NKH",
+          "8596NKZ",
+          "8642NKZ",
+          "4437NLK",
+          "4440NLK"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "tipo_carroceria": "SUV",
+          "ciudad": "Barcelona",
+          "advertencias": []
+        },
+        "preds": [
+          "0094NKH",
+          "8596NKZ",
+          "8642NKZ",
+          "4437NLK",
+          "4440NLK"
+        ]
+      }
+    },
+    {
+      "id": "q88",
+      "categoria": "ubicacion",
+      "n_relevantes": 46,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "ciudad": "Málaga",
+          "precio_max": 25000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "9204NKB",
+          "9332NKB",
+          "0748MZK",
+          "7464NBL",
+          "7022MYW"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "ciudad": "Málaga",
+          "precio_max": 25000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "9204NKB",
+          "9332NKB",
+          "0748MZK",
+          "7464NBL",
+          "7022MYW"
+        ]
+      }
+    },
+    {
+      "id": "q89",
+      "categoria": "ubicacion",
+      "n_relevantes": 43,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "ciudad": "Sabadell",
+          "advertencias": []
+        },
+        "preds": [
+          "8252MZN",
+          "3882MZK",
+          "1081MZL",
+          "4187NBN",
+          "4374NBN"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 2,
+        "n_esperados": 2,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "ciudad": "Sabadell",
+          "advertencias": []
+        },
+        "preds": [
+          "8252MZN",
+          "3882MZK",
+          "1081MZL",
+          "4187NBN",
+          "4374NBN"
+        ]
+      }
+    },
+    {
+      "id": "q90",
+      "categoria": "refinamiento",
+      "n_relevantes": 262,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Híbrido",
+          "tipo_carroceria": "SUV",
+          "advertencias": []
+        },
+        "preds": [
+          "E7063NKG",
+          "3540NMS",
+          "E6343NMW",
+          "2586NKZ",
+          "E1904NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "combustible": "Híbrido",
+          "tipo_carroceria": "SUV",
+          "advertencias": []
+        },
+        "preds": [
+          "E7063NKG",
+          "3540NMS",
+          "E6343NMW",
+          "2586NKZ",
+          "E1904NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q91",
+      "categoria": "refinamiento",
+      "n_relevantes": 375,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Formentor",
+          "precio_max": 35000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "1420NLB",
+          "8599NKZ",
+          "8601NKZ",
+          "1421NLB",
+          "8602NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "carline": "Formentor",
+          "precio_max": 35000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "1420NLB",
+          "8599NKZ",
+          "8601NKZ",
+          "1421NLB",
+          "8602NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q92",
+      "categoria": "refinamiento",
+      "n_relevantes": 77,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "transmision_tipo": "automatico",
+          "ciudad": "Madrid",
+          "advertencias": []
+        },
+        "preds": [
+          "7568NKY",
+          "3531NKV",
+          "3986NKG",
+          "1841MXY",
+          "6821MZJ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "transmision_tipo": "automatico",
+          "ciudad": "Madrid",
+          "advertencias": []
+        },
+        "preds": [
+          "7568NKY",
+          "3531NKV",
+          "3986NKG",
+          "1841MXY",
+          "6821MZJ"
+        ]
+      }
+    },
+    {
+      "id": "q93",
+      "categoria": "refinamiento",
+      "n_relevantes": 191,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "León",
+          "combustible": "Gasolina",
+          "advertencias": []
+        },
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "SEAT",
+          "carline": "León",
+          "combustible": "Gasolina",
+          "advertencias": []
+        },
+        "preds": [
+          "5745NKG",
+          "6802NLY",
+          "7978NLY",
+          "8131NLY",
+          "8773NLY"
+        ]
+      }
+    },
+    {
+      "id": "q94",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "descapotable cabrio",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "descapotable cabrio",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q95",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "precio_max": 5000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "precio_max": 5000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q96",
+      "categoria": "vacia",
+      "n_relevantes": 0,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "precio_max": 12000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "8597NKZ",
+          "4938NKF",
+          "0426NKG",
+          "0087NKX",
+          "1420NLB"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 0.0,
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "MRR": 0.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "fabricante": "CUPRA",
+          "precio_max": 12000.0,
+          "advertencias": []
+        },
+        "preds": [
+          "8597NKZ",
+          "4938NKF",
+          "0426NKG",
+          "0087NKX",
+          "1420NLB"
+        ]
+      }
+    },
+    {
+      "id": "q97",
+      "categoria": "ambigua",
+      "n_relevantes": 2346,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "para mi familia",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "tipo_carroceria_in": [
+            "Familiar",
+            "SUV",
+            "Todo Terreno"
+          ],
+          "texto_libre": "para mi familia",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "4612NLZ",
+          "E5294NKZ",
+          "8594NKZ",
+          "0094NKH"
+        ]
+      }
+    },
+    {
+      "id": "q98",
+      "categoria": "ambigua",
+      "n_relevantes": 2981,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "algo moderno",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "algo moderno",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    },
+    {
+      "id": "q99",
+      "categoria": "ambigua",
+      "n_relevantes": 3446,
+      "OS": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "un coche fiable",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      },
+      "GU": {
+        "n_pred": 5,
+        "P@1": 1.0,
+        "P@3": 1.0,
+        "P@5": 1.0,
+        "MRR": 1.0,
+        "n_capturados": 0,
+        "n_esperados": 0,
+        "filtros": {
+          "texto_libre": "un coche fiable",
+          "advertencias": []
+        },
+        "preds": [
+          "6120NBV",
+          "1425NKF",
+          "0097NKH",
+          "2862NKZ",
+          "2851NKZ"
+        ]
+      }
+    }
+  ],
+  "agregados": {
+    "global": {
+      "OS": {
+        "P@1": 0.7368,
+        "P@3": 0.7368,
+        "P@5": 0.7221,
+        "MRR": 0.7684,
+        "no_respuesta_pct": 0.0,
+        "filtro_recall": 0.9891
+      },
+      "GU": {
+        "P@1": 0.7684,
+        "P@3": 0.7895,
+        "P@5": 0.7811,
+        "MRR": 0.8,
+        "no_respuesta_pct": 0.0,
+        "filtro_recall": 0.9891
+      }
+    },
+    "por_categoria": {
+      "filtro_modelo": {
+        "n": 14,
+        "OS": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0
+        },
+        "GU": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0
+        }
+      },
+      "filtro_tecnico": {
+        "n": 15,
+        "OS": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 0.9867,
+          "MRR": 1.0
+        },
+        "GU": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 0.9867,
+          "MRR": 1.0
+        }
+      },
+      "semantica": {
+        "n": 12,
+        "OS": {
+          "P@1": 0.6667,
+          "P@3": 0.6944,
+          "P@5": 0.7,
+          "MRR": 0.7083
+        },
+        "GU": {
+          "P@1": 0.75,
+          "P@3": 0.75,
+          "P@5": 0.7667,
+          "MRR": 0.7917
+        }
+      },
+      "ubicacion": {
+        "n": 8,
+        "OS": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0
+        },
+        "GU": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0
+        }
+      },
+      "refinamiento": {
+        "n": 9,
+        "OS": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0
+        },
+        "GU": {
+          "P@1": 1.0,
+          "P@3": 1.0,
+          "P@5": 1.0,
+          "MRR": 1.0
+        }
+      },
+      "vacia": {
+        "n": 6,
+        "OS": {
+          "P@1": 0.0,
+          "P@3": 0.0,
+          "P@5": 0.0,
+          "MRR": 0.0
+        },
+        "GU": {
+          "P@1": 0.0,
+          "P@3": 0.0,
+          "P@5": 0.0,
+          "MRR": 0.0
+        }
+      },
+      "ambigua": {
+        "n": 8,
+        "OS": {
+          "P@1": 0.625,
+          "P@3": 0.5417,
+          "P@5": 0.525,
+          "MRR": 0.6875
+        },
+        "GU": {
+          "P@1": 0.75,
+          "P@3": 0.8333,
+          "P@5": 0.85,
+          "MRR": 0.8125
+        }
+      },
+      "semantica_avanzada": {
+        "n": 23,
+        "OS": {
+          "P@1": 0.4783,
+          "P@3": 0.4928,
+          "P@5": 0.4435,
+          "MRR": 0.5652
+        },
+        "GU": {
+          "P@1": 0.5217,
+          "P@3": 0.5797,
+          "P@5": 0.5391,
+          "MRR": 0.6087
+        }
+      }
+    }
+  },
+  "mejora_GU": [
+    "q28",
+    "q46",
+    "q47",
+    "q61",
+    "q62",
+    "q79",
+    "q97"
+  ],
+  "empeora_GU": [],
+  "config": {
+    "k": 5,
+    "n": 95,
+    "tiempo_s": 340.8
+  }
+}

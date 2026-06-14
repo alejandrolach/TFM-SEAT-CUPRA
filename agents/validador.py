@@ -45,6 +45,67 @@ def _cerca(val: float, ref: float, tol: float) -> bool:
     return abs(val - ref) / (abs(ref) + 1) <= tol
 
 
+def _incumplimientos(row: pd.Series, filtros) -> list[str]:
+    """Lista de criterios PEDIDOS que un candidato NO cumple (coherencia).
+
+    Margen del 0.1% en numéricos para no marcar incumplimientos por redondeo del
+    roundtrip parquet. Devuelve descripciones legibles (sin la matrícula, que añade
+    el llamador)."""
+    out: list[str] = []
+
+    def g(col):
+        v = row.get(col)
+        return float(v) if pd.notna(v) else None
+
+    def gs(col):
+        v = row.get(col)
+        return str(v).lower() if pd.notna(v) else None
+
+    f = filtros
+    precio, km, pot = g("precio_eur"), g("km"), g("potencia_cv")
+    anio, cuota, entrada = g("anio_modelo"), g("cuota_mensual_eur"), g("entrada_inicial_eur")
+    plazas = g("num_asientos")
+
+    if getattr(f, "precio_max", None) is not None and precio is not None and precio > f.precio_max * 1.001:
+        out.append(f"precio {int(precio)}€ supera el máximo pedido {int(f.precio_max)}€")
+    if getattr(f, "precio_min", None) is not None and precio is not None and precio < f.precio_min * 0.999:
+        out.append(f"precio {int(precio)}€ por debajo del mínimo pedido {int(f.precio_min)}€")
+    if getattr(f, "km_max", None) is not None and km is not None and km > f.km_max * 1.001:
+        out.append(f"km {int(km)} supera el máximo pedido {int(f.km_max)}")
+    if getattr(f, "potencia_min", None) is not None and pot is not None and pot < f.potencia_min * 0.999:
+        out.append(f"potencia {int(pot)} CV por debajo de la pedida {int(f.potencia_min)} CV")
+    if getattr(f, "potencia_max", None) is not None and pot is not None and pot > f.potencia_max * 1.001:
+        out.append(f"potencia {int(pot)} CV supera la pedida (máx {int(f.potencia_max)} CV)")
+    if getattr(f, "anio_min", None) is not None and anio is not None and anio < f.anio_min:
+        out.append(f"año {int(anio)} anterior al pedido {int(f.anio_min)}")
+    if getattr(f, "cuota_max", None) is not None and cuota is not None and cuota > f.cuota_max * 1.001:
+        out.append(f"cuota {int(cuota)}€/mes supera la pedida {int(f.cuota_max)}€")
+    if getattr(f, "plazas_min", None) is not None and plazas is not None and plazas < f.plazas_min:
+        out.append(f"{int(plazas)} plazas, menos de las pedidas {int(f.plazas_min)}")
+    if getattr(f, "plazas_max", None) is not None and plazas is not None and plazas > f.plazas_max:
+        out.append(f"{int(plazas)} plazas, más de las pedidas (máx {int(f.plazas_max)})")
+    if getattr(f, "sin_entrada", None) is True and entrada is not None and entrada > 0:
+        out.append(f"requiere entrada de {int(entrada)}€ (se pidió sin entrada)")
+
+    comb = gs("combustible")
+    if getattr(f, "combustible", None) and comb and comb != str(f.combustible).lower():
+        out.append(f"combustible {row.get('combustible')} ≠ pedido {f.combustible}")
+    elif getattr(f, "combustible_in", None) and comb and comb not in [str(x).lower() for x in f.combustible_in]:
+        out.append(f"combustible {row.get('combustible')} fuera de {f.combustible_in}")
+
+    carro = gs("tipo_carroceria")
+    if getattr(f, "tipo_carroceria", None) and carro and carro != str(f.tipo_carroceria).lower():
+        out.append(f"carrocería {row.get('tipo_carroceria')} ≠ pedida {f.tipo_carroceria}")
+    elif getattr(f, "tipo_carroceria_in", None) and carro and carro not in [str(x).lower() for x in f.tipo_carroceria_in]:
+        out.append(f"carrocería {row.get('tipo_carroceria')} fuera de {f.tipo_carroceria_in}")
+
+    trans = gs("transmision_tipo")
+    if getattr(f, "transmision_tipo", None) and trans and trans != str(f.transmision_tipo).lower():
+        out.append(f"cambio {row.get('transmision_tipo')} ≠ pedido {f.transmision_tipo}")
+
+    return out
+
+
 # ─── Agente ───────────────────────────────────────────────────────────────────
 
 class Validador:
@@ -75,12 +136,16 @@ class Validador:
         else:
             self._catalogo = df.set_index("matricula")
 
-    def validar(self, candidatos: pd.DataFrame) -> list[str]:
+    def validar(self, candidatos: pd.DataFrame, filtros=None) -> list[str]:
         """
         Comprueba que los candidatos existen en el catálogo y sus datos son correctos.
+        Si se pasan `filtros`, además valida la COHERENCIA: que cada candidato cumpla
+        los criterios que pidió el usuario (avisa de los que no, p. ej. un coche por
+        encima del presupuesto o por debajo de la potencia pedida).
 
         Args:
             candidatos: DataFrame con los vehículos que el Recomendador pasó al LLM.
+            filtros:    objeto Filtros del usuario (opcional). Si se da, se valida coherencia.
 
         Returns:
             Lista de advertencias (vacía si todo es correcto).
@@ -123,6 +188,10 @@ class Validador:
                         f"{mat}: año {int(row['anio_modelo'])} "
                         f"≠ catálogo {int(ref['anio_modelo'])}"
                     )
+
+            # Coherencia con lo pedido (solo si se pasan filtros)
+            if filtros is not None:
+                avisos.extend(f"{mat}: {inc}" for inc in _incumplimientos(row, filtros))
 
         return avisos
 

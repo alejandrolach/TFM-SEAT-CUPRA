@@ -1,0 +1,312 @@
+{
+  "fecha": "2026-06-09",
+  "modelo": "gpt-oss:120b-cloud",
+  "n_casos": 40,
+  "joint_accuracy": 0.95,
+  "slot_precision": 0.963,
+  "slot_recall": 1.0,
+  "slot_f1": 0.9811,
+  "tp": 52,
+  "fp": 2,
+  "fn": 0,
+  "por_campo": {
+    "anio_min": {
+      "aciertos": 2,
+      "total": 2
+    },
+    "carline": {
+      "aciertos": 5,
+      "total": 5
+    },
+    "combustible": {
+      "aciertos": 9,
+      "total": 9
+    },
+    "cuota_max": {
+      "aciertos": 1,
+      "total": 1
+    },
+    "fabricante": {
+      "aciertos": 4,
+      "total": 4
+    },
+    "km_max": {
+      "aciertos": 5,
+      "total": 5
+    },
+    "plazas_min": {
+      "aciertos": 1,
+      "total": 1
+    },
+    "potencia_min": {
+      "aciertos": 3,
+      "total": 3
+    },
+    "precio_max": {
+      "aciertos": 9,
+      "total": 9
+    },
+    "precio_min": {
+      "aciertos": 2,
+      "total": 2
+    },
+    "sin_entrada": {
+      "aciertos": 1,
+      "total": 1
+    },
+    "tipo_carroceria": {
+      "aciertos": 3,
+      "total": 3
+    },
+    "transmision_tipo": {
+      "aciertos": 7,
+      "total": 7
+    }
+  },
+  "casos": [
+    {
+      "id": "precio_menos_20k",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "precio_rango",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "precio_no_pasa_30k",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "precio_no_mas_25k",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "precio_mas_45k",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "precio_maximo_45k",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "cuota_300_mes",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "sin_entrada",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "km_menos_50k",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "km_hasta_80k",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "km_no_mas_60k",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "comb_diesel",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "comb_hibrido",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "comb_electrico",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "comb_gasolina",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "comb_hibrido_enchufable",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "trans_automatico",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "trans_manual",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "pot_gasolina_200",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "pot_300",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "pot_min_250",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "plazas_7",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "anio_2020",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "anio_2022",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "carr_suv",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "carr_berlina",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "seat_leon",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "cupra_formentor",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "modelo_tarraco",
+      "exacto": false,
+      "esperaba": {},
+      "obtuvo": {
+        "fabricante": "SEAT"
+      }
+    },
+    {
+      "id": "combo_suv_auto_diesel",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "combo_gasolina_auto_precio",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "combo_cupra_formentor_auto",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "combo_ibiza_manual_km",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "combo_electrico_auto_precio",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "limite_descapotable",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "limite_etiqueta_eco",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "uso_ciudad",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "uso_carretera",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    },
+    {
+      "id": "uso_consumo",
+      "exacto": false,
+      "esperaba": {},
+      "obtuvo": {
+        "eficiencia": "A"
+      }
+    },
+    {
+      "id": "uso_fiable",
+      "exacto": true,
+      "esperaba": {},
+      "obtuvo": {}
+    }
+  ]
+}

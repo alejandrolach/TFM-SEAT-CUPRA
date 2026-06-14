@@ -70,7 +70,15 @@ class Filtros:
     anio_min:          int   | None = None
     anio_max:          int   | None = None
     potencia_min:      int   | None = None
+    potencia_max:      int   | None = None   # potencia_cv <= valor ("menos potencia / no tanta")
     cuota_max:         float | None = None
+    plazas_min:        int   | None = None   # num_asientos >= valor (familia numerosa / 7 plazas)
+    plazas_max:        int   | None = None   # num_asientos <= valor ("2 plazas" / biplaza)
+    sin_entrada:       bool  | None = None   # entrada_inicial_eur == 0
+    # Conjuntos de valores aceptables (OR), derivados de reglas blandas (uso, ocupantes…).
+    # No los propone el LLM; los rellena agents/perfilado.py. El Buscador aplica isin().
+    tipo_carroceria_in: list[str] | None = None
+    combustible_in:     list[str] | None = None
     # Resto de la consulta que no encaja en filtros
     texto_libre:       str | None = None
     # Advertencias de validación (valores que el LLM propuso pero no existen)
@@ -151,6 +159,8 @@ Tu tarea: analizar la consulta del usuario y devolver UN JSON con estos campos \
   "anio_max":           null,
   "potencia_min":       null,
   "cuota_max":          null,
+  "plazas_min":         null,
+  "sin_entrada":        null,
   "texto_libre":        null
 }}
 
@@ -158,8 +168,13 @@ REGLAS:
 - Para campos categóricos usa SIEMPRE valores de la lista de arriba. Si no encuentras \
 coincidencia exacta, usa el valor más cercano de la lista o deja null.
 - Para precios/km/año/potencia extrae el número sin unidades (ej: "25000", no "25.000 €").
+- "plazas_min": número mínimo de asientos SOLO si el usuario pide explícitamente muchas \
+plazas (ej: "para 7 personas", "familia numerosa" → 7). Para "familia" o "espacioso" sin \
+número, NO uses plazas_min (casi todos tienen 5); déjalo a texto_libre.
+- "sin_entrada": true SOLO si el usuario dice que no quiere/puede dar entrada inicial \
+(ej: "sin entrada", "no tengo ahorros", "financiar el total"). En otro caso null.
 - "texto_libre" recoge partes de la consulta que no encajan en ningún filtro \
-(ej: "con pocos años de garantía", "para uso familiar").
+(ej: "con pocos años de garantía", "para uso familiar", "para ciudad", "para montaña").
 - Devuelve SOLO el JSON, sin texto adicional, sin markdown.
 """
 
@@ -175,8 +190,18 @@ coincidencia exacta, usa el valor más cercano de la lista o deja null.
             format="json",
             options={"temperature": 0},  # determinista para extracción
         )
-        raw = response.message.content
-        return json.loads(raw)
+        raw = (response.message.content or "").strip()
+        if not raw:
+            return {}
+        # El LLM a veces envuelve el JSON en ```json ... ``` o añade texto: extraer el objeto.
+        if "{" in raw and "}" in raw:
+            raw = raw[raw.find("{"): raw.rfind("}") + 1]
+        try:
+            return json.loads(raw)
+        except (json.JSONDecodeError, ValueError):
+            # Fallo transitorio del LLM (respuesta no-JSON): seguimos sin filtros
+            # en vez de tumbar el chatbot.
+            return {}
 
     # ── Validación ────────────────────────────────────────────────────────
 
@@ -211,13 +236,17 @@ coincidencia exacta, usa el valor más cercano de la lista o deja null.
                 except (TypeError, ValueError):
                     pass
 
-        for campo in ("km_max", "anio_min", "anio_max", "potencia_min"):
+        for campo in ("km_max", "anio_min", "anio_max", "potencia_min", "plazas_min"):
             v = raw.get(campo)
             if v is not None:
                 try:
                     kwargs[campo] = int(v)
                 except (TypeError, ValueError):
                     pass
+
+        # Booleano (sin_entrada): solo True activa el filtro; False/None = indiferente
+        if raw.get("sin_entrada") is True:
+            kwargs["sin_entrada"] = True
 
         if raw.get("texto_libre"):
             kwargs["texto_libre"] = str(raw["texto_libre"])

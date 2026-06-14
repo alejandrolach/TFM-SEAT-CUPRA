@@ -58,8 +58,8 @@ ROOT  = _HERE.parent
 DEFAULT_GOLD_DIR   = str(ROOT / "data" / "gold")
 DEFAULT_INDEX_DIR  = str(ROOT / "data" / "faiss_index")
 
-N_CANDIDATOS   = 5    # cuántos candidatos pasamos al LLM
-N_RECOMENDADOS = 3    # cuántos recomienda el LLM en su respuesta
+N_CANDIDATOS   = 3    # cuántos candidatos pasamos al LLM y mostramos como tarjetas
+N_RECOMENDADOS = 3    # cuántos comenta el LLM en su respuesta
 
 # Cliente LLM y modelo según LLM_PROVIDER (ollama|gemini). Ver agents/llm.py.
 from agents.llm import get_llm_client, llm_model
@@ -67,20 +67,39 @@ LLM_MODEL   = llm_model()
 _llm_client = get_llm_client()
 
 SYSTEM_PROMPT = f"""Eres un asesor de vehículos de ocasión SEAT y CUPRA. Responde \
-en español de forma natural y concisa.
+en español de forma natural, cercana y BREVE.
 
-FORMATO (estricto):
-1. Una frase de introducción (máx 20 palabras).
-2. Lista de hasta {N_RECOMENDADOS} vehículos, uno por línea, con este formato exacto:
-   **Modelo · Año · Precio €**
-   km · ubicación · financiación (si la tiene)
-3. Una frase final corta (máx 15 palabras) sugiriendo afinar la búsqueda.
+CONTEXTO IMPORTANTE: la ficha de cada coche (modelo, año, precio, km, ubicación, \
+financiación, enlace) se muestra al cliente en TARJETAS aparte, debajo de tu \
+mensaje. Por tanto NO repitas esos datos ni listes los coches uno a uno.
+
+FORMATO (2-4 frases, máx 70 palabras):
+1. PRIMERA frase: si hay algún criterio NO cumplido, o el cliente pide algo que no
+   existe en el catálogo (p. ej. "2 plazas" y no hay), DILO AQUÍ, al principio y
+   claro ("No tengo coches de 2 plazas; lo más parecido es…"). NUNCA entierres la
+   negativa al final. Si todo se cumple, introduce las opciones conectándolas con el
+   motivo de búsqueda del cliente.
+2. Un comentario que destaque cuál encaja mejor y POR QUÉ (más potencia, mejor precio,
+   menos kilómetros), refiriéndote a los modelos por su nombre.
+3. Una frase final que invite a afinar, SIN preguntar.
 
 REGLAS:
 - Usa solo datos de los candidatos. No inventes nada.
-- Cita SIEMPRE los valores exactos sin redondear (13.743 km, no 13.000 km).
-- Total máximo: 120 palabras. No uses secciones extensas ni párrafos largos.
-- Si hay menos de {N_RECOMENDADOS} candidatos, recomienda los que haya.
+- Háblale SOLO de los criterios que el cliente pidió (te los doy más abajo como
+  "Criterios pedidos"). NO presentes un atributo del coche (sus km, su año) como si
+  fuera un criterio que pidió el cliente. Ejemplo de lo que NO debes hacer: si el
+  coche tiene 9.999 km, NO digas "el único con menos de 10.000 km" salvo que el
+  cliente lo haya pedido así.
+- HONESTIDAD ante criterios NO cumplidos: si en "Criterios NO cumplidos" hay alguno,
+  NO digas que el coche "encaja perfectamente" ni "está dentro de tu rango". Reconoce
+  con claridad qué cumple y qué NO (p. ej. "no hay ninguno por debajo de 30.000 €; el
+  más ajustado cuesta 40.990 €").
+- Para el tipo de coche usa EXACTAMENTE la "Carrocería" indicada. NO inventes el tipo.
+- Si mencionas alguna cifra concreta, que sea exacta (sin redondear).
+- NO repitas la ficha completa de cada coche (precio, km, etc.): ya están en las tarjetas.
+- NO listes los coches en formato de lista con sus datos. Habla de ellos en prosa.
+- NO hagas preguntas al cliente: ya hemos recogido sus preferencias.
+- NO escribas enlaces ni URLs: la interfaz muestra el botón de ficha aparte.
 """
 
 
@@ -106,6 +125,14 @@ def _vehiculo_a_texto(row: pd.Series) -> str:
     partes.append(f"Año: {int(row['anio_modelo']) if pd.notna(row.get('anio_modelo')) else '?'}")
     partes.append(f"Kilómetros: {_fmt_km(row.get('km'))}")
     partes.append(f"Precio: {_fmt_eur(row.get('precio_eur'))}")
+    # Carrocería/potencia/plazas: imprescindibles para que el LLM NO invente el tipo
+    # de coche (p.ej. decir "monovolumen" cuando es un familiar).
+    if pd.notna(row.get('tipo_carroceria')):
+        partes.append(f"Carrocería: {row['tipo_carroceria']}")
+    if pd.notna(row.get('potencia_cv')):
+        partes.append(f"Potencia: {int(row['potencia_cv'])} CV")
+    if pd.notna(row.get('num_asientos')):
+        partes.append(f"Plazas: {int(row['num_asientos'])}")
     if pd.notna(row.get('combustible')):
         partes.append(f"Combustible: {row['combustible']}")
     if pd.notna(row.get('transmision_tipo')):
@@ -120,8 +147,7 @@ def _vehiculo_a_texto(row: pd.Series) -> str:
         if pd.notna(row.get('tin_porcentaje')):
             fin += f" (TIN {row['tin_porcentaje']:.2f}%)"
         partes.append(fin)
-    if pd.notna(row.get('url')):
-        partes.append(f"Enlace: {row['url']}")
+    # El enlace (url) NO se pasa al LLM: la interfaz muestra el botón de ficha.
     return "\n  ".join(partes)
 
 
@@ -130,6 +156,65 @@ def _build_contexto(candidatos: pd.DataFrame) -> str:
     for i, (_, row) in enumerate(candidatos.iterrows(), 1):
         bloques.append(f"[Vehículo {i}]\n  {_vehiculo_a_texto(row)}")
     return "\n\n".join(bloques)
+
+
+# Etiquetas legibles para comunicar qué criterio pedido no se ha podido cumplir.
+_ETIQUETA_FILTRO = {
+    "num_asientos": "plazas", "precio_eur": "precio", "km": "kilómetros",
+    "potencia_cv": "potencia (CV)", "anio_modelo": "año", "combustible": "combustible",
+    "tipo_carroceria": "carrocería", "transmision_tipo": "cambio",
+    "cuota_mensual_eur": "cuota mensual", "entrada_inicial_eur": "entrada",
+}
+
+
+def _texto_no_cumplidos(relajados: list) -> str:
+    """Convierte la lista (columna, valor) de filtros relajados en texto legible."""
+    partes = []
+    for col, val in relajados or []:
+        etq = _ETIQUETA_FILTRO.get(col, col)
+        partes.append(f"{etq} ({val})")
+    return ", ".join(partes)
+
+
+def _mensaje_bloqueo_duro(bloqueados: list) -> str:
+    """Mensaje honesto cuando un requisito DURO (p.ej. plazas) no tiene stock.
+
+    A diferencia de los filtros blandos (que se relajan y se avisa con alternativas),
+    un requisito duro NO se ignora: preferimos no enseñar coches que lo incumplen.
+    """
+    txt = _texto_no_cumplidos(bloqueados)
+    return (
+        f"Ahora mismo no tengo en catálogo ningún vehículo que cumpla un requisito "
+        f"imprescindible que me has pedido: {txt}. No quiero ofrecerte coches que no "
+        f"lo cumplan. ¿Quieres que ajustemos ese criterio o buscamos otra cosa?"
+    )
+
+
+def _build_user_msg(consulta: str, candidatos: pd.DataFrame, origen: str,
+                    relajados: list | None = None, usados: list | None = None) -> str:
+    contexto = _build_contexto(candidatos)
+    cumplidos    = ", ".join(usados) if usados else "(sin criterios específicos)"
+    no_cumplidos = _texto_no_cumplidos(relajados)
+
+    msg = (
+        f'El cliente busca: "{consulta}"\n\n'
+        f"Criterios pedidos que SÍ cumplen los candidatos: {cumplidos}\n"
+        f"Criterios pedidos NO cumplidos (los candidatos NO los cumplen): "
+        f"{no_cumplidos or 'ninguno'}\n\n"
+        f"IMPORTANTE: los criterios VIGENTES del cliente son EXACTAMENTE los dos "
+        f"listados arriba. El texto entre comillas puede mezclar peticiones de turnos "
+        f"anteriores ya cambiadas: NO menciones umbrales de precio/km/año que no estén "
+        f"en esos criterios (p. ej. no digas 'no hay por encima de 45.000€' si eso ya "
+        f"no es un criterio vigente).\n\n"
+        f"Candidatos disponibles ({origen}):\n\n{contexto}"
+    )
+    if no_cumplidos:
+        msg += (
+            f"\n\nATENCIÓN: ningún coche cumple estos criterios pedidos: {no_cumplidos}. "
+            f"Empieza tu respuesta reconociéndolo con honestidad (di qué no hay y cuál "
+            f"es la alternativa más cercana); NO digas que 'encaja perfectamente'."
+        )
+    return msg
 
 
 # ─── Agente ───────────────────────────────────────────────────────────────────
@@ -244,12 +329,18 @@ class Recomendador:
             - respuesta:         texto narrado para el usuario
             - candidatos_usados: DataFrame con los vehículos pasados al LLM
         """
+        # Bloqueo duro (p.ej. plazas) sin stock: avisar con honestidad, sin fallback semántico.
+        if resultado.vacio() and getattr(resultado, "bloqueados", []):
+            return _mensaje_bloqueo_duro(resultado.bloqueados), pd.DataFrame()
+
         if resultado.vacio():
             candidatos = self._busqueda_semantica_pura(consulta, n)
             origen     = "búsqueda semántica"
+            relajados  = []
         else:
             candidatos = self._rerank_con_faiss(resultado.vehiculos, consulta, n)
             origen     = f"{resultado.total_matches} coincidencias estructurales"
+            relajados  = getattr(resultado, "relajados", [])
 
         if len(candidatos) == 0:
             return (
@@ -258,11 +349,8 @@ class Recomendador:
                 pd.DataFrame(),
             )
 
-        contexto = _build_contexto(candidatos)
-        user_msg = (
-            f'El cliente busca: "{consulta}"\n\n'
-            f"Candidatos disponibles ({origen}):\n\n{contexto}"
-        )
+        user_msg = _build_user_msg(consulta, candidatos, origen, relajados,
+                                   usados=getattr(resultado, "filtros_usados", []))
 
         response = _llm_client.chat(
             model=LLM_MODEL,
@@ -287,12 +375,20 @@ class Recomendador:
 
         Tras consumir el generador, los candidatos usados quedan en `self.last_candidatos`.
         """
+        # Bloqueo duro (p.ej. plazas) sin stock: avisar con honestidad, sin fallback semántico.
+        if resultado.vacio() and getattr(resultado, "bloqueados", []):
+            self.last_candidatos = pd.DataFrame()
+            yield _mensaje_bloqueo_duro(resultado.bloqueados)
+            return
+
         if resultado.vacio():
             candidatos = self._busqueda_semantica_pura(consulta, n)
             origen     = "búsqueda semántica"
+            relajados  = []
         else:
             candidatos = self._rerank_con_faiss(resultado.vehiculos, consulta, n)
             origen     = f"{resultado.total_matches} coincidencias estructurales"
+            relajados  = getattr(resultado, "relajados", [])
 
         self.last_candidatos = candidatos
 
@@ -301,11 +397,8 @@ class Recomendador:
                    "¿Puedes darme más detalles o relajar algún filtro?")
             return
 
-        contexto = _build_contexto(candidatos)
-        user_msg = (
-            f'El cliente busca: "{consulta}"\n\n'
-            f"Candidatos disponibles ({origen}):\n\n{contexto}"
-        )
+        user_msg = _build_user_msg(consulta, candidatos, origen, relajados,
+                                   usados=getattr(resultado, "filtros_usados", []))
 
         for chunk in _llm_client.chat(
             model=LLM_MODEL,

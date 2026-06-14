@@ -1,0 +1,69 @@
+# Dockerfile.chatbot — imagen del asistente conversacional (agentes + Streamlit).
+#
+# Imagen SEPARADA de la del scraper (Dockerfile): aquí NO hace falta Playwright/
+# Chromium ni el daemon de Ollama. Los embeddings van por Amazon Titan (Bedrock,
+# serverless) y el LLM por la API de Ollama Cloud → el contenedor solo necesita
+# Python + las librerías de la app. Base ligera python:3.13-slim.
+#
+# Build (requiere que exista data/faiss_index_titan/ — generado por el indexer con
+# EMBED_PROVIDER=bedrock):
+#     docker build -f Dockerfile.chatbot -t tfm-chatbot .
+#
+# Run en local (demo):
+#     docker run --rm -p 8501:8501 ^
+#       -e OLLAMA_API_KEY=<tu_key> ^
+#       -v %USERPROFILE%\.aws:/root/.aws:ro ^
+#       tfm-chatbot
+#   → http://localhost:8501
+#
+# En ECS: las credenciales AWS las da el Task Role (no se monta ~/.aws) y la
+# OLLAMA_API_KEY se inyecta como variable/secret de la task definition.
+
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONIOENCODING=utf-8 \
+    # Embeddings vía Titan (Bedrock) — no hay Ollama local en el contenedor.
+    EMBED_PROVIDER=bedrock \
+    BEDROCK_REGION=eu-west-1 \
+    # LLM vía Ollama Cloud (la API key se pasa en runtime, NO se hornea).
+    LLM_PROVIDER=ollama \
+    OLLAMA_BASE_URL=https://ollama.com \
+    OLLAMA_LLM_MODEL=gpt-oss:120b-cloud \
+    OLLAMA_VERIFY_SSL=true
+
+WORKDIR /app
+
+# ── Dependencias Python ────────────────────────────────────────────────
+# Se reutiliza el requirements.txt completo por reproducibilidad (versiones
+# fijadas). Incluye algunas deps de scraping que el chatbot no usa (playwright,
+# selenium…); como mejora se podría usar un requirements-chatbot.txt reducido.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ── Código de la aplicación ────────────────────────────────────────────
+COPY agents/     ./agents/
+COPY rag/        ./rag/
+COPY frontend/   ./frontend/
+COPY .streamlit/ ./.streamlit/
+# Entrypoint del chatbot: sincroniza gold + índice desde S3 y arranca Streamlit.
+COPY docker_entrypoint_chatbot.py .
+# Entrypoint de la task ECS tfm-rag-indexer (override del CMD por la task def):
+# regenera el índice con Titan desde el gold de S3 y lo sube a S3.
+COPY docker_entrypoint_indexer.py .
+
+# ── Datos horneados para la demo ────────────────────────────────────────
+# Catálogo gold (lo leen Buscador/Interpretador/Conversador) + índice FAISS
+# generado con Titan, copiado a la ruta estándar (data/faiss_index) que espera
+# el Retriever. En producción estos datos se bajarían de S3 al arrancar (ver
+# el indexer event-driven, tfm-rag-indexer) en vez de hornearlos.
+COPY data/gold/               ./data/gold/
+COPY data/faiss_index_titan/  ./data/faiss_index/
+
+EXPOSE 8501
+
+# Arranque vía entrypoint: sincroniza gold+índice desde S3 (si SYNC_FROM_S3=true)
+# y luego lanza Streamlit headless. En local sin AWS: SYNC_FROM_S3=false usa lo horneado.
+CMD ["python", "/app/docker_entrypoint_chatbot.py"]

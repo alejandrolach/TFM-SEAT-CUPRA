@@ -119,6 +119,7 @@ CUSTOM_CSS = """
     }
     .veh-fin { margin-top: 0.55rem; color: var(--muted); font-size: 0.85rem; }
     .veh-fin b { color: var(--copper-2); }
+    .veh-fin-muted { font-style: italic; opacity: 0.7; }
     .veh-link { margin-top: 0.5rem; }
     .veh-link a { color: var(--copper); font-weight: 600; font-size: 0.85rem; text-decoration: none; }
     .veh-link a:hover { text-decoration: underline; color: var(--copper-2); }
@@ -169,6 +170,18 @@ CUSTOM_CSS = """
         background: var(--surface); color: var(--text); border: 1px solid var(--border);
     }
     .stButton > button:hover { border-color: var(--copper); color: var(--copper-2); }
+
+    /* === Layout conversación: usuario a la derecha, asistente a la izquierda === */
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+        margin-left: auto;          /* empuja la burbuja a la derecha */
+        max-width: 85%;             /* sin ocupar todo el ancho (evita scroll) */
+        background: rgba(200,117,63,0.10);
+        border-color: var(--copper);
+    }
+    [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+        margin-right: auto;
+        max-width: 92%;
+    }
 </style>
 """.replace("__HERO_B64__", HERO_B64)
 
@@ -203,29 +216,41 @@ def _render_vehicle_card(row: pd.Series) -> str:
     anio        = int(row["anio_modelo"]) if pd.notna(row.get("anio_modelo")) else "—"
     km          = _fmt(row["km"]) if pd.notna(row.get("km")) else "—"
     precio      = (_fmt(row["precio_eur"]) + " €") if pd.notna(row.get("precio_eur")) else "—"
+    carroceria  = _safe(row.get("tipo_carroceria"), "")
     combustible = _safe(row.get("combustible"), "")
     transmision = _safe(row.get("transmision_tipo"), "")
+    potencia    = int(row["potencia_cv"])  if pd.notna(row.get("potencia_cv"))  else None
+    plazas      = int(row["num_asientos"]) if pd.notna(row.get("num_asientos")) else None
     ciudad      = row.get("ciudad")
     conces      = row.get("concesionario")
     url         = row.get("url")
 
+    # Subtítulo: año • carrocería • combustible • cambio
     subparts = [f"{anio}"]
+    if carroceria:  subparts.append(carroceria)
     if combustible: subparts.append(combustible)
     if transmision: subparts.append(transmision)
     subtitle = " • ".join(subparts)
 
+    # Pills: km, potencia y (solo si son más de 5) plazas, más la ubicación.
     pills_html = f'<span class="pill">{km} km</span>'
+    if potencia:
+        pills_html += f'<span class="pill">{potencia} CV</span>'
+    if plazas and plazas > 5:
+        pills_html += f'<span class="pill">{plazas} plazas</span>'
     if pd.notna(ciudad):
         loc = html.escape(str(ciudad))
         if pd.notna(conces):
             loc += f" · {html.escape(str(conces))}"
         pills_html += f'<span class="pill">{loc}</span>'
 
-    fin_html = ""
+    # Financiación: línea coherente en TODAS las tarjetas (si no hay datos, se indica).
     if pd.notna(row.get("cuota_mensual_eur")) and pd.notna(row.get("plazo_meses")):
         cuota = _fmt(row["cuota_mensual_eur"])
         plazo = int(row["plazo_meses"])
         fin_html = f'<div class="veh-fin">Financiación: <b>{cuota} €/mes</b> a {plazo} meses</div>'
+    else:
+        fin_html = '<div class="veh-fin veh-fin-muted">Financiación a consultar</div>'
 
     link_html = ""
     if pd.notna(url):
@@ -255,8 +280,27 @@ def _render_vehicle_cards(df: pd.DataFrame) -> str:
 # ─── Estado de sesión ────────────────────────────────────────────────────────
 
 if "mensajes" not in st.session_state:
-    st.session_state.mensajes        = []
-    st.session_state.filtros_previos = None
+    st.session_state.mensajes            = []
+    st.session_state.filtros_previos     = None
+    st.session_state.ya_preguntados      = set()   # slots de perfilado ya preguntados
+    st.session_state.referencia_previa   = None     # agregados de los candidatos del turno anterior
+    st.session_state.candidatos_previos  = None     # coches mostrados (para preguntas de seguimiento)
+    st.session_state.opciones_pendientes = None     # opciones de respuesta rápida (botones)
+    st.session_state.input_pendiente     = None     # texto inyectado al pulsar un botón
+
+
+# Etiquetas legibles para el perfil del sidebar
+ETIQUETAS_PERFIL = {
+    "fabricante": "marca", "carline": "modelo", "combustible": "combustible",
+    "combustible_in": "combustible", "transmision_tipo": "cambio",
+    "tipo_carroceria": "carrocería", "tipo_carroceria_in": "carrocería",
+    "color": "color", "ciudad": "ciudad", "linea_equipamiento": "equipamiento",
+    "eficiencia": "etiqueta", "precio_min": "precio mín", "precio_max": "precio máx",
+    "km_max": "km máx", "anio_min": "año mín", "anio_max": "año máx",
+    "potencia_min": "potencia mín (CV)", "potencia_max": "potencia máx (CV)",
+    "cuota_max": "cuota máx (€/mes)",
+    "plazas_min": "plazas mín", "plazas_max": "plazas máx", "sin_entrada": "sin entrada",
+}
 
 
 # ─── Carga de recursos ───────────────────────────────────────────────────────
@@ -291,8 +335,12 @@ with st.sidebar:
     st.divider()
 
     if st.button("🔄  Nueva conversación", use_container_width=True):
-        st.session_state.mensajes        = []
-        st.session_state.filtros_previos = None
+        st.session_state.mensajes            = []
+        st.session_state.filtros_previos     = None
+        st.session_state.ya_preguntados      = set()
+        st.session_state.referencia_previa   = None
+        st.session_state.candidatos_previos  = None
+        st.session_state.opciones_pendientes = None
         st.rerun()
 
     st.divider()
@@ -312,21 +360,32 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-    # Filtros activos
+    # Perfil de búsqueda capturado (filtros acumulados durante la conversación)
     if st.session_state.filtros_previos is not None:
-        st.markdown("##### Filtros activos")
+        st.markdown("##### Tu perfil de búsqueda")
         d = st.session_state.filtros_previos.como_dict()
         chips = []
         for k, v in d.items():
-            if k in ("advertencias", "texto_libre") or v is None:
+            if k in ("advertencias", "texto_libre") or v is None or v == []:
                 continue
+            etiqueta = ETIQUETAS_PERFIL.get(k, k.replace("_", " "))
+            if isinstance(v, bool):
+                valor = "Sí" if v else "No"
+            elif isinstance(v, list):
+                valor = " / ".join(str(x) for x in v)
+            else:
+                valor = str(v)
             chips.append(
-                f'<span class="filter-chip">{k.replace("_", " ")}: <b>{html.escape(str(v))}</b></span>'
+                f'<span class="filter-chip">{etiqueta}: <b>{html.escape(valor)}</b></span>'
             )
         if chips:
             st.markdown("".join(chips), unsafe_allow_html=True)
-        if st.button("✕  Limpiar filtros", use_container_width=True):
-            st.session_state.filtros_previos = None
+        if st.button("✕  Limpiar perfil", use_container_width=True):
+            st.session_state.filtros_previos     = None
+            st.session_state.ya_preguntados      = set()
+            st.session_state.referencia_previa   = None
+            st.session_state.candidatos_previos  = None
+            st.session_state.opciones_pendientes = None
             st.rerun()
 
     # Estado del índice FAISS
@@ -376,8 +435,7 @@ for msg in st.session_state.mensajes:
 
         cands = msg.get("candidatos")
         if cands is not None and not cands.empty:
-            with st.expander(f"📋  Ver los {len(cands)} candidatos considerados"):
-                st.markdown(_render_vehicle_cards(cands), unsafe_allow_html=True)
+            st.markdown(_render_vehicle_cards(cands), unsafe_allow_html=True)
 
         if msg.get("avisos"):
             with st.expander(f"⚠️  {len(msg['avisos'])} aviso(s) de validación"):
@@ -387,7 +445,15 @@ for msg in st.session_state.mensajes:
 
 # ─── Input del usuario ───────────────────────────────────────────────────────
 
-if prompt := st.chat_input("Escribe tu consulta…"):
+# Resolver el input: un botón de respuesta rápida tiene prioridad sobre el texto escrito.
+typed_prompt   = st.chat_input("Escribe tu consulta…")
+clicked_prompt = st.session_state.input_pendiente
+st.session_state.input_pendiente = None
+prompt = clicked_prompt or typed_prompt
+
+if prompt:
+    # Al enviar algo, las opciones rápidas anteriores dejan de aplicar.
+    st.session_state.opciones_pendientes = None
 
     with st.chat_message("user"):
         st.markdown(prompt)
@@ -397,6 +463,9 @@ if prompt := st.chat_input("Escribe tu consulta…"):
     filtros                         = None
     respuesta: str                  = ""
     error_detalle: str | None       = None
+    es_pregunta                     = False
+    slot_preguntado                 = ""
+    opciones                        = []
 
     with st.chat_message("assistant"):
         try:
@@ -404,6 +473,9 @@ if prompt := st.chat_input("Escribe tu consulta…"):
                 consulta=prompt,
                 historial=historial,
                 filtros_previos=st.session_state.filtros_previos,
+                ya_preguntados=st.session_state.ya_preguntados,
+                referencia_previa=st.session_state.referencia_previa,
+                candidatos_previos=st.session_state.candidatos_previos,
             )
             with st.spinner("Pensando…"):
                 try:
@@ -414,6 +486,9 @@ if prompt := st.chat_input("Escribe tu consulta…"):
             avisos            = grafo.last_avisos
             filtros           = grafo.last_filtros
             candidatos_usados = grafo.last_candidatos
+            es_pregunta       = grafo.last_es_pregunta
+            slot_preguntado   = getattr(grafo, "last_slot", "")
+            opciones          = getattr(grafo, "last_opciones", [])
         except Exception as e:
             respuesta     = (
                 "Lo siento, ha ocurrido un error al procesar tu consulta. "
@@ -424,9 +499,9 @@ if prompt := st.chat_input("Escribe tu consulta…"):
             error_detalle = traceback.format_exc()
             st.markdown(respuesta)
 
+        # Tarjetas de los vehículos recomendados (desplegadas, con enlace a la ficha).
         if candidatos_usados is not None and not candidatos_usados.empty:
-            with st.expander(f"📋  Ver los {len(candidatos_usados)} candidatos considerados"):
-                st.markdown(_render_vehicle_cards(candidatos_usados), unsafe_allow_html=True)
+            st.markdown(_render_vehicle_cards(candidatos_usados), unsafe_allow_html=True)
 
         if error_detalle:
             with st.expander("🐞  Detalle del error (debug)"):
@@ -447,3 +522,34 @@ if prompt := st.chat_input("Escribe tu consulta…"):
 
     if filtros is not None and filtros.tiene_filtros():
         st.session_state.filtros_previos = filtros
+
+    # Persistir el conjunto de slots ya tratados (preguntados/cambiados/eliminados),
+    # tal cual lo devuelve el grafo. Botones solo si el turno fue una pregunta.
+    st.session_state.ya_preguntados = set(getattr(grafo, "last_ya_preguntados",
+                                                  st.session_state.ya_preguntados))
+
+    # Referencia de los candidatos mostrados → ancla los refinamientos relativos del
+    # próximo turno ("más potencia" = más que el más potente recomendado). Solo se
+    # actualiza si hubo búsqueda; se conserva si el turno fue pregunta/respuesta general.
+    _ref = getattr(grafo, "last_referencia", None)
+    if _ref is not None:
+        st.session_state.referencia_previa = _ref
+
+    # Coches mostrados → foco para preguntas de seguimiento ("¿se puede financiar?").
+    if candidatos_usados is not None and not candidatos_usados.empty:
+        st.session_state.candidatos_previos = candidatos_usados
+
+    st.session_state.opciones_pendientes = opciones if es_pregunta else None
+
+
+# ─── Botones de respuesta rápida (si la última respuesta fue una pregunta) ──────
+if st.session_state.opciones_pendientes:
+    st.caption("Pulsa una opción o, si lo prefieres, escríbelo tú mismo en el chat de abajo 👇")
+    opts = st.session_state.opciones_pendientes
+    cols = st.columns(len(opts))
+    for i, (label, texto) in enumerate(opts):
+        if cols[i].button(label, key=f"qr_{len(st.session_state.mensajes)}_{i}",
+                           use_container_width=True):
+            st.session_state.input_pendiente     = texto
+            st.session_state.opciones_pendientes = None
+            st.rerun()

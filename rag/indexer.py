@@ -25,8 +25,9 @@ from pathlib import Path
 
 import faiss
 import numpy as np
-import ollama
 import pandas as pd
+
+from rag.embeddings import embed_texts, embed_model_name
 
 _HERE = Path(__file__).resolve().parent
 ROOT  = _HERE.parent
@@ -34,8 +35,8 @@ ROOT  = _HERE.parent
 DEFAULT_GOLD_DIR  = str(ROOT / "data" / "gold")
 DEFAULT_INDEX_DIR = str(ROOT / "data" / "faiss_index")
 
-EMBEDDING_MODEL = "bge-m3"
-BATCH_SIZE      = 50  # documentos por llamada a ollama.embed()
+EMBEDDING_MODEL = embed_model_name()  # según EMBED_PROVIDER (ollama=bge-m3 | bedrock=Titan)
+BATCH_SIZE      = 50  # documentos por lote de embeddings
 
 
 # ─── Estructuras de datos ──────────────────────────────────────────────────────
@@ -99,12 +100,6 @@ def build_metadata(df: pd.DataFrame) -> list[dict]:
 
 
 # ─── Embeddings ───────────────────────────────────────────────────────────────
-
-def embed_texts(texts: list[str]) -> np.ndarray:
-    """Genera embeddings para una lista de textos usando ollama local."""
-    response = ollama.embed(model=EMBEDDING_MODEL, input=texts)
-    return np.array(response.embeddings, dtype=np.float32)
-
 
 def embed_all(texts: list[str]) -> np.ndarray:
     """Embeddea todos los textos en batches, con progreso."""
