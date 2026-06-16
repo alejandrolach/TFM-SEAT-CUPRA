@@ -37,3 +37,8 @@ memoria/
 
 # TFG de referencia (tesis externa, ~13 MB): se mantiene local, fuera de GitHub.
 tfg_alejandro_lachner_haas.docx
+
+# Carpeta cruda de memorias/transcripciones de  (los .jsonl contienen outputs sensibles).
+# Solo se publica la copia depurada en docs/contexto_/ (solo .md).
+archivos carpeta /
+*.jsonl
