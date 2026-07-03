@@ -1,30 +1,16 @@
 """
-indexer.py — Construye el índice FAISS a partir de gold_ficha_vehiculo.
+indexer.py — Construye el índice vectorial (FAISS) a partir de gold_ficha_vehiculo.
 
-Lee documento_texto de cada coche activo (SEAT/CUPRA), genera embeddings
-con bge-m3 vía Ollama local (localhost:11434), y persiste el índice en
-data/faiss_index/.
+Lee el texto descriptivo de cada coche activo, genera sus embeddings y guarda el
+índice en data/faiss_index/. Ese índice es el que permite la búsqueda semántica
+del asistente: encontrar coches afines a lo que el usuario describe, más allá de
+los filtros exactos.
 
-Prereqs:
-    ollama pull bge-m3
-
-Uso:
-    python -m rag.indexer
-    python -m rag.indexer --gold-dir data/gold --index-dir data/faiss_index
-    python -m rag.indexer --dry-run   # muestra stats sin embeddear
+Para no reconstruirlo sin necesidad, guarda junto al índice una firma del
+contenido del catálogo (index_meta.json). Si el catálogo no ha cambiado, la
+reconstrucción se puede saltar. El proveedor de embeddings se elige en
+rag/embeddings.py.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L44   def   load_fichas()
-#   L51   def   gold_signature()  — Firma del contenido del gold que alimenta el índice. Cambia si
-#   L62   def   read_index_meta()
-#   L72   def   write_index_meta()
-#   L84   def   build_metadata()  — Extrae metadata estructurada para cada documento.
-#   L104  def   embed_all()  — Embeddea todos los textos en batches, con progreso.
-#   L124  def   build_and_save_index()
-#   L148  def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

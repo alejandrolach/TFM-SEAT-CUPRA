@@ -22,10 +22,6 @@ publicable. Combina dos familias de validaciones:
        5. Validación regex de financiación (raw → estructurado).
        6. Distribución de NaN por tabla.
 
-Uso:
-    python scripts/qa_silver_v2.py
-    python scripts/qa_silver_v2.py --silver-dir D:\\TFM\\TFM\\data\\silver
-
 Salida: 0 si todo pasa, 1 si hay fallos.
 """
 from __future__ import annotations

@@ -4,16 +4,11 @@ El gold de S3 se regenera automáticamente cada lunes (gold-promoter event-drive
 pero la demo local lee de `data/gold/` y el índice FAISS de `data/faiss_index/`.
 Este script encadena los dos pasos necesarios para poner la demo al día:
 
-  1. `aws s3 sync` del gold de S3 → data/gold/  (rápido)
-  2. rebuild del índice FAISS desde gold_ficha_vehiculo  (~22 min, usa Ollama local)
+  1. Sincroniza el gold de S3 hacia data/gold/ (rápido).
+  2. Reconstruye el índice FAISS desde gold_ficha_vehiculo (usa Ollama local).
 
-Uso:
-    python -m scripts.refresh_chatbot                 # sync + reindex
-    python -m scripts.refresh_chatbot --solo-sync     # solo baja el gold (no reindexar)
-    python -m scripts.refresh_chatbot --no-verify-ssl # workaround SSL local (KB5089549)
-
-Requisitos para el reindex: daemon de Ollama corriendo y modelo bge-m3 descargado
-(`ollama pull bge-m3`).
+Requisitos para el reindex: el daemon de Ollama en marcha y el modelo de
+embeddings descargado.
 """
 from __future__ import annotations
 
@@ -38,7 +33,7 @@ def main() -> int:
     p.add_argument("--solo-sync", action="store_true",
                    help="Solo descargar el gold de S3, sin reconstruir el índice FAISS.")
     p.add_argument("--no-verify-ssl", action="store_true",
-                   help="Pasa --no-verify-ssl al AWS CLI (bug SSL local KB5089549).")
+                   help="Pasa --no-verify-ssl al AWS CLI (entornos con verificación TLS problemática).")
     p.add_argument("--force", action="store_true",
                    help="Reconstruir FAISS aunque el gold no haya cambiado (por defecto: solo si cambió).")
     args = p.parse_args()

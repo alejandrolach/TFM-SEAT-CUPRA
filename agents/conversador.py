@@ -1,32 +1,13 @@
 """
 conversador.py — Agente Conversador.
 
-Wrapper multi-turno sobre el GrafoConversacion. Gestiona el historial de
-conversación y los filtros previos (para refinamientos automáticos),
-delegando toda la lógica del pipeline al grafo LangGraph.
+Envoltorio multi-turno sobre el GrafoConversacion. Se encarga de mantener el
+historial de la conversación y los filtros de turnos anteriores (para que los
+refinamientos funcionen), y delega en el grafo toda la lógica de cada turno.
 
-Uso:
-    from agents.conversador import Conversador
-
-    conv = Conversador()
-    print(conv.chat("Hola, busco un SUV eléctrico"))
-    print(conv.chat("¿Hay algo en Barcelona?"))   # refinamiento automático
-    print(conv.chat("¿Cuántos coches tenéis?"))   # pregunta general
-    conv.reset()                                   # nueva conversación
-
-Uso directo (test interactivo):
-    python -m agents.conversador
+Ofrece una interfaz sencilla (chat / reset) pensada para usar el asistente
+fuera de la interfaz web, por ejemplo desde consola.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L27   class Conversador()  — Interfaz multi-turno para el asistente virtual.
-#     L34   def   __init__()
-#     L47   def   chat()  — Recibe un mensaje del usuario y devuelve la respuesta del asis
-#     L81   def   reset()  — Reinicia la conversación (nueva sesión).
-#     L89   def   historial()
-#   L95   def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

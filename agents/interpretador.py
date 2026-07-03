@@ -1,38 +1,16 @@
 """
 interpretador.py — Agente Interpretador.
 
-Analiza la consulta en lenguaje natural del usuario y devuelve filtros
-estructurados validados contra el catálogo real (gold_taxonomia).
+Es la pieza de comprensión del lenguaje del asistente: recibe la consulta del
+usuario en lenguaje natural y devuelve filtros estructurados, validados contra
+el catálogo real. Convierte frases como "un SUV híbrido por menos de 25.000
+euros" en campos concretos (tipo_carroceria, combustible, precio_max…).
 
-Fuente de datos: gold_taxonomia.parquet
-LLM:            qwen3.5:cloud (configurable via OLLAMA_LLM_MODEL en .env)
-
-Uso como módulo:
-    from agents.interpretador import Interpretador
-    agente = Interpretador()
-    filtros = agente.interpretar("busco un SUV híbrido por menos de 25000 euros")
-    print(filtros)
-
-Uso directo (test):
-    python -m agents.interpretador "quiero un SEAT León diésel automático"
+Se apoya en un modelo de lenguaje al que se le pide la extracción en formato
+JSON, y después valida los valores categóricos contra la taxonomía del catálogo
+(gold_taxonomia.parquet) para descartar lo que el modelo se haya inventado. El
+proveedor y el modelo se seleccionan en agents/llm.py.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L54   class Filtros()  — Filtros estructurados extraídos de la consulta del usuario.
-#     L87   def   tiene_filtros()
-#     L94   def   como_dict()
-#     L97   def   __str__()
-#   L107  class Interpretador()  — Extrae filtros estructurados de consultas en lenguaje natural.
-#     L110  def   __init__()
-#     L117  def   _load_taxonomy()
-#     L126  def   _build_taxonomy_context()
-#     L135  def   _build_system_prompt()
-#     L183  def   _llamar_llm()
-#     L208  def   _validar_y_construir()  — Valida los valores categóricos contra la taxonomía y construye
-#     L258  def   interpretar()  — Punto de entrada principal. Recibe texto libre, devuelve Filtr
-#   L267  def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

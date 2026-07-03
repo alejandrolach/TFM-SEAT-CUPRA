@@ -67,7 +67,7 @@ def test_regla_deportivo_da_cupra():
 
 
 def test_regla_economico_solo_por_consumo_no_por_precio():
-    # "barato" es PRECIO, no consumo → NO debe forzar electrificado (lección 07/06).
+    # "barato" es PRECIO, no consumo → NO debe forzar electrificado.
     d, reglas = traducir_necesidades("un compacto barato")
     assert "economico" not in reglas
     assert "combustible_in" not in d
@@ -287,8 +287,8 @@ def test_refinamiento_no_aplica_sin_patron():
     assert aplic == [] and f.precio_max == 30000
 
 
-# ── Cobertura de vocabulario de los refinamientos (bug 14/06: "más potencia"/"más
-#    motor" eran no-ops porque el patrón solo casaba "más potente") ────────────────
+# ── Cobertura de vocabulario de los refinamientos ("más potencia"/"más motor" no
+#    deben ser no-ops: el patrón no puede casar solo "más potente") ────────────────
 
 def test_refinamiento_mas_potencia_palabra_real():
     # "más potencia" (la palabra que de verdad usa el usuario) DEBE subir potencia.
@@ -322,7 +322,7 @@ def test_refinamiento_menos_potencia():
     assert "menos_potente" in aplic and f.potencia_min == 150
 
 
-# ── Refinamientos ANCLADOS a los candidatos mostrados (mejora 14/06) ─────────────
+# ── Refinamientos ANCLADOS a los candidatos mostrados ────────────────────────────
 # "más potencia" = más que el más potente que se recomendó, no una constante ciega.
 
 def test_refinamiento_mas_potencia_anclado_a_lo_mostrado():
@@ -452,7 +452,7 @@ def test_slot_ocupantes_cubierto_por_plazas_max():
     assert s is None or s["nombre"] != "ocupantes"
 
 
-# ─── Gestión de estado: CAMBIO / NEGACIÓN de combustible (bug 14/06) ─────────────
+# ─── Gestión de estado: CAMBIO / NEGACIÓN de combustible ─────────────────────────
 
 def test_combustible_negacion_quita_el_pegado():
     # "que no sea eléctrico" debe desatascar el combustible previo (era el bug:
@@ -489,7 +489,7 @@ def test_combustible_no_hay_es_disponibilidad_no_negacion():
     assert f.combustible == "Eléctrico"
 
 
-# ─── Gestión de estado: ventana de precio degenerada (bug 14/06) ─────────────────
+# ─── Gestión de estado: ventana de precio degenerada ─────────────────────────────
 
 def test_precio_ventana_degenerada_descarta_suelo():
     # [30000, 30000] no casa con nadie → manda el techo reciente, se quita el suelo.
@@ -510,7 +510,7 @@ def test_precio_ventana_valida_se_respeta():
     assert f.precio_min == 30000 and f.precio_max == 45000
 
 
-# ─── SUV ≡ Todo Terreno (bug 14/06: un Todo Terreno de 300 CV quedaba oculto) ─────
+# ─── SUV ≡ Todo Terreno (un Todo Terreno de 300 CV no debe quedar oculto) ─────────
 
 def test_sanear_unifica_suv_singular_a_ambos():
     f = Filtros(tipo_carroceria="SUV")
@@ -683,7 +683,7 @@ def test_regla_esquiar_es_montana():
     assert "montana" in reglas and "SUV" in d.get("tipo_carroceria_in", [])
 
 
-# ─── Plazas como filtro DURO (decisión 07/06: bloqueo duro de plazas) ────────────
+# ─── Plazas como filtro DURO (bloqueo honesto cuando no hay stock) ───────────────
 # plazas_min NO se relaja: si no hay stock con esas plazas, el resultado es vacío y
 # se registra en .bloqueados; los demás filtros (blandos) se relajan en torno a ella.
 
@@ -704,11 +704,11 @@ def test_buscador_plazas_dura_relaja_soft_alrededor():
     assert r.bloqueados == []                             # las plazas SÍ tenían stock
 
 
-# ─── Merge multi-turno: conservar el perfil entre turnos (regresión) ─────────────
-# Bug detectado en validación E2E (07/06): al responder una pregunta de perfilado con
-# texto que no extrae filtro duro (p.ej. "para 1 o 2 personas"), el turno no fusionaba
-# con el perfil previo y se perdía → caía a responder_general (respuesta genérica
-# alucinada). El merge debe conservar el perfil siempre que exista perfil previo.
+# ─── Merge multi-turno: conservar el perfil entre turnos ─────────────────────────
+# Al responder una pregunta de perfilado con texto que no extrae un filtro duro
+# (p.ej. "para 1 o 2 personas"), el turno debe seguir fusionando con el perfil previo;
+# si no, se perdería el perfil y caería a responder_general (respuesta genérica). El
+# merge debe conservar el perfil siempre que exista perfil previo.
 
 def test_merge_conserva_perfil_cuando_turno_no_extrae_filtros():
     from agents.grafo import _merge_filtros

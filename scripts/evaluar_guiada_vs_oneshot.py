@@ -2,14 +2,14 @@
 evaluar_guiada_vs_oneshot.py — Experimento de evaluación: captura de filtros
 GUIADA (perfilado conversacional) vs ONE-SHOT (Interpretador LLM solo).
 
-Pregunta de investigación (cap. 6 de la memoria):
+Pregunta de investigación:
     ¿La capa de perfilado conversacional (traducción por REGLAS de necesidad→filtro)
     captura filtros más correctos/completos que la extracción ONE-SHOT del LLM, y eso
     se traduce en mejor recuperación?
 
-Motivación: la evaluación A–G (01/06) concluyó que el cuello de botella del sistema
-es el Interpretador/NLU. El rediseño del 06/06 (perfilado) ataca justo eso. Este
-experimento lo MIDE.
+Motivación: la evaluación de estrategias de recuperación concluyó que el cuello de
+botella del sistema es el Interpretador/NLU. El rediseño con perfilado ataca justo
+eso, y este experimento lo MIDE.
 
 Dos estrategias comparadas (misma consulta, mismo Buscador pandas):
   - OS (one-shot): filtros = Interpretador.interpretar(consulta).
@@ -20,18 +20,14 @@ Dos estrategias comparadas (misma consulta, mismo Buscador pandas):
      contribución AUTOMATIZABLE: la traducción por reglas necesidad→filtro.)
 
 Ambas pasan por el MISMO Buscador (pandas puro, sin embeddings) → el experimento es
-INDEPENDIENTE del modelo de embeddings y NO hay que repetirlo al migrar a Titan
-(bloque 4). Lo que sí cambia con Titan es la evaluación A–G (usa FAISS), no esta.
+INDEPENDIENTE del modelo de embeddings y NO hay que repetirlo al cambiar de proveedor
+de embeddings. Lo que sí cambia con otro modelo es la evaluación A–G (usa FAISS), no esta.
 
 Métricas:
   1. Recuperación (Buscador estructural vs criterio_relevancia): P@1, P@3, P@5, MRR,
      y tasa de no-respuesta (consultas con 0 resultados).
   2. Calidad del NLU (si la consulta tiene `filtros_esperados`): recall de filtros
      = fracción de filtros esperados que la estrategia captura.
-
-Uso:
-    python -m scripts.evaluar_guiada_vs_oneshot
-    python -m scripts.evaluar_guiada_vs_oneshot --k 5 --limit 0
 
 Salida:
     - tabla en stdout

@@ -44,17 +44,16 @@ resource "aws_s3_bucket" "gold" {
 }
 
 # ── Versionado + expiración de versiones no-actuales (silver / gold) ──
-# Defensa en profundidad tras el incidente 01/06/2026: el guardrail evita
-# que un scrape parcial corrompa el silver, y el versionado permite
+# Defensa en profundidad: el guardrail evita que un scrape parcial corrompa
+# el silver, y el versionado permite
 # recuperación punto-en-el-tiempo ante OTROS fallos (deploy con bug,
 # borrado accidental). silver y gold sobreescriben ficheros in-place cada
 # semana, así que es donde tiene valor. bronze no se versiona (cada scrape
 # es un fichero único, nunca se sobreescribe).
 #
-# NOTA: estos recursos se crearon imperativamente con la AWS CLI
-# (`aws s3api put-bucket-versioning` / `put-bucket-lifecycle-configuration`)
-# porque terraform local está roto por el bug SSL KB5089549. Antes del
-# próximo `terraform apply` desde CloudShell, importarlos:
+# NOTA: estos recursos se crearon inicialmente con la AWS CLI
+# (`aws s3api put-bucket-versioning` / `put-bucket-lifecycle-configuration`).
+# Para incorporarlos al estado de Terraform hay que importarlos:
 #   terraform import aws_s3_bucket_versioning.silver tfm-seatcode-silver
 #   terraform import aws_s3_bucket_versioning.gold   tfm-seatcode-gold
 #   terraform import aws_s3_bucket_lifecycle_configuration.silver tfm-seatcode-silver

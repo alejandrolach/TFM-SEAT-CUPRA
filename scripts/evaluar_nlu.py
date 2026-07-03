@@ -8,10 +8,6 @@ estructurados de lenguaje natural. Métricas estándar de dialogue state trackin
   - Acierto por campo: para diagnosticar qué slots falla más el LLM.
 
 Genera evaluation/resultados_nlu.{json,md}.
-
-Uso:
-    set PYTHONPATH=D:\\TFM\\TFM
-    venv\\Scripts\\python.exe scripts\\evaluar_nlu.py
 """
 from __future__ import annotations
 

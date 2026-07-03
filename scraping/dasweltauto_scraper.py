@@ -1,5 +1,5 @@
 """
-scraper_final.py — Scraping del inventario SEAT/CUPRA en Das WeltAuto España.
+dasweltauto_scraper.py — Scraping del inventario SEAT/CUPRA en Das WeltAuto España.
 
 ==============================================================================
 JUSTIFICACIÓN TÉCNICA (decisiones del scraper)
@@ -42,18 +42,6 @@ Salida (deduplicada por URL):
   · coches_seat.parquet — formato columnar para análisis posterior
 ==============================================================================
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L86   def   construir_url_ajax()  — URL del endpoint interno que sirve los 'Ver más' del listado S
-#   L105  def   parsear_card()  — Mapea un <article data-configuration='{...}'> a un dict plano.
-#   L145  def   aceptar_cookies()
-#   L160  def   fase1_listado()
-#   L251  def   extraer_finance()
-#   L284  def   fase2_finance()
-#   L320  def   guardar()
-#   L329  def   main()
-# ╚═══ fin del índice ═══
 
 import asyncio
 import json

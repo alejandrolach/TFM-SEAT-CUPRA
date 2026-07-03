@@ -1,10 +1,10 @@
 """
-scraper_finance.py — Fase 2 optimizada del scraping (financiación).
+dasweltauto_finance.py — Fase 2 optimizada del scraping (financiación).
 
 Lee coches_seat.csv (resultado de la fase 1) y visita cada URL individual
 para extraer la financiación, sobrescribiendo el CSV/Parquet final.
 
-DIAGNÓSTICO PREVIO (test_block.py):
+DIAGNÓSTICO PREVIO:
   - El sitio usa Turbo Drive y JS dinámico: 'domcontentloaded' / 'load' se
     disparan antes de que el bloque <p class="financeDatesBis"> tenga texto.
   - 'networkidle' funciona pero con 10 páginas concurrentes nunca llega
@@ -17,8 +17,8 @@ ESTRATEGIA aplicada:
   - Después wait_for_function que espera a que p.financeDatesBis tenga
     texto (timeout 10s). El JS rellena el campo en ~1-2s con 1 worker.
   - Concurrencia configurable (--workers N). Default 4 (más conservador
-    para evitar la zona muerta del anti-bot que vimos el 09/05 y 10/05;
-    8 workers es óptimo cuando el anti-bot está calmado pero arriesgado).
+    para evitar la zona muerta del anti-bot; 8 workers es óptimo cuando el
+    anti-bot está calmado pero resulta más arriesgado).
 
 CLI:
   --workers N        Concurrencia de fase 2. Default 4.
@@ -29,14 +29,6 @@ CLI:
 ETA: ~40 min con 4 workers para 1700 URLs vacías; ~45 min con 8 workers
 para las 3578 completas.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L77   def   extraer_finance()
-#   L110  def   fase2_finance()
-#   L151  def   run()  — Ejecuta la fase 2 de financiación. Retorna stats.
-#   L227  def   main()
-# ╚═══ fin del índice ═══
 
 import argparse
 import asyncio

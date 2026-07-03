@@ -1,23 +1,11 @@
 """
-retriever.py — Carga el índice FAISS y provee búsqueda semántica.
+retriever.py — Carga el índice vectorial (FAISS) y ofrece la búsqueda semántica.
 
-Uso como módulo:
-    from rag.retriever import Retriever
-    r = Retriever()
-    docs = r.search("SUV eléctrico barato", k=5)
-
-Uso directo (test rápido):
-    python -m rag.retriever "busco un SEAT León diésel por menos de 15000 euros"
+Es la contraparte del indexer: dado un texto de consulta, calcula su embedding y
+devuelve los vehículos más parecidos del índice junto con su metadata. Lo usa el
+Recomendador para reordenar candidatos y para la búsqueda semántica de reserva
+cuando el filtrado exacto no devuelve nada.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L30   class Retriever()  — Búsqueda semántica sobre el índice FAISS de vehículos.
-#     L33   def   __init__()
-#     L41   def   _embed()
-#     L46   def   search()  — Devuelve los k documentos más relevantes con su metadata.
-#   L60   def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

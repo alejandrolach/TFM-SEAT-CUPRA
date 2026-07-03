@@ -16,39 +16,7 @@ Construye/actualiza un modelo medallion de 6 tablas:
     6. vehiculo_lifecycle          — primer_visto, ultimo_visto, activo
 
 Idempotencia: re-procesar el mismo scraping (mismo scraped_at) NO duplica filas.
-
-Uso:
-    # Procesar un parquet bronze local sobre el silver local (data/silver/)
-    python processing/bronze_to_silver_v2.py --input data/raw/historico/coches_seat_20260506T180535Z.parquet
-
-    # Procesar desde S3
-    python processing/bronze_to_silver_v2.py \\
-        --input s3://tfm-seatcode-bronze/dasweltauto/seat/2026/05/22/coches_seat_20260522T210629Z.parquet \\
-        --silver-dir s3://tfm-seatcode-silver/dasweltauto/seat
-
-    # Dry-run (no escribe nada)
-    python processing/bronze_to_silver_v2.py --input ... --dry-run
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L130  def   build_vehiculo()
-#   L151  def   build_especificaciones()
-#   L172  def   build_oferta_comercial()
-#   L194  def   build_oferta_textos()
-#   L208  def   compute_row_hash()  — sha256(col1|col2|...) por fila sobre las hash_cols. NaN → "" p
-#   L219  def   scd2_merge()  — Merge SCD Type 2.
-#   L300  def   append_eventos()  — Añade filas nuevas evitando duplicar (matricula, scraped_at) y
-#   L325  def   update_lifecycle()  — Actualiza el ciclo de vida de cada matrícula tras un scraping.
-#   L423  def   silver_paths()  — Devuelve los URIs de cada tabla del silver.
-#   L441  def   event_partition_uri()  — Construye la URI particionada del evento (year/month/day/<tabl
-#   L451  def   safe_read()  — Lee un parquet si existe, devuelve None si no.
-#   L459  def   read_all_events()  — Une todos los parquets de eventos (oferta_comercial / oferta_t
-#   L472  def   umbral_promocion()  — Umbral mínimo de filas limpias para aceptar una promoción (gua
-#   L478  def   lote_es_anomalo()  — True si el lote es anómalamente pequeño y la promoción debe re
-#   L488  def   process()
-#   L664  def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 
@@ -60,8 +28,7 @@ from typing import Any
 
 import pandas as pd
 
-# Permite ejecutar el archivo como script suelto (`python processing/bronze_to_silver_v2.py …`)
-# además de como módulo (`python -m processing.bronze_to_silver_v2`).
+# Permite ejecutar el archivo tanto como script suelto como en forma de módulo.
 _HERE = Path(__file__).resolve().parent
 if str(_HERE.parent) not in sys.path:
     sys.path.insert(0, str(_HERE.parent))
@@ -548,14 +515,14 @@ def process(
     print(f"  filtradas {n_descartadas} filas inválidas → {len(df_bronze_clean)} filas limpias")
 
     # ── GUARDRAIL anti-scrape-parcial ──────────────────────────────────
-    # Incidente 01/06/2026: un scrape bloqueado por el anti-bot trajo solo
-    # 723 de ~3.846 coches. Al procesarlo, el lifecycle marcó ~3.444
-    # vehículos como "desaparecidos" (cuando seguían a la venta) y el gold
-    # cayó a 680 filas. Para que un fallo de ADQUISICIÓN no destruya el
-    # estado bueno, rechazamos la promoción cuando el lote limpio es
-    # anómalamente pequeño respecto al inventario activo previo: tratamos un
-    # scrape que ve <50% del catálogo activo como fallo de adquisición, no
-    # como evento de mercado.
+    # Un scrape bloqueado por el anti-bot puede traer solo una fracción del
+    # catálogo (unos cientos de coches en vez de varios miles). Si se procesa
+    # tal cual, el lifecycle marcaría como "desaparecidos" miles de vehículos
+    # que en realidad siguen a la venta, y el gold se vaciaría. Para que un
+    # fallo de ADQUISICIÓN no destruya el estado bueno, rechazamos la promoción
+    # cuando el lote limpio es anómalamente pequeño respecto al inventario
+    # activo previo: tratamos un scrape que ve <50% del catálogo activo como
+    # fallo de adquisición, no como evento de mercado.
     n_clean = len(df_bronze_clean)
     df_lc_actual = safe_read(paths["vehiculo_lifecycle"])
     if df_lc_actual is not None and "activo" in df_lc_actual.columns:

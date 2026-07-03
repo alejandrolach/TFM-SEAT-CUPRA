@@ -12,7 +12,7 @@ Compara los 5 modos de retrieval del TFM contra un golden set anotado:
                       y sus dos rankings se combinan con Reciprocal Rank Fusion
                       (RRF). A diferencia de C, FAISS puede aportar coches que el
                       Buscador no devolvió. Propuesto como trabajo futuro tras
-                      observar A=C en la evaluación del 25/05/2026.
+                      observar A=C en una evaluación previa.
   E. Late fusion pond — como D pero con RRF PONDERADO (más peso al Buscador que
                       a FAISS, 0.7/0.3): busca rescatar lo semántico sin diluir
                       la precisión del retriever estructural.
@@ -25,12 +25,6 @@ Compara los 5 modos de retrieval del TFM contra un golden set anotado:
 
 Para cada modo se calculan: precision@1, precision@3, precision@5, MRR.
 Resultados agregados globales y por categoría de consulta.
-
-Uso:
-    python -m scripts.evaluar_recomendador
-    python -m scripts.evaluar_recomendador --golden evaluation/golden_set.yaml \
-                                          --out    evaluation/resultados.json \
-                                          --k 5
 
 Salida:
     - tabla en stdout

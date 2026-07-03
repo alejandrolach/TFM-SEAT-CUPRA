@@ -1,57 +1,19 @@
 """
 recomendador.py — Agente Recomendador.
 
-Combina los resultados estructurados del Buscador con búsqueda semántica (FAISS)
-y genera una respuesta narrada en lenguaje natural con el LLM.
+Toma los resultados del Buscador (filtrado estructural) y produce la respuesta
+narrada que lee el usuario. Sigue una estrategia híbrida:
 
-Estrategia híbrida:
-  - Si el Buscador encontró resultados → los usa como candidatos y FAISS reordena
-    por relevancia semántica con la consulta original.
-  - Si el Buscador no encontró nada (filtros demasiado estrictos) → FAISS solo,
-    búsqueda puramente semántica.
+  - Si el Buscador encontró coches, los usa como candidatos y un índice semántico
+    (FAISS) los reordena por afinidad con lo que pidió el usuario.
+  - Si el Buscador no encontró nada porque los filtros eran muy estrictos, recurre
+    a la búsqueda semántica sobre todo el catálogo.
 
-Fuentes de datos:
-  - ResultadoBusqueda del Buscador (filtros estructurados)
-  - Índice FAISS (rag/indexer.py)
-LLM: qwen3.5 via Ollama cloud
-
-Uso:
-    from agents.interpretador import Interpretador
-    from agents.buscador import Buscador
-    from agents.recomendador import Recomendador
-
-    interp   = Interpretador()
-    buscador = Buscador()
-    recom    = Recomendador(buscador=buscador)   # reutiliza el Buscador (no duplica RAM)
-
-    filtros   = interp.interpretar("SUV híbrido por menos de 28000 euros")
-    resultado = buscador.buscar(filtros)
-    respuesta, candidatos = recom.recomendar(resultado, "SUV híbrido por menos de 28000 euros")
-    print(respuesta)
-
-Uso directo (test):
-    python -m agents.recomendador "quiero un CUPRA eléctrico"
+La redacción final la genera un modelo de lenguaje con un prompt estricto para
+evitar que invente: solo puede hablar de los datos de los candidatos y debe
+avisar con honestidad de los criterios que no se cumplen. El modelo se configura
+en agents/llm.py.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L108  def   _fmt_eur()
-#   L114  def   _fmt_km()
-#   L120  def   _vehiculo_a_texto()  — Convierte una fila del catálogo en texto estructurado para el
-#   L154  def   _build_contexto()
-#   L170  def   _texto_no_cumplidos()  — Convierte la lista (columna, valor) de filtros relajados en te
-#   L179  def   _mensaje_bloqueo_duro()  — Mensaje honesto cuando un requisito DURO (p.ej. plazas) no tie
-#   L193  def   _build_user_msg()
-#   L222  class Recomendador()  — Genera recomendaciones narradas a partir del resultado del Bus
-#     L228  def   __init__()  — Args:
-#     L247  def   _get_retriever()  — Devuelve el Retriever FAISS, cargándolo solo la primera vez.
-#     L263  def   _get_buscador()  — Devuelve el Buscador, instanciándolo solo si no fue inyectado.
-#     L272  def   _rerank_con_faiss()  — Reordena df_candidatos por similitud semántica con la consulta
-#     L297  def   _busqueda_semantica_pura()  — Fallback cuando el Buscador no encuentra nada: usa FAISS sobre
-#     L318  def   recomendar()  — Genera una recomendación narrada en lenguaje natural.
-#     L367  def   recomendar_stream()  — Versión streaming de `recomendar`. Yields tokens conforme los
-#   L419  def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

@@ -185,11 +185,9 @@ resource "aws_ecs_task_definition" "chatbot" {
 
 # ── ECS Service ───────────────────────────────────────────────────────
 # Apagado por defecto (desired_count = 0): es un servicio de DEMO, no se deja
-# 24/7. Encender/apagar a mano:
-#   aws ecs update-service --cluster tfm-cluster --service tfm-chatbot-svc \
-#     --desired-count 1   (encender)  | 0 (apagar) --region eu-west-1
-# El lifecycle ignore_changes evita que un `terraform apply` pise el
-# desired_count que hayas puesto por CLI (no lo re-enciende ni lo apaga solo).
+# 24/7. Se enciende o se apaga a mano cambiando el desired_count del servicio
+# (1 para encenderlo, 0 para apagarlo). El lifecycle ignore_changes evita que
+# un `terraform apply` pise ese valor (no lo re-enciende ni lo apaga solo).
 resource "aws_ecs_service" "chatbot" {
   name            = "tfm-chatbot-svc"
   cluster         = aws_ecs_cluster.tfm.id

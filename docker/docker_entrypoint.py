@@ -15,9 +15,6 @@ Env vars:
   AWS_BUCKET         str                   (default: tfm-seatcode-bronze)
   AWS_PREFIX         str                   (default: dasweltauto/seat)
   AWS_REGION         str                   (default: eu-west-1)
-
-Para uso local con volumen mount:
-  docker run --rm -e DRY_RUN=true -v /ruta/local/data/raw:/app/data/raw tfm-scraper
 """
 import asyncio
 import os

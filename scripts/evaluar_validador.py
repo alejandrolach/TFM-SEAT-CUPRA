@@ -1,7 +1,7 @@
 """
 evaluar_validador.py — Valor del Validador / coste de delegar la respuesta al LLM.
 
-Pregunta de defensa: si reducimos a una arquitectura LLM-céntrica (pocos agentes, donde
+Pregunta de investigación: si reducimos a una arquitectura LLM-céntrica (pocos agentes, donde
 el LLM REDACTA la respuesta con las cifras), ¿con qué frecuencia inventa o altera datos?
 Eso es lo que el Validador (o, en producción, las tarjetas deterministas) eliminan, y es
 el valor que NO se ve en la métrica de retrieval P@5.
@@ -15,10 +15,6 @@ Experimento:
     4. Se extraen las cifras que el LLM escribió y se comparan con el catálogo real.
   Métrica: nº de respuestas con al menos una cifra inventada/alterada (alucinación
   factual). El Validador estructural detecta exactamente esos casos.
-
-Uso:
-    python -m scripts.evaluar_validador            # muestra de 25 consultas (rápido)
-    python -m scripts.evaluar_validador --n-consultas 0   # todas
 """
 from __future__ import annotations
 

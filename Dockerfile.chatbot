@@ -5,19 +5,9 @@
 # serverless) y el LLM por la API de Ollama Cloud → el contenedor solo necesita
 # Python + las librerías de la app. Base ligera python:3.13-slim.
 #
-# Build (requiere que exista data/faiss_index_titan/ — generado por el indexer con
-# EMBED_PROVIDER=bedrock):
-#     docker build -f Dockerfile.chatbot -t tfm-chatbot .
-#
-# Run en local (demo):
-#     docker run --rm -p 8501:8501 ^
-#       -e OLLAMA_API_KEY=<tu_key> ^
-#       -v %USERPROFILE%\.aws:/root/.aws:ro ^
-#       tfm-chatbot
-#   → http://localhost:8501
-#
-# En ECS: las credenciales AWS las da el Task Role (no se monta ~/.aws) y la
-# OLLAMA_API_KEY se inyecta como variable/secret de la task definition.
+# La imagen hornea el catálogo gold y el índice (generado con EMBED_PROVIDER=bedrock)
+# para poder arrancar sin depender de S3. En ECS, las credenciales AWS las aporta el
+# Task Role y la OLLAMA_API_KEY se inyecta como variable/secret de la task definition.
 
 FROM python:3.13-slim
 

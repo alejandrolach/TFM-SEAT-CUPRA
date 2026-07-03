@@ -153,7 +153,7 @@ resource "aws_ecs_task_definition" "scraper" {
   family                   = "tfm-scraper"
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
-  cpu                      = "8192"  # 8 vCPU (escalado el 22/05: 1 vCPU→15% cobertura, 2 vCPU→39%, 8 vCPU→ratio threads/worker ≈ 1 igual que en local i5-9600K)
+  cpu                      = "8192"  # 8 vCPU: la cobertura de financiación del scraping escala con la CPU (con 1-2 vCPU el anti-bot deja gran parte del catálogo sin capturar); 8 vCPU da el mejor ratio hilos/worker
   memory                   = "16384" # 16 GB
 
   execution_role_arn = aws_iam_role.ecs_execution.arn
@@ -228,9 +228,7 @@ resource "aws_iam_role_policy" "eventbridge_runtask" {
 # ── EventBridge — regla cron (lunes y jueves 03:00 UTC) ───────────────
 # AWS cron: minuto hora día-mes mes día-semana año
 # (0 3 ? * MON,THU *) = lunes y jueves a las 03:00 UTC = 04:00 hora España (invierno) / 05:00 (verano)
-# Cambiado el 01/06/2026 de solo-lunes a lunes+jueves (catálogo más fresco).
-# Aplicado por CLI (aws events put-rule) por el bug SSL local de terraform;
-# este .tf ya refleja el valor vigente (sin drift).
+# Lunes y jueves (antes solo lunes) para mantener el catálogo más fresco.
 resource "aws_cloudwatch_event_rule" "scraper_weekly" {
   name                = "tfm-scraper-weekly"
   description         = "Dispara el scraper los lunes y jueves a las 03:00 UTC"

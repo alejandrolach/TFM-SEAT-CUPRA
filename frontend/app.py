@@ -1,21 +1,22 @@
-"""
-app.py — Interfaz Streamlit del asistente virtual SEAT/CUPRA.
+"""Interfaz web del asistente virtual de vehículos de ocasión SEAT y CUPRA.
 
-Ejecutar:
-    cd D:\\TFM\\TFM
-    streamlit run frontend/app.py
-"""
+Es la capa de interacción del sistema, construida con Streamlit. Se encarga de
+mostrar el catálogo, recoger la consulta del usuario en lenguaje natural y
+presentar la respuesta del asistente como una conversación, con una tarjeta por
+cada coche recomendado.
 
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L39   def   _asset_b64()
-#   L192  def   _cargar_grafo()
-#   L197  def   _cargar_metricas()
-#   L202  def   _fmt()
-#   L209  def   _safe()
-#   L213  def   _render_vehicle_card()  — HTML para una tarjeta de vehículo individual.
-#   L275  def   _render_vehicle_cards()
-# ╚═══ fin del índice ═══
+La lógica de negocio no vive aquí, sino en el grafo conversacional
+(agents.grafo), que coordina los agentes. Este archivo solo se ocupa de la
+presentación: el tema visual, la barra lateral con el resumen del catálogo y el
+perfil de búsqueda, el hilo de mensajes y los botones de respuesta rápida.
+
+El archivo está organizado en estos bloques:
+  - Configuración de la página y estilos (tema oscuro CUPRA).
+  - Carga cacheada del grafo conversacional y de las métricas del catálogo.
+  - Funciones que generan el HTML de las tarjetas de vehículo.
+  - Estado de sesión (mensajes, filtros acumulados y foco de la conversación).
+  - Barra lateral, cabecera, hilo de chat y gestión del turno del usuario.
+"""
 
 import base64
 import html

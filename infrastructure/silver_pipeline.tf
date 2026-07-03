@@ -371,17 +371,16 @@ resource "aws_cloudwatch_metric_alarm" "silver_duracion_alta" {
   tags = { Project = "TFM" }
 }
 
-# 4. Guardrail anti-scrape-parcial (añadido tras el incidente 01/06/2026).
+# 4. Guardrail anti-scrape-parcial.
 #    El silver-promoter rechaza la promoción cuando el lote limpio es
 #    < max(SILVER_MIN_FILAS_ABS, SILVER_MIN_FILAS_RATIO × activos previos)
 #    y emite PromotionSkipped=1 en lugar de corromper el lifecycle. Esta
 #    alarma avisa de que un scrape vino degradado (el estado bueno se
 #    conservó; hay que revisar el scraper).
 #
-#    NOTA: este recurso se creó imperativamente con `aws cloudwatch
-#    put-metric-alarm` (terraform local roto por el bug SSL KB5089549).
-#    Antes del próximo `terraform apply` desde CloudShell, importarlo para
-#    evitar un error de "ya existe":
+#    NOTA: este recurso se creó inicialmente con `aws cloudwatch
+#    put-metric-alarm`. Para incorporarlo al estado de Terraform y evitar un
+#    error de "ya existe", importarlo:
 #      terraform import aws_cloudwatch_metric_alarm.silver_promotion_skipped tfm-silver-promotion-skipped
 resource "aws_cloudwatch_metric_alarm" "silver_promotion_skipped" {
   alarm_name          = "tfm-silver-promotion-skipped"

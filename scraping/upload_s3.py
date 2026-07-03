@@ -20,23 +20,10 @@ Por qué esta organización:
     los metadatos S3 (`ingested-at` y el `LastModified` del objeto).
   - Solo se sube el parquet — el CSV se mantiene en local para inspección.
 
-Uso:
-    python upload_s3.py
-    python upload_s3.py --bucket otro-bucket --prefix dasweltauto/cupra
-    python upload_s3.py --dry-run  # solo muestra qué subiría
-
 Credenciales: usa la cadena estándar de boto3 (variables de entorno
 AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY, AWS_PROFILE, IAM role, etc.).
 Para uso local, se carga .env si existe.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L60   def   construir_keys()  — Devuelve {nombre_local: key_s3} con partición por fecha de scr
-#   L70   def   leer_scraped_at()  — Lee la columna `scraped_at` del parquet y la devuelve como dat
-#   L98   def   subir()
-#   L150  def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

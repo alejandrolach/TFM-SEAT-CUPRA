@@ -10,10 +10,6 @@ Complementa a tests/test_perfilado.py (lógica de estado sin LLM, instantánea) 
 validación realista de extremo a extremo. Donde el banco mide el ESTADO (determinista),
 es fiable; la narración del LLM no se asevera (no es garantizable).
 
-Uso:
-    set PYTHONPATH=D:\\TFM\\TFM   (o $env:PYTHONPATH="D:\\TFM\\TFM")
-    venv\\Scripts\\python.exe scripts\\banco_conversacional.py
-
 Requiere Ollama (embeddings) y OLLAMA_API_KEY en .env (LLM cloud). Si Ollama local no
 responde, el reranking cae al orden del Buscador (no afecta a las aserciones de estado).
 Para añadir un caso de regresión: copia un bloque conv(...) con su check(estado, ...).

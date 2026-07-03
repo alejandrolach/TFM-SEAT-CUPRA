@@ -527,7 +527,7 @@ consultas:
     notas: "Versión no-base = línea con nombre + precio medio-alto."
 
   # ════════════════════════════════════════════════════════════════
-  # AMPLIACIÓN 01/06/2026 — q66-q100 (golden set de 65 → 100 consultas)
+  # AMPLIACIÓN — q66-q100 (golden set de 65 → 100 consultas)
   # ════════════════════════════════════════════════════════════════
 
   # ── Búsqueda por modelo específico (+4) ──────────────────────────

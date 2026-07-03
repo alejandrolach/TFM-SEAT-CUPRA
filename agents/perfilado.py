@@ -13,40 +13,7 @@ testeable; el LLM del Interpretador cubre lo que no esté contemplado aquí.
 Las reglas "blandas" producen CONJUNTOS de valores aceptables que se vuelcan
 en los campos *_in de Filtros (aplicados con isin por el Buscador).
 
-Uso típico (desde el Conversador / grafo):
-    from agents.perfilado import traducir_necesidades, enriquecer_filtros, siguiente_pregunta
-
-    filtros = interpretador.interpretar(consulta)        # filtros explícitos
-    derivados, reglas = traducir_necesidades(consulta)   # necesidades blandas
-    filtros = enriquecer_filtros(filtros, derivados)     # sin pisar lo explícito
-    pregunta = siguiente_pregunta(filtros)               # None si ya hay suficiente
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L111  def   _campo_tiene_valor()
-#   L116  def   slot_cubierto()  — True si alguno de los campos del slot ya tiene valor en los fi
-#   L121  def   siguiente_slot()  — Devuelve el primer slot (en orden) que NO esté cubierto por lo
-#   L141  def   siguiente_pregunta()  — Texto de la pregunta del siguiente slot pendiente (o None si h
-#   L250  def   traducir_necesidades()  — Detecta necesidades 'blandas' en el texto y las traduce a camp
-#   L301  def   _ref_mas_barato()
-#   L309  def   _ref_mas_caro()
-#   L317  def   _ref_mas_km()
-#   L320  def   _ref_menos_km()
-#   L329  def   _ref_mas_potente()
-#   L338  def   _ref_menos_potente()
-#   L348  def   _ref_mas_nuevo()
-#   L379  def   aplicar_refinamiento_relativo()  — Detecta peticiones de ajuste RELATIVO en `texto` y muta `filtr
-#   L410  def   aplicar_refinamiento_por_nombre()  — Aplica un refinamiento identificado por nombre (p.ej. 'menos_p
-#   L429  def   _num_plazas()
-#   L442  def   aplicar_cambio_plazas()  — Si el usuario menciona un nº de plazas, RESETEA el filtro de p
-#   L483  def   aplicar_cambio_combustible()  — Detecta menciones de combustible y actualiza el filtro (cambio
-#   L565  def   es_reinicio()  — True si el usuario pide empezar desde cero (reset total) o 'ma
-#   L581  def   sanear_filtros()  — Coherencia interna del estado tras la fase de actualización. U
-#   L623  def   aplicar_exclusion_caracter()  — Carácter deportivo y familiar/confort son EXCLUYENTES: si el u
-#   L639  def   aplicar_eliminaciones()  — Pone a None los filtros que el usuario descarta ('olvida/quita
-#   L653  def   enriquecer_filtros()  — Aplica los campos derivados de reglas sobre `filtros` SIN pisa
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 
@@ -86,13 +53,13 @@ SLOTS: list[dict[str, Any]] = [
             ("Indiferente",        "uso indiferente"),
         ],
     },
-    # NOTA (feedback 14/06): NO se pregunta por el nº de ocupantes. En el catálogo el
-    # 99% son de 5 plazas y solo hay de 7, así que la respuesta "hasta 5" no fijaría
-    # ningún filtro (sería fricción inútil). El único caso que importa —necesitar 7
-    # plazas— el usuario lo verbaliza espontáneamente ("familia numerosa", "7 personas",
-    # "7 plazas"), y la regla REGLAS_OCUPANTES/familia_numerosa lo traduce a plazas_min=7
-    # desde texto libre. Por eso el slot "ocupantes" se eliminó de la entrevista; el nombre
-    # se sigue usando en grafo.py (ya_preguntados) de forma inofensiva.
+    # NOTA: no se pregunta por el nº de ocupantes. En el catálogo el 99% son de 5 plazas
+    # y solo hay de 7, así que la respuesta "hasta 5" no fijaría ningún filtro (sería
+    # fricción inútil). El único caso que importa —necesitar 7 plazas— el usuario lo
+    # verbaliza espontáneamente ("familia numerosa", "7 personas", "7 plazas"), y la regla
+    # REGLAS_OCUPANTES/familia_numerosa lo traduce a plazas_min=7 desde texto libre. Por eso
+    # el slot "ocupantes" no forma parte de la entrevista; el nombre se sigue usando en
+    # grafo.py (ya_preguntados) de forma inofensiva.
     {
         "nombre": "combustible",
         "critico": False,
@@ -241,9 +208,8 @@ REGLAS_CARACTER: list[dict[str, Any]] = [
     {
         # OJO: SOLO señales de CONSUMO/eficiencia, NO de precio. "barato",
         # "económico" y "sin ahorros" se refieren a DINERO, no a combustible;
-        # forzar electrificado en esos casos provoca over-filtering. (Lección del
-        # experimento guiada-vs-one-shot, 07/06: era la única causa de regresión,
-        # en la categoría filtro_tecnico — q18/q52/q74.)
+        # forzar electrificado en esos casos provoca un filtrado excesivo y descarta
+        # coches válidos.
         "nombre": "economico",
         "patrones": [r"poco consumo", r"bajo consumo", r"consumo bajo",
                      r"poco gasto", r"gast\w* poco", r"\beficiente", r"ahorrador",
@@ -378,10 +344,10 @@ def _ref_mas_nuevo(f, ref=None):
     else:
         f.anio_min = max(f.anio_min or 0, 2025)
 
-# OJO (bug 14/06): los patrones deben cubrir el VOCABULARIO REAL del usuario, no solo
-# una variante. "más potente" casaba pero "más potencia" / "más motor" / "más fuerte"
-# NO → el refinamiento era un no-op silencioso. Por eso "más barato" funcionaba y "más
-# potencia" parecía ignorado. Misma lección para precio (cueste menos) y resto.
+# OJO: los patrones deben cubrir el VOCABULARIO REAL del usuario, no solo una variante.
+# Si "más potente" casa pero "más potencia" / "más motor" / "más fuerte" no, el
+# refinamiento se convierte en un no-op silencioso (la búsqueda no cambia). Por eso los
+# patrones recogen todas las variantes, igual que para el precio (cueste menos) y el resto.
 # `menos potente` va ANTES que `más potente` (patrones disjuntos, pero el orden deja claro
 # que una rebaja explícita gana). _ref_* muta `filtros` in-place.
 REFINAMIENTOS_RELATIVOS: list[tuple[str, Any]] = [
@@ -489,8 +455,8 @@ def aplicar_cambio_plazas(texto: str, filtros: Any) -> tuple[Any, bool]:
 # ─── 4b. Cambio / negación de combustible ───────────────────────────────────────
 # El combustible se "pegaba" entre turnos: si el usuario fijaba "eléctrico" y luego
 # pedía "que no sea eléctrico" o "de gasolina/diésel", el LLM no lo extraía de forma
-# fiable y el merge conservaba el valor previo → el chatbot seguía mostrando eléctricos
-# (bug detectado el 14/06). Esta regla determinista lo resuelve sin depender del LLM.
+# fiable y el merge conservaba el valor previo → el chatbot seguía mostrando eléctricos.
+# Esta regla determinista lo resuelve sin depender del LLM.
 
 # (valor canónico en gold_taxonomia, patrón) — Diésel antes que Gasolina por solapamiento textual.
 _COMBUSTIBLES: list[tuple[str, str]] = [
@@ -598,9 +564,9 @@ def es_reinicio(texto: str) -> bool:
 # SUV y Todo Terreno son el MISMO segmento de mercado para el usuario: el catálogo
 # separa rivales directos (CUPRA Formentor='SUV' vs CUPRA Ateca/SEAT Tarraco='Todo
 # Terreno') por una arbitrariedad de la taxonomía, pero nadie pide "un todoterreno, no
-# un SUV". Tratarlos como uno evita ocultar coches válidos (bug 14/06: un Ateca VZ de
-# 300 CV 'Todo Terreno' quedaba fuera al fijarse tipo_carroceria='SUV', y "más caballos"
-# devolvía los 150 CV relajando la potencia en vez de el de 300).
+# un SUV". Tratarlos como uno evita ocultar coches válidos: por ejemplo, un Ateca VZ de
+# 300 CV clasificado como 'Todo Terreno' quedaba fuera al fijarse tipo_carroceria='SUV', y
+# "más caballos" devolvía los 150 CV relajando la potencia en vez del de 300.
 _SEGMENTO_SUV = {"SUV", "Todo Terreno"}
 
 

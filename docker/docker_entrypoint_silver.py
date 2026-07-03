@@ -57,9 +57,9 @@ def main() -> int:
     namespace  = os.environ.get("CW_NAMESPACE", DEFAULT_NAMESPACE).strip()
     region     = os.environ.get("AWS_REGION", "eu-west-1").strip()
 
-    # Guardrail anti-scrape-parcial (ver incidente 01/06/2026). Si el lote
-    # limpio es < max(MIN_FILAS_ABS, MIN_FILAS_RATIO × activos_previos) se
-    # rechaza la promoción para no corromper el estado bueno.
+    # Guardrail anti-scrape-parcial. Si el lote limpio es
+    # < max(MIN_FILAS_ABS, MIN_FILAS_RATIO × activos_previos) se rechaza la
+    # promoción para no corromper el estado bueno.
     min_filas_abs   = int(os.environ.get("SILVER_MIN_FILAS_ABS", "2000"))
     min_filas_ratio = float(os.environ.get("SILVER_MIN_FILAS_RATIO", "0.5"))
 

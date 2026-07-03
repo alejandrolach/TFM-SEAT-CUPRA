@@ -1,4 +1,4 @@
-"""Tests del guardrail anti-scrape-parcial (incidente 01/06/2026).
+"""Tests del guardrail anti-scrape-parcial.
 
 Verifican la lógica de umbral que decide si una promoción bronze→silver debe
 rechazarse por traer un lote anómalamente pequeño.
@@ -16,13 +16,13 @@ def test_umbral_usa_el_ratio_cuando_supera_el_suelo():
     assert umbral_promocion(8000, 2000, 0.5) == 4000
 
 
-def test_scrape_parcial_del_incidente_es_anomalo():
-    # 723 coches con 3835 activos previos (caso real del 01/06) → rechazar
+def test_scrape_parcial_es_anomalo():
+    # 723 coches con 3835 activos previos (un scrape parcial típico) → rechazar
     assert lote_es_anomalo(723, 3835) is True
 
 
 def test_scrape_completo_no_es_anomalo():
-    # 3705 coches (el re-scrape que curó la cadena) → aceptar
+    # 3705 coches sobre 3835 activos previos → aceptar
     assert lote_es_anomalo(3705, 3835) is False
 
 

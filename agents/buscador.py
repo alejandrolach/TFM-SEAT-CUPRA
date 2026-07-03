@@ -1,36 +1,15 @@
 """
 buscador.py — Agente Buscador.
 
-Aplica los filtros estructurados del Interpretador sobre gold_catalogo_estructurado
-y devuelve los vehículos que cumplen los criterios.
+Aplica los filtros estructurados del Interpretador sobre el catálogo curado
+(gold_catalogo_estructurado) y devuelve los vehículos que cumplen los criterios.
+No usa modelo de lenguaje: es lógica de filtrado con pandas.
 
-Fuente de datos: gold_catalogo_estructurado.parquet
-Sin LLM — lógica puramente pandas.
-
-Uso como módulo:
-    from agents.interpretador import Interpretador, Filtros
-    from agents.buscador import Buscador
-
-    agente = Buscador()
-    filtros = Filtros(tipo_carroceria="SUV", precio_max=28000)
-    resultados = agente.buscar(filtros)
-    print(resultados)
-
-Uso directo (test):
-    python -m agents.buscador
+Distingue entre filtros BLANDOS y DUROS. Un filtro blando que se queda sin
+resultados se relaja y se avisa de ello (para poder ofrecer alternativas
+cercanas); un filtro duro, como el número de plazas, no se relaja nunca: antes
+se prefiere no mostrar ningún coche que enseñar uno que lo incumple.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L44   class ResultadoBusqueda()
-#     L52   def   vacio()
-#     L55   def   __str__()
-#   L72   class Buscador()  — Filtra el catálogo gold con los filtros del Interpretador.
-#     L75   def   __init__()  — Args:
-#     L93   def   catalogo()  — Acceso de solo lectura al catálogo (para reutilizar por otros
-#     L99   def   buscar()  — Aplica los filtros del Interpretador sobre el catálogo.
-#   L229  def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

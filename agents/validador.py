@@ -9,31 +9,11 @@ Estrategia (estructural, sin regex ni LLM):
   2. Comprueba que precio, km y año de cada candidato coinciden con los del catálogo.
   3. Devuelve una lista de advertencias (vacía si todo es correcto).
 
-Sin LLM — validación puramente estructural contra el catálogo.
-
-Uso:
-    from agents.validador import Validador
-
-    val = Validador()                          # carga su propio catálogo
-    val = Validador(catalogo=buscador.catalogo) # reutiliza el del Buscador (recomendado)
-
-    avisos = val.validar(candidatos_df)
-    if avisos:
-        for a in avisos: print(f"Advertencia: {a}")
-
-Uso directo (test):
-    python -m agents.validador
+No usa modelo de lenguaje: la validación es estructural, comparando los
+candidatos contra el catálogo. Es una salvaguarda contra la invención de datos:
+si el Recomendador mostrara un coche que no existe o con cifras alteradas, aquí
+se detecta y se avisa.
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L44   def   _cerca()
-#   L48   def   _incumplimientos()  — Lista de criterios PEDIDOS que un candidato NO cumple (coheren
-#   L111  class Validador()  — Valida los candidatos del Recomendador contra el catálogo gold
-#     L114  def   __init__()  — Args:
-#     L139  def   validar()  — Comprueba que los candidatos existen en el catálogo y sus dato
-#   L201  def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

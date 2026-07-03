@@ -10,33 +10,10 @@ Módulo común reutilizado por los pipelines bronze → silver. Centraliza:
   * Extractor de finance estructurado (TIN, TAE, plazos, cuotas).
   * Helpers I/O agnósticos a S3/local.
 
-Los mapas COMBUSTIBLE_MAP / CARROCERIA_MAP están basados en los valores
-REALES vistos en bronze (snapshots 06/05, 10/05, 22/05). Si aparece una
-categoría desconocida, el fallback la devuelve tal cual para no perder
-información (la fila se mantiene en silver).
+Los mapas COMBUSTIBLE_MAP / CARROCERIA_MAP están basados en los valores reales
+vistos en el scraping. Si aparece una categoría desconocida, el fallback la
+devuelve tal cual para no perder información (la fila se mantiene en silver).
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L86   def   _safe_str()
-#   L93   def   parse_int_es()
-#   L105  def   parse_float_es()
-#   L120  def   parse_km()
-#   L124  def   parse_potencia()  — '85 kW (115PS)' → (85, 115).
-#   L137  def   parse_transmision()  — '6 Cambio manual' → ('manual', 6); '7 Cambio automático' → ('a
-#   L157  def   parse_cp()  — '8430' o 8430 o '8430.0' → '08430'. None si vacío o no numéric
-#   L169  def   normalize_fabricante()
-#   L174  def   normalize_combustible()
-#   L181  def   normalize_carroceria()
-#   L188  def   normalize_color()
-#   L193  def   normalize_ciudad()
-#   L198  def   normalize_matricula()
-#   L217  def   extract_finance()
-#   L233  def   is_s3()
-#   L237  def   read_parquet()
-#   L246  def   write_parquet()
-#   L260  def   list_event_parquets()  — Lista todos los parquets bajo un directorio (soporta s3:// y l
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 

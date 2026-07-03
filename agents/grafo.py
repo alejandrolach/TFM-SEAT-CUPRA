@@ -25,47 +25,7 @@ Estado por turno (EstadoTurno):
     respuesta_cruda  str         Respuesta antes de pasar por el Validador
     avisos           list[str]   Advertencias del Validador (vacío si OK)
     respuesta        str         Respuesta final para el usuario
-
-Uso:
-    from agents.grafo import GrafoConversacion
-
-    grafo = GrafoConversacion()
-    respuesta, avisos, filtros = grafo.ejecutar_turno(
-        consulta="busco un SUV híbrido por menos de 28000 euros",
-        historial=[],
-        filtros_previos=None,
-    )
-    print(respuesta)
-    if avisos:
-        print("Avisos:", avisos)
 """
-
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L95   def   _es_pregunta_vehiculo()  — True si el mensaje parece una pregunta factual sobre el coche
-#   L109  class EstadoTurno()
-#   L128  def   _load_metricas()
-#   L133  def   _merge_filtros()  — Fusiona filtros previos con los nuevos (el nuevo sobreescribe
-#   L151  def   _fmt()
-#   L158  def   _consulta_con_contexto()  — Combina las necesidades expresadas por el usuario a lo largo d
-#   L171  def   _referencia_de_candidatos()  — Agregados de los vehículos REALMENTE mostrados en un turno, pa
-#   L204  class GrafoConversacion()  — Orquesta los 5 agentes para un único turno de conversación.
-#     L210  def   __init__()
-#     L232  def   ejecutar_turno()  — Ejecuta un turno completo del pipeline.
-#     L286  def   ejecutar_turno_stream()  — Versión streaming del pipeline. Yields tokens conforme los dev
-#     L404  def   _stream_responder_general()  — Versión streaming del nodo responder_general.
-#     L438  def   _stream_qa_vehiculo()  — Responde una pregunta factual sobre los coches YA mostrados, u
-#     L473  def   _clasificar_refinamiento_llm()  — FALLBACK: si el regex no reconoció un ajuste relativo, el LLM
-#     L506  def   _compilar()
-#     L528  def   _router()  — Enruta hacia preguntar, buscar o responder_general según el pe
-#     L540  def   _nodo_interpretar()  — Extrae filtros estructurados, traduce necesidades blandas y fu
-#     L574  def   _nodo_preguntar()  — Genera la pregunta del siguiente slot de perfilado pendiente.
-#     L591  def   _nodo_buscar()  — Filtra el catálogo con los filtros estructurados.
-#     L596  def   _nodo_recomendar()  — Genera la recomendación narrada (Recomendador + FAISS rerankin
-#     L605  def   _nodo_validar()  — Verifica que los candidatos usados existen en el catálogo con
-#     L611  def   _nodo_responder_general()  — Responde preguntas generales usando contexto de mercado + hist
-#   L643  def   main()
-# ╚═══ fin del índice ═══
 
 from __future__ import annotations
 
@@ -350,7 +310,7 @@ class GrafoConversacion:
         filtros = enriquecer_filtros(filtros, derivados)
         # ¿Este mensaje aporta algún filtro CONCRETO (absoluto)? Si sí, NO es un comparativo
         # vago → no se debe invocar el fallback LLM (evita que "menos de 30000 km" se tome
-        # como "menos_km" y se reduzca a la mitad — regresión 14/06).
+        # como "menos_km" y se reduzca a la mitad).
         interp_aporta = filtros.tiene_filtros()
         es_reset = es_reinicio(consulta)
         if es_reset:                    # "olvida todo / empieza de nuevo" → estado limpio

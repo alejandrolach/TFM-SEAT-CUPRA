@@ -21,21 +21,6 @@ Variables de entorno relevantes (.env):
     GEMINI_MODEL       (default: gemini-2.5-flash)
 """
 
-# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
-#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
-#   L38   def   provider()
-#   L42   def   llm_model()  — Modelo a usar según el proveedor activo.
-#   L51   def   _ollama_msg()  — Imita `response.message.content` de ollama.
-#   L58   class _GeminiClient()
-#     L59   def   __init__()
-#     L86   def   _throttle()
-#     L96   def   _split()  — Separa mensajes 'system' (→ system_instruction) del resto y ma
-#     L111  def   _config()
-#     L122  def   chat()
-#     L136  def   _generate_with_retry()  — Reintenta ante 5xx/429 transitorios de Gemini ("high demand").
-#   L154  def   get_llm_client()  — Devuelve un cliente LLM con interfaz `.chat()` estilo ollama,
-# ╚═══ fin del índice ═══
-
 from __future__ import annotations
 
 import os
@@ -78,8 +63,8 @@ class _GeminiClient:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not api_key:
             raise RuntimeError("LLM_PROVIDER=gemini pero falta GEMINI_API_KEY en .env")
-        # Mismo workaround SSL que ollama (bug KB5089549 de esta máquina): si
-        # GEMINI_VERIFY_SSL/OLLAMA_VERIFY_SSL = false, no verificar el cert.
+        # Verificación TLS configurable, igual que en el cliente de ollama: si
+        # GEMINI_VERIFY_SSL/OLLAMA_VERIFY_SSL = false, no verificar el certificado.
         # OJO: google-genai sobrescribe verify=False con su propio contexto SSL,
         # así que hay que pasar un SSLContext sin verificación (truthy) para que
         # lo respete; httpx lo usa tal cual.
