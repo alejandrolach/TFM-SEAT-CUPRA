@@ -7,7 +7,7 @@ estructurados de lenguaje natural. Métricas estándar de dialogue state trackin
   - Slot precision / recall / F1: a nivel de pares (campo, valor).
   - Acierto por campo: para diagnosticar qué slots falla más el LLM.
 
-Genera evaluation/resultados_nlu.{json,md} (citable en el cap. 6 del TFM).
+Genera evaluation/resultados_nlu.{json,md}.
 
 Uso:
     set PYTHONPATH=D:\\TFM\\TFM

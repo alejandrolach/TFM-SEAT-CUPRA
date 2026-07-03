@@ -19,6 +19,19 @@ Uso como módulo:
 Uso directo (test):
     python -m agents.buscador
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L44   class ResultadoBusqueda()
+#     L52   def   vacio()
+#     L55   def   __str__()
+#   L72   class Buscador()  — Filtra el catálogo gold con los filtros del Interpretador.
+#     L75   def   __init__()  — Args:
+#     L93   def   catalogo()  — Acceso de solo lectura al catálogo (para reutilizar por otros
+#     L99   def   buscar()  — Aplica los filtros del Interpretador sobre el catálogo.
+#   L229  def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import logging

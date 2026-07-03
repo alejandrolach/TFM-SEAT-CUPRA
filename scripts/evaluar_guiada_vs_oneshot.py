@@ -36,7 +36,7 @@ Uso:
 Salida:
     - tabla en stdout
     - evaluation/resultados_guiada_vs_oneshot.json
-    - evaluation/resultados_guiada_vs_oneshot.md  (citable en la memoria)
+    - evaluation/resultados_guiada_vs_oneshot.md
 """
 from __future__ import annotations
 

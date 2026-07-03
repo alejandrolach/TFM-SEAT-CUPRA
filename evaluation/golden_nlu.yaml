@@ -1,8 +1,8 @@
 # Golden set de NLU — extracción de filtros del Interpretador (agents/interpretador.py)
 #
 # Mide cuánto acierta el Interpretador (LLM) al convertir lenguaje natural en filtros
-# estructurados. Es el CUELLO DE BOTELLA identificado en la evaluación de retrieval
-# (cap. 6 del TFM): aquí se mide de forma directa y objetiva.
+# estructurados. Es el CUELLO DE BOTELLA identificado en la evaluación de retrieval:
+# aquí se mide de forma directa y objetiva.
 #
 # Cada caso: { id, mensaje, esperado: {campo: valor, ...}, nota }.
 #   - 'esperado' lista SOLO los campos que el Interpretador debe extraer; el resto se

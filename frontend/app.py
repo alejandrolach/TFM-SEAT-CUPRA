@@ -5,6 +5,18 @@ Ejecutar:
     cd D:\\TFM\\TFM
     streamlit run frontend/app.py
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L39   def   _asset_b64()
+#   L192  def   _cargar_grafo()
+#   L197  def   _cargar_metricas()
+#   L202  def   _fmt()
+#   L209  def   _safe()
+#   L213  def   _render_vehicle_card()  — HTML para una tarjeta de vehículo individual.
+#   L275  def   _render_vehicle_cards()
+# ╚═══ fin del índice ═══
+
 import base64
 import html
 import itertools

@@ -16,6 +16,24 @@ Uso como módulo:
 Uso directo (test):
     python -m agents.interpretador "quiero un SEAT León diésel automático"
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L54   class Filtros()  — Filtros estructurados extraídos de la consulta del usuario.
+#     L87   def   tiene_filtros()
+#     L94   def   como_dict()
+#     L97   def   __str__()
+#   L107  class Interpretador()  — Extrae filtros estructurados de consultas en lenguaje natural.
+#     L110  def   __init__()
+#     L117  def   _load_taxonomy()
+#     L126  def   _build_taxonomy_context()
+#     L135  def   _build_system_prompt()
+#     L183  def   _llamar_llm()
+#     L208  def   _validar_y_construir()  — Valida los valores categóricos contra la taxonomía y construye
+#     L258  def   interpretar()  — Punto de entrada principal. Recibe texto libre, devuelve Filtr
+#   L267  def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import json

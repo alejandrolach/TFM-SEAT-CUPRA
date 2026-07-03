@@ -23,7 +23,6 @@ La cadena de datos (scraping → bronze → silver → gold → reindexado) est�
 Requisitos: Python 3.13, Ollama instalado y daemon en `localhost:11434`, modelo `bge-m3` descargado.
 
 ```powershell
-cd D:\TFM\TFM
 venv\Scripts\activate
 $env:PYTHONIOENCODING="utf-8"
 venv\Scripts\streamlit.exe run frontend/app.py --server.headless true
@@ -46,7 +45,7 @@ $env:PYTHONIOENCODING="utf-8"
 venv\Scripts\python.exe -m scripts.evaluar_recomendador
 ```
 
-**Hallazgo clave:** ninguna intervención del lado del retrieval supera al Buscador estructural → el cuello de botella es el **Interpretador (NLU)**. Resultados y discusión: [`docs/evaluacion_recomendador.md`](docs/evaluacion_recomendador.md).
+**Hallazgo clave:** ninguna intervención del lado del retrieval supera al Buscador estructural → el cuello de botella es el **Interpretador (NLU)**.
 
 ## Tests
 
@@ -54,26 +53,12 @@ venv\Scripts\python.exe -m scripts.evaluar_recomendador
 venv\Scripts\python.exe -m pytest tests/ -q
 ```
 
-**85 tests** de las piezas deterministas (guardrail anti-scrape, fusión RRF, Buscador, Validador, y toda la lógica de **perfilado y gestión de estado conversacional**: reglas necesidad→filtro, cambios/eliminaciones/reinicio de filtros, refinamientos relativos, exclusión de carácter, plazas). Complementados por un **banco E2E con aserciones** (`scripts/banco_conversacional.py`, tabla PASA/FALLA) y una **evaluación de NLU** del Interpretador (`scripts/evaluar_nlu.py`, *golden set* de 40 casos, F1 0,98 — ver [`docs/evaluacion_nlu.md`](docs/evaluacion_nlu.md)).
-
-## Documentación
-
-- **[`.md`](.md)** — documento de referencia principal del proyecto. Estado actual, arquitectura, comandos, decisiones, pendientes.
-- **[`docs/bitacora_sesiones.md`](docs/bitacora_sesiones.md)** — índice cronológico de sesiones de trabajo, con enlaces a bitácoras detalladas.
-- **[`docs/evaluacion_recomendador.md`](docs/evaluacion_recomendador.md)** — evaluación cuantitativa con tablas y discusión (citable directo en la memoria del TFM).
-- **[`docs/diseno_perfilado_conversacional.md`](docs/diseno_perfilado_conversacional.md)** — diseño de la capa conversacional: slots/perfilado, reglas necesidad→filtro y **gestión de estado** (añadir/cambiar/eliminar/relajar filtros).
-- **[`docs/bitacora_2026-06-08_cloud_y_calidad_conversacional.md`](docs/bitacora_2026-06-08_cloud_y_calidad_conversacional.md)** — despliegue cloud (Titan/ECR/ECS) + mejoras de calidad del chatbot, con **tabla de problemas y soluciones** (cap. 5.10).
-- **[`docs/TFM_Documentacion.docx`](docs/TFM_Documentacion.docx)** — documentación exhaustiva del scraping.
-- **[`docs/Silver_2.0_y_Automatizacion_Event_Driven.md`](docs/Silver_2.0_y_Automatizacion_Event_Driven.md)** — pipeline silver y su automatización.
-- **[`docs/escalabilidad_y_arquitectura_produccion.md`](docs/escalabilidad_y_arquitectura_produccion.md)** — qué escala y qué no, y camino a "big data" (pandas→Spark, FAISS→vector store gestionado, Titan, Fargate Service).
-- **[`docs/decision_embeddings.md`](docs/decision_embeddings.md)** — bge-m3 vs Titan vs Gemini (decisión y trade-offs).
-- **[`docs/frontend_streamlit_buenas_practicas.md`](docs/frontend_streamlit_buenas_practicas.md)** — buenas prácticas, limitaciones y escalado de la capa Streamlit.
-- **[`docs/incidente_2026-06-01_scrape_parcial.md`](docs/incidente_2026-06-01_scrape_parcial.md)** — incidente anti-bot, guardrail y resiliencia del pipeline.
+**85 tests** de las piezas deterministas (guardrail anti-scrape, fusión RRF, Buscador, Validador, y toda la lógica de **perfilado y gestión de estado conversacional**: reglas necesidad→filtro, cambios/eliminaciones/reinicio de filtros, refinamientos relativos, exclusión de carácter, plazas). Complementados por un **banco E2E con aserciones** (`scripts/banco_conversacional.py`, tabla PASA/FALLA) y una **evaluación de NLU** del Interpretador (`scripts/evaluar_nlu.py`, *golden set* de 40 casos, F1 0,98).
 
 ## Estructura del proyecto (vista rápida)
 
 ```
-TFM/
+.
 ├── scraping/         Playwright + upload S3
 ├── processing/       bronze→silver y silver→gold
 ├── rag/              indexer FAISS + retriever bge-m3
@@ -81,11 +66,8 @@ TFM/
 ├── frontend/         Streamlit
 ├── evaluation/       golden set (100 consultas) + script de métricas
 ├── tests/            suite pytest (piezas deterministas)
-├── data/             raw, silver, gold, faiss_index (local)
-├── docs/             documentación citable
-├── infrastructure/   Terraform (3 .tf) + recursos AWS
-├── scripts/          QA, evaluación, refresh_chatbot, utilidades
-└── .md         ← empezar aquí
+├── infrastructure/   Terraform + recursos AWS
+└── scripts/          QA, evaluación, refresh_chatbot, utilidades
 ```
 
 ## Mentores

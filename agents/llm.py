@@ -20,6 +20,22 @@ Variables de entorno relevantes (.env):
     GEMINI_API_KEY     (obligatoria)
     GEMINI_MODEL       (default: gemini-2.5-flash)
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L38   def   provider()
+#   L42   def   llm_model()  — Modelo a usar según el proveedor activo.
+#   L51   def   _ollama_msg()  — Imita `response.message.content` de ollama.
+#   L58   class _GeminiClient()
+#     L59   def   __init__()
+#     L86   def   _throttle()
+#     L96   def   _split()  — Separa mensajes 'system' (→ system_instruction) del resto y ma
+#     L111  def   _config()
+#     L122  def   chat()
+#     L136  def   _generate_with_retry()  — Reintenta ante 5xx/429 transitorios de Gemini ("high demand").
+#   L154  def   get_llm_client()  — Devuelve un cliente LLM con interfaz `.chat()` estilo ollama,
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import os

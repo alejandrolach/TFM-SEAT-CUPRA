@@ -32,6 +32,27 @@ Uso:
                                         --gold-dir   s3://tfm-seatcode-gold/dasweltauto/seat
     python -m processing.silver_to_gold --dry-run
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L78   def   silver_path()
+#   L85   def   read_last_offer_per_matricula()  — Lee todos los parquets de oferta_comercial y devuelve la últim
+#   L98   def   read_last_text_per_matricula()  — Idem para oferta_textos.
+#   L110  def   read_current_scd2()
+#   L141  def   build_catalogo_estructurado()  — Inner join de las cuatro tablas + filtro de negocio (solo MARC
+#   L173  def   _fmt_eur()
+#   L179  def   _fmt_km()
+#   L185  def   _fmt_pct()
+#   L191  def   narrate()  — Genera un texto narrado en español para una fila del catálogo.
+#   L299  def   _meta_dict()  — Diccionario con campos canónicos para que el Recomendador y el
+#   L348  def   build_ficha_vehiculo()  — Genera el documento_texto narrado y el documento_meta (JSON se
+#   L365  def   build_metricas_mercado()  — Una sola fila con métricas agregadas del mercado actual.
+#   L402  def   build_taxonomia()  — Para cada categoría relevante, lista los valores presentes con
+#   L418  def   gold_path()
+#   L425  def   process()
+#   L493  def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import argparse

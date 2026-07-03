@@ -24,6 +24,17 @@ Uso:
 Uso directo (test):
     python -m agents.validador
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L44   def   _cerca()
+#   L48   def   _incumplimientos()  — Lista de criterios PEDIDOS que un candidato NO cumple (coheren
+#   L111  class Validador()  — Valida los candidatos del Recomendador contra el catálogo gold
+#     L114  def   __init__()  — Args:
+#     L139  def   validar()  — Comprueba que los candidatos existen en el catálogo y sus dato
+#   L201  def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import sys

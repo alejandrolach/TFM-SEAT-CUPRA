@@ -29,6 +29,27 @@ Uso:
     # Dry-run (no escribe nada)
     python processing/bronze_to_silver_v2.py --input ... --dry-run
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L130  def   build_vehiculo()
+#   L151  def   build_especificaciones()
+#   L172  def   build_oferta_comercial()
+#   L194  def   build_oferta_textos()
+#   L208  def   compute_row_hash()  — sha256(col1|col2|...) por fila sobre las hash_cols. NaN → "" p
+#   L219  def   scd2_merge()  — Merge SCD Type 2.
+#   L300  def   append_eventos()  — Añade filas nuevas evitando duplicar (matricula, scraped_at) y
+#   L325  def   update_lifecycle()  — Actualiza el ciclo de vida de cada matrícula tras un scraping.
+#   L423  def   silver_paths()  — Devuelve los URIs de cada tabla del silver.
+#   L441  def   event_partition_uri()  — Construye la URI particionada del evento (year/month/day/<tabl
+#   L451  def   safe_read()  — Lee un parquet si existe, devuelve None si no.
+#   L459  def   read_all_events()  — Une todos los parquets de eventos (oferta_comercial / oferta_t
+#   L472  def   umbral_promocion()  — Umbral mínimo de filas limpias para aceptar una promoción (gua
+#   L478  def   lote_es_anomalo()  — True si el lote es anómalamente pequeño y la promoción debe re
+#   L488  def   process()
+#   L664  def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import argparse
@@ -471,7 +492,7 @@ def read_all_events(dir_uri: str, cols: list[str]) -> pd.DataFrame:
 
 def umbral_promocion(n_activos_prev: int, min_filas_abs: int, min_filas_ratio: float) -> int:
     """Umbral mínimo de filas limpias para aceptar una promoción (guardrail
-    anti-scrape-parcial). Ver docs/incidente_2026-06-01_scrape_parcial.md."""
+    anti-scrape-parcial)."""
     return max(min_filas_abs, int(min_filas_ratio * n_activos_prev))
 
 
@@ -534,7 +555,7 @@ def process(
     # estado bueno, rechazamos la promoción cuando el lote limpio es
     # anómalamente pequeño respecto al inventario activo previo: tratamos un
     # scrape que ve <50% del catálogo activo como fallo de adquisición, no
-    # como evento de mercado. Ver docs/incidente_2026-06-01_scrape_parcial.md.
+    # como evento de mercado.
     n_clean = len(df_bronze_clean)
     df_lc_actual = safe_read(paths["vehiculo_lifecycle"])
     if df_lc_actual is not None and "activo" in df_lc_actual.columns:

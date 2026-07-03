@@ -32,6 +32,27 @@ Uso:
 Uso directo (test):
     python -m agents.recomendador "quiero un CUPRA eléctrico"
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L108  def   _fmt_eur()
+#   L114  def   _fmt_km()
+#   L120  def   _vehiculo_a_texto()  — Convierte una fila del catálogo en texto estructurado para el
+#   L154  def   _build_contexto()
+#   L170  def   _texto_no_cumplidos()  — Convierte la lista (columna, valor) de filtros relajados en te
+#   L179  def   _mensaje_bloqueo_duro()  — Mensaje honesto cuando un requisito DURO (p.ej. plazas) no tie
+#   L193  def   _build_user_msg()
+#   L222  class Recomendador()  — Genera recomendaciones narradas a partir del resultado del Bus
+#     L228  def   __init__()  — Args:
+#     L247  def   _get_retriever()  — Devuelve el Retriever FAISS, cargándolo solo la primera vez.
+#     L263  def   _get_buscador()  — Devuelve el Buscador, instanciándolo solo si no fue inyectado.
+#     L272  def   _rerank_con_faiss()  — Reordena df_candidatos por similitud semántica con la consulta
+#     L297  def   _busqueda_semantica_pura()  — Fallback cuando el Buscador no encuentra nada: usa FAISS sobre
+#     L318  def   recomendar()  — Genera una recomendación narrada en lenguaje natural.
+#     L367  def   recomendar_stream()  — Versión streaming de `recomendar`. Yields tokens conforme los
+#   L419  def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import logging

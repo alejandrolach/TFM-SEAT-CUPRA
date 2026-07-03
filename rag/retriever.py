@@ -9,6 +9,16 @@ Uso como módulo:
 Uso directo (test rápido):
     python -m rag.retriever "busco un SEAT León diésel por menos de 15000 euros"
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L30   class Retriever()  — Búsqueda semántica sobre el índice FAISS de vehículos.
+#     L33   def   __init__()
+#     L41   def   _embed()
+#     L46   def   search()  — Devuelve los k documentos más relevantes con su metadata.
+#   L60   def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import pickle

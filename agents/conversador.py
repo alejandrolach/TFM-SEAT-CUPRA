@@ -17,6 +17,17 @@ Uso:
 Uso directo (test interactivo):
     python -m agents.conversador
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L27   class Conversador()  — Interfaz multi-turno para el asistente virtual.
+#     L34   def   __init__()
+#     L47   def   chat()  — Recibe un mensaje del usuario y devuelve la respuesta del asis
+#     L81   def   reset()  — Reinicia la conversación (nueva sesión).
+#     L89   def   historial()
+#   L95   def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import sys

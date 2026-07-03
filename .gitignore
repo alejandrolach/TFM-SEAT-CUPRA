@@ -24,7 +24,7 @@ __pycache__/
 # Logs (p. ej. tarea programada refresh_chatbot)
 logs/
 
-# Memoria del TFM (LaTeX): se mantiene SOLO en local, fuera de GitHub.
+# Documentos LaTeX de trabajo (solo local)
 memoria/
 
 # Capturas y recursos de marca sueltos en la raíz (los usados están en frontend/assets/)
@@ -35,10 +35,5 @@ memoria/
 /images.jpg
 /SEAT_CUPRA_logo_002_HQ.jpg
 
-# TFG de referencia (tesis externa, ~13 MB): se mantiene local, fuera de GitHub.
-tfg_alejandro_lachner_haas.docx
-
-# Carpeta cruda de memorias/transcripciones de  (los .jsonl contienen outputs sensibles).
-# Solo se publica la copia depurada en docs/contexto_/ (solo .md).
-archivos carpeta /
+# Notas y transcripciones crudas de trabajo (no se publican)
 *.jsonl

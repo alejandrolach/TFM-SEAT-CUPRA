@@ -13,6 +13,19 @@ Uso:
     python -m rag.indexer --gold-dir data/gold --index-dir data/faiss_index
     python -m rag.indexer --dry-run   # muestra stats sin embeddear
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L44   def   load_fichas()
+#   L51   def   gold_signature()  — Firma del contenido del gold que alimenta el índice. Cambia si
+#   L62   def   read_index_meta()
+#   L72   def   write_index_meta()
+#   L84   def   build_metadata()  — Extrae metadata estructurada para cada documento.
+#   L104  def   embed_all()  — Embeddea todos los textos en batches, con progreso.
+#   L124  def   build_and_save_index()
+#   L148  def   main()
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import argparse

@@ -35,7 +35,7 @@ Uso:
 Salida:
     - tabla en stdout
     - JSON con resultados por consulta y agregados
-    - Markdown con tabla resumen para citar en la memoria del TFM
+    - Markdown con tabla resumen
 """
 from __future__ import annotations
 

@@ -376,8 +376,7 @@ resource "aws_cloudwatch_metric_alarm" "silver_duracion_alta" {
 #    < max(SILVER_MIN_FILAS_ABS, SILVER_MIN_FILAS_RATIO × activos previos)
 #    y emite PromotionSkipped=1 en lugar de corromper el lifecycle. Esta
 #    alarma avisa de que un scrape vino degradado (el estado bueno se
-#    conservó; hay que revisar el scraper). Ver
-#    docs/incidente_2026-06-01_scrape_parcial.md.
+#    conservó; hay que revisar el scraper).
 #
 #    NOTA: este recurso se creó imperativamente con `aws cloudwatch
 #    put-metric-alarm` (terraform local roto por el bug SSL KB5089549).

@@ -24,6 +24,16 @@ otro proveedor se detecta como "cambio" y no se mezclan vectores de modelos dist
 La normalización L2 (para usar IndexFlatIP ≈ coseno) la siguen haciendo el indexer y
 el retriever, igual que antes; aquí devolvemos los vectores crudos.
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L44   def   embed_model_name()  — Identificador del modelo de embeddings activo (va a la firma d
+#   L53   def   _embed_ollama()
+#   L64   def   _get_bedrock()  — Cliente bedrock-runtime cacheado. SSL: con Avast sin escaneo H
+#   L73   def   _embed_bedrock()  — Titan Text Embeddings v2: una llamada por texto (no tiene batc
+#   L91   def   embed_texts()  — Genera embeddings (N, EMBED_DIM) float32 SIN normalizar, según
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import json

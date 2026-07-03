@@ -29,6 +29,15 @@ CLI:
 ETA: ~40 min con 4 workers para 1700 URLs vacías; ~45 min con 8 workers
 para las 3578 completas.
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L77   def   extraer_finance()
+#   L110  def   fase2_finance()
+#   L151  def   run()  — Ejecuta la fase 2 de financiación. Retorna stats.
+#   L227  def   main()
+# ╚═══ fin del índice ═══
+
 import argparse
 import asyncio
 import json

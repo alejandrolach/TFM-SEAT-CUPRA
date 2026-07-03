@@ -13,7 +13,7 @@ Uso:
     python -m scripts.refresh_chatbot --no-verify-ssl # workaround SSL local (KB5089549)
 
 Requisitos para el reindex: daemon de Ollama corriendo y modelo bge-m3 descargado
-(`ollama pull bge-m3`). Ver .md §"Cómo regenerar gold y FAISS".
+(`ollama pull bge-m3`).
 """
 from __future__ import annotations
 

@@ -1,8 +1,7 @@
 """
 perfilado.py — Perfilado conversacional del usuario (preference elicitation).
 
-Define las tres piezas del rediseño conversacional (ver
-docs/diseno_perfilado_conversacional.md):
+Define las tres piezas del rediseño conversacional:
 
   1. SLOTS del perfil (críticos) y cuándo se consideran cubiertos.
   2. REGLAS declarativas de traducción necesidad→filtro (uso, ocupantes,
@@ -22,6 +21,33 @@ Uso típico (desde el Conversador / grafo):
     filtros = enriquecer_filtros(filtros, derivados)     # sin pisar lo explícito
     pregunta = siguiente_pregunta(filtros)               # None si ya hay suficiente
 """
+
+# ╔═══ ÍNDICE DEL ARCHIVO (autogenerado, no editar a mano) ═══
+#   Mapa de lo que contiene este archivo. Las líneas (L..) son orientativas.
+#   L111  def   _campo_tiene_valor()
+#   L116  def   slot_cubierto()  — True si alguno de los campos del slot ya tiene valor en los fi
+#   L121  def   siguiente_slot()  — Devuelve el primer slot (en orden) que NO esté cubierto por lo
+#   L141  def   siguiente_pregunta()  — Texto de la pregunta del siguiente slot pendiente (o None si h
+#   L250  def   traducir_necesidades()  — Detecta necesidades 'blandas' en el texto y las traduce a camp
+#   L301  def   _ref_mas_barato()
+#   L309  def   _ref_mas_caro()
+#   L317  def   _ref_mas_km()
+#   L320  def   _ref_menos_km()
+#   L329  def   _ref_mas_potente()
+#   L338  def   _ref_menos_potente()
+#   L348  def   _ref_mas_nuevo()
+#   L379  def   aplicar_refinamiento_relativo()  — Detecta peticiones de ajuste RELATIVO en `texto` y muta `filtr
+#   L410  def   aplicar_refinamiento_por_nombre()  — Aplica un refinamiento identificado por nombre (p.ej. 'menos_p
+#   L429  def   _num_plazas()
+#   L442  def   aplicar_cambio_plazas()  — Si el usuario menciona un nº de plazas, RESETEA el filtro de p
+#   L483  def   aplicar_cambio_combustible()  — Detecta menciones de combustible y actualiza el filtro (cambio
+#   L565  def   es_reinicio()  — True si el usuario pide empezar desde cero (reset total) o 'ma
+#   L581  def   sanear_filtros()  — Coherencia interna del estado tras la fase de actualización. U
+#   L623  def   aplicar_exclusion_caracter()  — Carácter deportivo y familiar/confort son EXCLUYENTES: si el u
+#   L639  def   aplicar_eliminaciones()  — Pone a None los filtros que el usuario descarta ('olvida/quita
+#   L653  def   enriquecer_filtros()  — Aplica los campos derivados de reglas sobre `filtros` SIN pisa
+# ╚═══ fin del índice ═══
+
 from __future__ import annotations
 
 import re

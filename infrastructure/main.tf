@@ -49,8 +49,7 @@ resource "aws_s3_bucket" "gold" {
 # recuperación punto-en-el-tiempo ante OTROS fallos (deploy con bug,
 # borrado accidental). silver y gold sobreescriben ficheros in-place cada
 # semana, así que es donde tiene valor. bronze no se versiona (cada scrape
-# es un fichero único, nunca se sobreescribe). Ver
-# docs/incidente_2026-06-01_scrape_parcial.md.
+# es un fichero único, nunca se sobreescribe).
 #
 # NOTA: estos recursos se crearon imperativamente con la AWS CLI
 # (`aws s3api put-bucket-versioning` / `put-bucket-lifecycle-configuration`)
