@@ -49,10 +49,10 @@ COPY rag/        ./rag/
 COPY frontend/   ./frontend/
 COPY .streamlit/ ./.streamlit/
 # Entrypoint del chatbot: sincroniza gold + índice desde S3 y arranca Streamlit.
-COPY docker_entrypoint_chatbot.py .
+COPY docker/docker_entrypoint_chatbot.py .
 # Entrypoint de la task ECS tfm-rag-indexer (override del CMD por la task def):
 # regenera el índice con Titan desde el gold de S3 y lo sube a S3.
-COPY docker_entrypoint_indexer.py .
+COPY docker/docker_entrypoint_indexer.py .
 
 # ── Datos horneados para la demo ────────────────────────────────────────
 # Catálogo gold (lo leen Buscador/Interpretador/Conversador) + índice FAISS

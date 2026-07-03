@@ -18,9 +18,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 #   - tfm-gold-promoter    (entrypoint override: docker_entrypoint_gold.py)
 COPY scraping/                    ./scraping/
 COPY processing/                  ./processing/
-COPY docker_entrypoint.py         .
-COPY docker_entrypoint_silver.py  .
-COPY docker_entrypoint_gold.py    .
+COPY docker/docker_entrypoint.py         .
+COPY docker/docker_entrypoint_silver.py  .
+COPY docker/docker_entrypoint_gold.py    .
 
 # ── Directorio de salida ───────────────────────────────────────────────
 RUN mkdir -p /app/data/raw
